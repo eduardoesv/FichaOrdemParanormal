@@ -10,14 +10,18 @@ interface CompactSelectProps {
   value: string;
   options: CompactSelectOption[];
   onChange: (value: string) => void;
+  disabled?: boolean;
   className?: string;
+  buttonClassName?: string;
 }
 
 export function CompactSelect({
   value,
   options,
   onChange,
+  disabled = false,
   className = '',
+  buttonClassName,
 }: CompactSelectProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -55,8 +59,15 @@ export function CompactSelect({
     <div ref={rootRef} className={`relative ${className}`}>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="font-mono-code flex w-full items-center justify-between rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none transition hover:border-purple-500/70 focus:border-purple-500"
+        disabled={disabled}
+        onClick={() => {
+          if (!disabled) setOpen((v) => !v);
+        }}
+        className={
+          buttonClassName
+            ? `flex items-center justify-between px-2 transition disabled:opacity-60 ${buttonClassName}`
+            : 'font-mono-code flex w-full items-center justify-between rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none transition hover:border-purple-500/70 focus:border-purple-500 disabled:opacity-60'
+        }
       >
         <span>{selected?.label ?? value}</span>
         <ChevronDown

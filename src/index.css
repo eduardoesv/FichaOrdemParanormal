@@ -1,18 +1,60 @@
 @import "tailwindcss";
 
+:root,
+html[data-dossier-theme='light'] {
+  --dossier-desk: #c8b48e;
+  --dossier-paper: #f2eadc;
+  --dossier-paper-alt: #ebe1ce;
+  --dossier-card: #f8f2e6;
+  --dossier-ink: #1b1916;
+  --dossier-ink-soft: #3a342c;
+  --dossier-ink-muted: #5c5347;
+  --dossier-border: #1e1b18;
+  --dossier-border-soft: rgba(30, 27, 24, 0.35);
+  --dossier-accent: #991b1b;
+  --dossier-accent-bg: rgba(153, 27, 27, 0.1);
+}
+
+html[data-dossier-theme='dark'] {
+  --dossier-desk: #12100e;
+  --dossier-paper: #1b1815;
+  --dossier-paper-alt: #231f1b;
+  --dossier-card: #221e1a;
+  --dossier-ink: #ede6d8;
+  --dossier-ink-soft: #d5cbb8;
+  --dossier-ink-muted: #9c9180;
+  --dossier-border: #595045;
+  --dossier-border-soft: rgba(237, 230, 216, 0.22);
+  --dossier-accent: #dc2626;
+  --dossier-accent-bg: rgba(220, 38, 38, 0.16);
+}
+
 @layer base {
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #111114;
-    color: #f4f4f5;
+    font-family: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+    background-color: var(--dossier-desk);
+    background-image:
+      radial-gradient(rgba(27, 25, 22, 0.06) 1px, transparent 0),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.06));
+    background-size: 18px 18px, 100% 100%;
+    color: var(--dossier-ink);
     min-height: 100vh;
   }
 
-  .font-mono-code {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  h1,
+  h2,
+  h3,
+  h4,
+  .dossier-stamp,
+  .font-typewriter {
+    font-family: 'Special Elite', 'Courier Prime', monospace;
+    letter-spacing: 0.03em;
   }
 
-  /* Remove setas padrao dos inputs numericos para manter o visual limpo da ficha */
+  .font-mono-code {
+    font-family: 'Courier Prime', ui-monospace, monospace;
+  }
+
   input[type='number']::-webkit-inner-spin-button,
   input[type='number']::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -21,4 +63,370 @@
   input[type='number'] {
     -moz-appearance: textfield;
   }
+}
+
+/* ============================================================================
+   Estética Dossiê Secreto / Documento SCP (Ref 1 & Ref 2)
+   Aplica papel envelhecido, bordas retas de tinta preta e tipografia datilografada
+   ============================================================================ */
+
+/* Bordas retas de documento datilografado */
+html[data-dossier-theme] .rounded-2xl,
+html[data-dossier-theme] .rounded-xl,
+html[data-dossier-theme] .rounded-lg {
+  border-radius: 2px !important;
+}
+
+/* Fundos principais -> Papel de dossiê */
+html[data-dossier-theme] .bg-\[\#111114\],
+html[data-dossier-theme] .bg-\[\#111114\]\/90,
+html[data-dossier-theme] .bg-\[\#111114\]\/95,
+html[data-dossier-theme] .bg-\[\#121216\],
+html[data-dossier-theme] .bg-\[\#121216\]\/90,
+html[data-dossier-theme] .bg-\[\#141418\],
+html[data-dossier-theme] .bg-\[\#141418\]\/95,
+html[data-dossier-theme] .bg-zinc-950,
+html[data-dossier-theme] .bg-zinc-950\/80 {
+  background-color: var(--dossier-paper) !important;
+  color: var(--dossier-ink) !important;
+}
+
+/* Cards e campos -> Papel levemente elevado com borda de formulário */
+html[data-dossier-theme] .bg-\[\#151519\],
+html[data-dossier-theme] .bg-\[\#16161c\],
+html[data-dossier-theme] .bg-\[\#16161c\]\/95,
+html[data-dossier-theme] .bg-\[\#17171c\],
+html[data-dossier-theme] .bg-\[\#17171d\],
+html[data-dossier-theme] .bg-\[\#18181c\],
+html[data-dossier-theme] .bg-\[\#18181d\],
+html[data-dossier-theme] .bg-\[\#18181e\],
+html[data-dossier-theme] .bg-\[\#1a1a1f\],
+html[data-dossier-theme] .bg-\[\#1b1b20\],
+html[data-dossier-theme] .bg-\[\#1c1c23\],
+html[data-dossier-theme] .bg-zinc-900,
+html[data-dossier-theme] .bg-zinc-900\/90,
+html[data-dossier-theme] .bg-zinc-900\/80,
+html[data-dossier-theme] .bg-zinc-900\/70,
+html[data-dossier-theme] .bg-zinc-900\/60,
+html[data-dossier-theme] .bg-zinc-900\/50,
+html[data-dossier-theme] .bg-zinc-900\/40 {
+  background-color: var(--dossier-card) !important;
+  color: var(--dossier-ink) !important;
+}
+
+html[data-dossier-theme] .bg-zinc-800,
+html[data-dossier-theme] .bg-zinc-800\/80,
+html[data-dossier-theme] .bg-zinc-800\/60,
+html[data-dossier-theme] .bg-zinc-800\/50,
+html[data-dossier-theme] .bg-zinc-800\/30,
+html[data-dossier-theme] .bg-zinc-700\/60 {
+  background-color: var(--dossier-paper-alt) !important;
+  color: var(--dossier-ink) !important;
+}
+
+/* Bordas estilo formulário oficial (Ref 2) */
+html[data-dossier-theme] .border-zinc-800,
+html[data-dossier-theme] .border-zinc-800\/80,
+html[data-dossier-theme] .border-zinc-700,
+html[data-dossier-theme] .border-zinc-700\/80,
+html[data-dossier-theme] .border-zinc-600 {
+  border-color: var(--dossier-border) !important;
+}
+
+/* Textos de tinta preta / sépia no modo papel */
+html[data-dossier-theme] .text-white,
+html[data-dossier-theme] .text-zinc-100,
+html[data-dossier-theme] .text-zinc-200 {
+  color: var(--dossier-ink) !important;
+}
+
+html[data-dossier-theme] .text-zinc-300 {
+  color: var(--dossier-ink-soft) !important;
+}
+
+html[data-dossier-theme] .text-zinc-400,
+html[data-dossier-theme] .text-zinc-500 {
+  color: var(--dossier-ink-muted) !important;
+}
+
+/* Destaques roxos -> Carimbo vermelho confidencial / tinta preta */
+html[data-dossier-theme] .text-purple-400,
+html[data-dossier-theme] .text-purple-400\/70,
+html[data-dossier-theme] .text-purple-300,
+html[data-dossier-theme] .text-purple-200,
+html[data-dossier-theme] .text-purple-200\/90 {
+  color: var(--dossier-accent) !important;
+}
+
+html[data-dossier-theme] .bg-purple-600,
+html[data-dossier-theme] .bg-purple-500,
+html[data-dossier-theme] .hover\:bg-purple-600:hover,
+html[data-dossier-theme] .hover\:bg-purple-500:hover {
+  background-color: var(--dossier-accent) !important;
+  color: #f8f2e6 !important;
+  border-color: var(--dossier-accent) !important;
+}
+
+html[data-dossier-theme] .bg-purple-600 *,
+html[data-dossier-theme] .bg-purple-500 *,
+html[data-dossier-theme] .hover\:bg-purple-600:hover *,
+html[data-dossier-theme] .hover\:bg-purple-500:hover * {
+  color: #f8f2e6 !important;
+}
+
+html[data-dossier-theme] .bg-purple-500\/15,
+html[data-dossier-theme] .bg-purple-500\/10,
+html[data-dossier-theme] .bg-purple-500\/20,
+html[data-dossier-theme] .bg-purple-500\/25,
+html[data-dossier-theme] .bg-purple-600\/10,
+html[data-dossier-theme] .bg-purple-600\/15,
+html[data-dossier-theme] .bg-purple-600\/20,
+html[data-dossier-theme] .bg-purple-600\/25,
+html[data-dossier-theme] .bg-purple-600\/30,
+html[data-dossier-theme] .bg-purple-950\/40,
+html[data-dossier-theme] .bg-purple-950\/30,
+html[data-dossier-theme] .bg-purple-950\/25,
+html[data-dossier-theme] .bg-purple-950\/20,
+html[data-dossier-theme] .hover\:bg-purple-600\/20:hover,
+html[data-dossier-theme] .hover\:bg-purple-600\/25:hover,
+html[data-dossier-theme] .hover\:bg-purple-600\/30:hover {
+  background-color: var(--dossier-accent-bg) !important;
+}
+
+/* Barras vitais (Vida = Vermelho, PE = Âmbar, Sanidade = Azul, PD = Petróleo) com texto sempre legível */
+html[data-dossier-theme] .bg-indigo-600 {
+  background-color: #1d4ed8 !important;
+}
+
+html[data-dossier-theme] .bg-indigo-950\/70 {
+  background-color: rgba(23, 37, 84, 0.85) !important;
+}
+
+html[data-dossier-theme] .bg-red-950\/70,
+html[data-dossier-theme] .bg-red-950\/70 *,
+html[data-dossier-theme] .bg-amber-950\/70,
+html[data-dossier-theme] .bg-amber-950\/70 *,
+html[data-dossier-theme] .bg-indigo-950\/70,
+html[data-dossier-theme] .bg-indigo-950\/70 *,
+html[data-dossier-theme] .bg-cyan-950\/70,
+html[data-dossier-theme] .bg-cyan-950\/70 * {
+  color: #f8f2e6 !important;
+}
+
+html[data-dossier-theme] .hover\:bg-zinc-900\/70:hover,
+html[data-dossier-theme] .hover\:bg-zinc-800:hover,
+html[data-dossier-theme] .hover\:bg-zinc-800\/60:hover,
+html[data-dossier-theme] .hover\:bg-zinc-800\/30:hover {
+  background-color: var(--dossier-paper-alt) !important;
+}
+
+html[data-dossier-theme] .hover\:text-white:hover {
+  color: var(--dossier-ink) !important;
+}
+
+html[data-dossier-theme] .hover\:bg-purple-600.hover\:text-white:hover,
+html[data-dossier-theme] .hover\:bg-purple-500.hover\:text-white:hover {
+  color: #f8f2e6 !important;
+}
+
+html[data-dossier-theme] .border-purple-500,
+html[data-dossier-theme] .border-purple-500\/70,
+html[data-dossier-theme] .border-purple-500\/60,
+html[data-dossier-theme] .border-purple-500\/50,
+html[data-dossier-theme] .border-purple-500\/40,
+html[data-dossier-theme] .border-purple-500\/35,
+html[data-dossier-theme] .border-purple-500\/30,
+html[data-dossier-theme] .border-purple-400,
+html[data-dossier-theme] .hover\:border-purple-500:hover,
+html[data-dossier-theme] .hover\:border-purple-500\/70:hover,
+html[data-dossier-theme] .hover\:border-purple-500\/60:hover,
+html[data-dossier-theme] .hover\:border-purple-500\/50:hover,
+html[data-dossier-theme] .focus\:border-purple-500:focus,
+html[data-dossier-theme] .focus\:border-purple-400:focus {
+  border-color: var(--dossier-accent) !important;
+}
+
+html[data-dossier-theme] .ring-purple-500\/40,
+html[data-dossier-theme] .ring-purple-400\/40 {
+  --tw-ring-color: var(--dossier-accent) !important;
+}
+
+html[data-dossier-theme] .accent-purple-500 {
+  accent-color: var(--dossier-accent) !important;
+}
+
+/* Contraste alto no modo Papel Dossiê (claro) para tags de fonte, PV/PE/SAN/PD e alertas */
+html[data-dossier-theme='light'] .text-rose-200,
+html[data-dossier-theme='light'] .text-rose-300,
+html[data-dossier-theme='light'] .text-rose-400,
+html[data-dossier-theme='light'] .text-red-300,
+html[data-dossier-theme='light'] .text-red-400 {
+  color: #881313 !important;
+}
+
+html[data-dossier-theme='light'] .bg-rose-500\/10,
+html[data-dossier-theme='light'] .bg-rose-500\/15,
+html[data-dossier-theme='light'] .bg-rose-500\/20,
+html[data-dossier-theme='light'] .bg-rose-950\/30 {
+  background-color: #f4dfdf !important;
+}
+
+html[data-dossier-theme='light'] .border-rose-500\/30,
+html[data-dossier-theme='light'] .border-rose-500\/35,
+html[data-dossier-theme='light'] .border-rose-500\/40,
+html[data-dossier-theme='light'] .border-rose-500\/50 {
+  border-color: #991b1b !important;
+}
+
+html[data-dossier-theme='light'] .text-amber-200,
+html[data-dossier-theme='light'] .text-amber-300,
+html[data-dossier-theme='light'] .text-amber-400,
+html[data-dossier-theme='light'] .text-yellow-300,
+html[data-dossier-theme='light'] .text-yellow-400 {
+  color: #78350f !important;
+}
+
+html[data-dossier-theme='light'] .bg-amber-500\/10,
+html[data-dossier-theme='light'] .bg-amber-500\/15,
+html[data-dossier-theme='light'] .bg-amber-500\/20,
+html[data-dossier-theme='light'] .bg-amber-950\/30 {
+  background-color: #f3e6cc !important;
+}
+
+html[data-dossier-theme='light'] .border-amber-500\/30,
+html[data-dossier-theme='light'] .border-amber-500\/40,
+html[data-dossier-theme='light'] .border-amber-500\/50 {
+  border-color: #92400e !important;
+}
+
+html[data-dossier-theme='light'] .text-sky-300,
+html[data-dossier-theme='light'] .text-sky-400,
+html[data-dossier-theme='light'] .text-blue-300,
+html[data-dossier-theme='light'] .text-blue-400,
+html[data-dossier-theme='light'] .text-indigo-300,
+html[data-dossier-theme='light'] .text-indigo-400 {
+  color: #1e3a8a !important;
+}
+
+html[data-dossier-theme='light'] .text-teal-300,
+html[data-dossier-theme='light'] .text-teal-400,
+html[data-dossier-theme='light'] .text-cyan-300,
+html[data-dossier-theme='light'] .text-cyan-400 {
+  color: #115e59 !important;
+}
+
+html[data-dossier-theme='light'] .text-emerald-300,
+html[data-dossier-theme='light'] .text-emerald-400 {
+  color: #14532d !important;
+}
+
+html[data-dossier-theme='light'] .bg-zinc-700 {
+  background-color: #d6cab4 !important;
+  color: var(--dossier-ink) !important;
+}
+
+/* Botão branco de login com Google: sempre contraste limpo */
+html[data-dossier-theme] .bg-white {
+  background-color: var(--dossier-ink) !important;
+  color: var(--dossier-paper) !important;
+  border: 1.5px solid var(--dossier-border) !important;
+}
+
+html[data-dossier-theme] .bg-white * {
+  color: var(--dossier-paper) !important;
+}
+
+/* Inputs e selects no estilo documento datilografado */
+html[data-dossier-theme] input,
+html[data-dossier-theme] select,
+html[data-dossier-theme] textarea {
+  font-family: 'Courier Prime', ui-monospace, monospace;
+}
+
+/* Carimbo de classificação superior */
+.dossier-top-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+  background: var(--dossier-desk);
+  border-bottom: 2px solid var(--dossier-border);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.dossier-stamp-badge {
+  font-family: 'Special Elite', monospace;
+  color: var(--dossier-accent);
+  border: 1.5px solid var(--dossier-accent);
+  padding: 1px 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.dossier-theme-toggle {
+  border: 1.5px solid var(--dossier-border);
+  background: var(--dossier-paper);
+  color: var(--dossier-ink);
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.dossier-theme-toggle:hover {
+  background: var(--dossier-ink);
+  color: var(--dossier-paper);
+}
+
+/* Troca automática do logo da Ordo Realitas entre Papel (preto) e Escuro (branco) */
+html[data-dossier-theme='light'] .ordo-logo-dark {
+  display: none;
+}
+
+html[data-dossier-theme='dark'] .ordo-logo-light {
+  display: none;
+}
+
+/* Graus de treinamento das perícias — cores bem distintas no claro e no escuro */
+html[data-dossier-theme='light'] .skill-train-0 {
+  color: #5c5347 !important;
+}
+html[data-dossier-theme='light'] .skill-train-5 {
+  color: #15803d !important;
+  font-weight: 700;
+}
+html[data-dossier-theme='light'] .skill-train-10 {
+  color: #1d4ed8 !important;
+  font-weight: 700;
+}
+html[data-dossier-theme='light'] .skill-train-15 {
+  color: #b91c1c !important;
+  font-weight: 800;
+}
+
+html[data-dossier-theme='dark'] .skill-train-0 {
+  color: #c8bfb0 !important;
+}
+html[data-dossier-theme='dark'] .skill-train-5 {
+  color: #4ade80 !important;
+  font-weight: 700;
+}
+html[data-dossier-theme='dark'] .skill-train-10 {
+  color: #60a5fa !important;
+  font-weight: 700;
+}
+html[data-dossier-theme='dark'] .skill-train-15 {
+  color: #f87171 !important;
+  font-weight: 800;
+}
+
+/* No modo escuro, trocar o tom rosado/magenta (rose-*) por vermelho puro */
+html[data-dossier-theme='dark'] .text-rose-400,
+html[data-dossier-theme='dark'] .text-rose-300 {
+  color: #ef4444 !important;
 }

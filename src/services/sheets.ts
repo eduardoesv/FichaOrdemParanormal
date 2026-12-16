@@ -3,6 +3,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
   onSnapshot,
   query,
   setDoc,
@@ -129,11 +130,47 @@ export interface CreateAgentParams {
   };
 }
 
+function randomSixDigitCode(): string {
+  const num = Math.floor(100000 + Math.random() * 900000);
+  return `AG-${num}`;
+}
+
+export async function generateUniqueAgentCode(): Promise<string> {
+  if (isFirebaseConfigured && db) {
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const candidate = randomSixDigitCode();
+      try {
+        const q = query(
+          collection(db, AGENTS_COLLECTION),
+          where('agentCode', '==', candidate)
+        );
+        const snap = await getDocs(q);
+        if (snap.empty) return candidate;
+      } catch {
+        return candidate;
+      }
+    }
+    return randomSixDigitCode();
+  }
+
+  const existing = new Set(
+    Object.values(readLocalAgents())
+      .map((s) => s.agentCode)
+      .filter(Boolean)
+  );
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const candidate = randomSixDigitCode();
+    if (!existing.has(candidate)) return candidate;
+  }
+  return randomSixDigitCode();
+}
+
 export async function createAgentSheet(
   user: UserProfile,
   params: CreateAgentParams
 ): Promise<AgentSheet> {
   const id = crypto.randomUUID();
+  const agentCode = await generateUniqueAgentCode();
   const now = Date.now();
   const cls = CLASSES.find((c) => c.name === params.className) ?? CLASSES[0];
   const orig = ORIGENS.find((o) => o.name === params.origin);
@@ -183,6 +220,7 @@ export async function createAgentSheet(
 
   const sheet: AgentSheet = {
     id,
+    agentCode,
     ownerUid: user.uid,
     ownerName: user.displayName,
     name: params.name.trim(),

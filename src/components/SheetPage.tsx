@@ -40,6 +40,7 @@ import type {
 import { rollDiceFormula, rollOrdemTest } from '../utils/dice';
 import { compressImageToDataUrl } from '../utils/image';
 import { AttributePentagram } from './AttributePentagram';
+import { CompactSelect } from './CompactSelect';
 import {
   AbilityCatalogModal,
   EquipmentCatalogModal,
@@ -65,11 +66,72 @@ const ATTR_LABELS: Record<AttributeKey, string> = {
 };
 
 const TRAINING_COLOR: Record<TrainingDegree, string> = {
-  0: 'text-zinc-200',
-  5: 'text-emerald-400',
-  10: 'text-sky-400',
-  15: 'text-purple-400',
+  0: 'skill-train-0',
+  5: 'skill-train-5',
+  10: 'skill-train-10',
+  15: 'skill-train-15',
 };
+
+const NEX_OPTIONS = [
+  5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 99,
+].map((v) => ({ value: String(v), label: `${v}%` }));
+
+const LEVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => ({
+  value: String(i + 1),
+  label: String(i + 1),
+}));
+
+const STAGE_OPTIONS = [1, 2, 3, 4].map((st) => ({
+  value: String(st),
+  label: String(st),
+}));
+
+function SkillOtherInput({
+  value,
+  readOnly,
+  colorClass,
+  onCommit,
+}: {
+  value: number;
+  readOnly: boolean;
+  colorClass: string;
+  onCommit: (next: number) => void;
+}) {
+  const [text, setText] = useState(String(value));
+
+  useEffect(() => {
+    setText(String(value));
+  }, [value]);
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      readOnly={readOnly}
+      value={text}
+      onChange={(e) => {
+        const raw = e.target.value;
+        if (!/^-?\d*$/.test(raw)) return;
+        setText(raw);
+        if (raw !== '' && raw !== '-') {
+          onCommit(Number(raw));
+        }
+      }}
+      onBlur={() => {
+        if (text === '' || text === '-') {
+          setText('0');
+          onCommit(0);
+        } else {
+          const parsed = Number(text);
+          const clean = Number.isFinite(parsed) ? parsed : 0;
+          setText(String(clean));
+          onCommit(clean);
+        }
+      }}
+      className={`font-mono-code w-full border-b border-zinc-700 bg-transparent text-center text-xs outline-none focus:border-purple-500 ${colorClass}`}
+    />
+  );
+}
 
 export function SheetPage({
   sheet,
@@ -81,6 +143,7 @@ export function SheetPage({
   const [activeTab, setActiveTab] = useState<RightTab>('combate');
   const [rollToast, setRollToast] = useState<RollToastEntry | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [editingAbility, setEditingAbility] = useState<AgentAbility | null>(null);
 
   // Filters
   const [attackFilter, setAttackFilter] = useState('');
@@ -470,157 +533,197 @@ export function SheetPage({
 
   return (
     <div className="min-h-screen bg-[#111114] pb-16 text-zinc-100">
-      {/* Top Bar (fiel ao print do CRIS) */}
-      <header className="border-b border-zinc-800/80 bg-[#141418]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex flex-1 flex-wrap items-center gap-4">
+      {/* Cabeçalho Dossiê (inspirado em ref 2: formulário tabelado + foto 3x4 em destaque à direita) */}
+      <header className="border-b-2 border-zinc-800 bg-[#141418]">
+        <div className="mx-auto max-w-[1440px] px-4 py-3.5 sm:px-6">
+          {/* Barra superior de ações */}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-zinc-300 hover:border-purple-500 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:border-purple-500 hover:text-white"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Agentes</span>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Voltar aos Agentes</span>
             </button>
 
-            {/* Avatar */}
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-zinc-800 ring-1 ring-zinc-700">
-              {localSheet.avatarUrl ? (
-                <img
-                  src={localSheet.avatarUrl}
-                  alt={localSheet.name}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <User className="h-6 w-6 text-zinc-500" />
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                title="Copiar link de visualização da ficha"
+                className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:border-purple-500"
+              >
+                {copiedLink ? (
+                  <Check className="h-4 w-4 text-emerald-400" />
+                ) : (
+                  <Share2 className="h-4 w-4" />
+                )}
+                <span className="hidden sm:inline">
+                  {copiedLink ? 'Copiado!' : 'Compartilhar'}
+                </span>
+              </button>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => setShowSettingsModal(true)}
+                  title="Configurações da ficha"
+                  className="inline-flex items-center gap-1.5 rounded border border-purple-500/70 bg-purple-600/10 px-3 py-1.5 text-xs font-semibold text-zinc-100 hover:bg-purple-600/20"
+                >
+                  <Settings className="h-4 w-4 text-purple-400" />
+                  <span>Configurações</span>
+                </button>
               )}
             </div>
+          </div>
 
-            {/* Campos de Identificacao */}
-            <div className="grid flex-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
-              <div className="flex items-center gap-2 border-b border-zinc-700/80 pb-0.5">
-                <span className="w-20 shrink-0 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                  Personagem
+          {/* Bloco Principal estilo Documento Oficial (Ref 2) */}
+          <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-stretch">
+            {/* Formulário Tabelado à esquerda */}
+            <div className="flex flex-1 flex-col justify-between gap-2">
+              {/* Linha título do documento */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border border-zinc-700 bg-[#18181c] px-3 py-1.5">
+                <span className="font-typewriter text-xs font-bold uppercase tracking-[0.14em] text-white">
+                  FICHA DE REGISTRO DE AGENTE — ORDO REALITAS
                 </span>
-                <input
-                  type="text"
-                  readOnly={readOnly}
-                  value={localSheet.name}
-                  onChange={(e) =>
-                    updateSheet((p) => ({ ...p, name: e.target.value }))
-                  }
-                  className="w-full bg-transparent text-sm font-bold text-white outline-none"
-                />
+                {localSheet.agentCode && (
+                  <span className="font-mono-code text-xs font-bold tracking-widest text-purple-300">
+                    DOC. Nº {localSheet.agentCode}
+                  </span>
+                )}
               </div>
 
-              <div className="flex items-center gap-2 border-b border-zinc-700/80 pb-0.5">
-                <span className="w-16 shrink-0 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                  Jogador
-                </span>
-                <input
-                  type="text"
-                  readOnly={readOnly}
-                  value={localSheet.playerName}
-                  onChange={(e) =>
-                    updateSheet((p) => ({ ...p, playerName: e.target.value }))
-                  }
-                  className="w-full bg-transparent text-sm text-zinc-200 outline-none"
-                />
+              {/* Tabela Nome + Jogador */}
+              <div className="grid border border-zinc-700 bg-[#18181c] sm:grid-cols-2">
+                <div className="flex items-stretch border-b border-zinc-700 sm:border-b-0 sm:border-r">
+                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                    Nome:
+                  </span>
+                  <input
+                    type="text"
+                    readOnly={readOnly}
+                    value={localSheet.name}
+                    onChange={(e) =>
+                      updateSheet((p) => ({ ...p, name: e.target.value }))
+                    }
+                    className="w-full bg-transparent px-3 py-1.5 text-base font-bold text-white outline-none"
+                  />
+                </div>
+                <div className="flex items-stretch">
+                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                    Jogador:
+                  </span>
+                  <input
+                    type="text"
+                    readOnly={readOnly}
+                    value={localSheet.playerName}
+                    onChange={(e) =>
+                      updateSheet((p) => ({ ...p, playerName: e.target.value }))
+                    }
+                    className="w-full bg-transparent px-3 py-1.5 text-sm text-zinc-200 outline-none"
+                  />
+                </div>
               </div>
 
-              <div className="flex items-center gap-2 border-b border-zinc-700/80 pb-0.5">
-                <span className="w-20 shrink-0 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                  Origem
-                </span>
-                <select
-                  disabled={readOnly}
-                  value={localSheet.origin}
-                  onChange={(e) =>
-                    updateSheet((p) => ({ ...p, origin: e.target.value }))
-                  }
-                  className="w-full bg-[#141418] text-xs font-medium text-zinc-200 outline-none"
-                >
-                  <option value="">Sem origem</option>
-                  {ORIGENS.map((o) => (
-                    <option key={o.id} value={o.name}>
-                      {o.name} ({o.source})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex items-center gap-2 border-b border-zinc-700/80 pb-0.5">
-                <span className="w-16 shrink-0 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                  Classe
-                </span>
-                <div className="flex flex-1 items-center gap-1.5">
+              {/* Tabela Origem + Classe / Trilha */}
+              <div className="grid border border-zinc-700 bg-[#18181c] sm:grid-cols-2">
+                <div className="flex items-stretch border-b border-zinc-700 sm:border-b-0 sm:border-r">
+                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                    Origem:
+                  </span>
                   <select
                     disabled={readOnly}
-                    value={localSheet.className}
+                    value={localSheet.origin}
                     onChange={(e) =>
-                      updateSheet((p) => ({
-                        ...p,
-                        className: e.target.value,
-                        trailName: '',
-                      }))
+                      updateSheet((p) => ({ ...p, origin: e.target.value }))
                     }
-                    className="bg-[#141418] text-xs font-medium text-zinc-200 outline-none"
+                    className="w-full bg-transparent px-2.5 py-1.5 text-xs font-semibold text-zinc-200 outline-none"
                   >
-                    {CLASSES.map((c) => (
-                      <option key={c.name} value={c.name}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                  <span className="text-zinc-600">/</span>
-                  <select
-                    disabled={readOnly}
-                    value={localSheet.trailName}
-                    onChange={(e) =>
-                      updateSheet((p) => ({ ...p, trailName: e.target.value }))
-                    }
-                    className="min-w-0 flex-1 bg-[#141418] text-xs text-purple-300 outline-none"
-                  >
-                    <option value="">Sem trilha</option>
-                    {selectedClassObj.trails.map((t) => (
-                      <option key={t.id} value={t.name}>
-                        {t.name} ({t.source})
+                    <option value="" className="bg-[#18181c]">Sem origem</option>
+                    {ORIGENS.map((o) => (
+                      <option key={o.id} value={o.name} className="bg-[#18181c]">
+                        {o.name} ({o.source})
                       </option>
                     ))}
                   </select>
                 </div>
+
+                <div className="flex items-stretch">
+                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                    Classe:
+                  </span>
+                  <div className="flex flex-1 flex-wrap items-center gap-1.5 px-2.5 py-1.5">
+                    <select
+                      disabled={readOnly}
+                      value={localSheet.className}
+                      onChange={(e) =>
+                        updateSheet((p) => ({
+                          ...p,
+                          className: e.target.value,
+                          trailName: '',
+                        }))
+                      }
+                      className="bg-transparent text-xs font-bold text-white outline-none"
+                    >
+                      {CLASSES.map((c) => (
+                        <option key={c.name} value={c.name} className="bg-[#18181c]">
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="text-zinc-500">/</span>
+                    <select
+                      disabled={readOnly}
+                      value={localSheet.trailName}
+                      onChange={(e) =>
+                        updateSheet((p) => ({ ...p, trailName: e.target.value }))
+                      }
+                      className="w-auto max-w-[210px] bg-transparent pr-1 text-xs font-semibold text-purple-300 outline-none"
+                    >
+                      <option value="" className="bg-[#18181c]">Sem trilha</option>
+                      {selectedClassObj.trails.map((t) => (
+                        <option key={t.id} value={t.name} className="bg-[#18181c]">
+                          {t.name} ({t.source})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Acoes da direita */}
-          <div className="flex items-center gap-2">
+            {/* Foto 3x4 em destaque à direita (estilo Ref 2) */}
             <button
               type="button"
-              onClick={handleCopyShareLink}
-              title="Copiar link de visualização da ficha"
-              className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:border-purple-500"
+              disabled={readOnly}
+              onClick={() => {
+                if (!readOnly) setShowSettingsModal(true);
+              }}
+              title={readOnly ? localSheet.name : 'Clique para alterar a foto do agente'}
+              className="group relative mx-auto flex h-36 w-28 shrink-0 flex-col items-center justify-center overflow-hidden border-2 border-zinc-700 bg-zinc-900 shadow-md transition hover:border-purple-500 sm:mx-0 sm:h-auto sm:min-h-[132px] sm:w-32"
             >
-              {copiedLink ? (
-                <Check className="h-4 w-4 text-emerald-400" />
+              {localSheet.avatarUrl ? (
+                <>
+                  <img
+                    src={localSheet.avatarUrl}
+                    alt={localSheet.name}
+                    className="h-full w-full object-cover"
+                  />
+                  {!readOnly && (
+                    <span className="absolute inset-x-0 bottom-0 bg-black/75 py-1 text-center text-[10px] font-bold uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100">
+                      Alterar Foto
+                    </span>
+                  )}
+                </>
               ) : (
-                <Share2 className="h-4 w-4" />
+                <div className="flex flex-col items-center justify-center gap-1.5 p-2 text-zinc-500">
+                  <User className="h-9 w-9" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider">
+                    {readOnly ? 'Sem Foto' : 'Foto 3×4'}
+                  </span>
+                </div>
               )}
-              <span className="hidden sm:inline">
-                {copiedLink ? 'Copiado!' : 'Compartilhar'}
-              </span>
             </button>
-            {!readOnly && (
-              <button
-                type="button"
-                onClick={() => setShowSettingsModal(true)}
-                title="Configurações da ficha"
-                className="inline-flex items-center gap-1.5 rounded border border-purple-500/70 bg-purple-600/10 px-3 py-1.5 text-xs font-semibold text-zinc-100 hover:bg-purple-600/20"
-              >
-                <Settings className="h-4 w-4 text-purple-400" />
-                <span>Configurações</span>
-              </button>
-            )}
           </div>
         </div>
       </header>
@@ -666,23 +769,18 @@ export function SheetPage({
                       <div className="mb-1 text-[10px] font-bold uppercase text-purple-300">
                         Estágio
                       </div>
-                      <select
+                      <CompactSelect
                         disabled={readOnly}
-                        value={localSheet.stage ?? 1}
-                        onChange={(e) =>
+                        value={String(localSheet.stage ?? 1)}
+                        options={STAGE_OPTIONS}
+                        onChange={(val) =>
                           updateSheet((p) => ({
                             ...p,
-                            stage: Math.max(1, Math.min(4, Number(e.target.value) || 1)),
+                            stage: Math.max(1, Math.min(4, Number(val) || 1)),
                           }))
                         }
-                        className="font-mono-code w-full rounded border border-purple-500/60 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-400"
-                      >
-                        {[1, 2, 3, 4].map((st) => (
-                          <option key={st} value={st}>
-                            {st}
-                          </option>
-                        ))}
-                      </select>
+                        buttonClassName="font-mono-code w-full rounded border border-purple-500/60 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-400"
+                      />
                     </div>
                   ) : (
                     <>
@@ -691,17 +789,17 @@ export function SheetPage({
                           <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
                             Nível
                           </div>
-                          <input
-                            type="number"
-                            readOnly={readOnly}
-                            value={localSheet.level}
-                            onChange={(e) =>
+                          <CompactSelect
+                            disabled={readOnly}
+                            value={String(localSheet.level)}
+                            options={LEVEL_OPTIONS}
+                            onChange={(val) =>
                               updateSheet((p) => ({
                                 ...p,
-                                level: Math.max(1, Math.min(20, Number(e.target.value) || 1)),
+                                level: Math.max(1, Math.min(20, Number(val) || 1)),
                               }))
                             }
-                            className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                            buttonClassName="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
                           />
                         </div>
                       )}
@@ -710,21 +808,36 @@ export function SheetPage({
                         <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
                           NEX (%)
                         </div>
-                        <input
-                          type="number"
-                          readOnly={readOnly}
-                          value={localSheet.nex}
-                          onChange={(e) =>
-                            updateSheet((p) => ({
-                              ...p,
-                              nex: Math.max(
-                                0,
-                                Math.min(99, Number(e.target.value) || 0)
-                              ),
-                            }))
-                          }
-                          className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
-                        />
+                        {useSepLevel ? (
+                          <input
+                            type="number"
+                            readOnly={readOnly}
+                            value={localSheet.nex}
+                            onChange={(e) =>
+                              updateSheet((p) => ({
+                                ...p,
+                                nex: Math.max(
+                                  0,
+                                  Math.min(99, Number(e.target.value) || 0)
+                                ),
+                              }))
+                            }
+                            className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                          />
+                        ) : (
+                          <CompactSelect
+                            disabled={readOnly}
+                            value={String(localSheet.nex)}
+                            options={NEX_OPTIONS}
+                            onChange={(val) =>
+                              updateSheet((p) => ({
+                                ...p,
+                                nex: Math.max(5, Math.min(99, Number(val) || 5)),
+                              }))
+                            }
+                            buttonClassName="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                          />
+                        )}
                       </div>
                     </>
                   )}
@@ -748,10 +861,10 @@ export function SheetPage({
                   </div>
 
                   <div className={useSepLevel ? '' : 'col-span-2'}>
-                    <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
-                      Desloc.
+                    <div className="mb-1 whitespace-nowrap text-[10px] font-bold uppercase text-zinc-400">
+                      Desloc. ({Math.floor(localSheet.movementMeters / 1.5)}q)
                     </div>
-                    <div className="font-mono-code flex items-center justify-center gap-1 rounded border border-zinc-600 bg-zinc-900 py-1.5 text-xs font-bold text-white">
+                    <div className="font-mono-code flex items-center justify-center gap-0.5 whitespace-nowrap rounded border border-zinc-600 bg-zinc-900 py-1.5 text-sm font-bold text-white">
                       <input
                         type="number"
                         readOnly={readOnly}
@@ -765,11 +878,9 @@ export function SheetPage({
                             ),
                           }))
                         }
-                        className="w-7 bg-transparent text-right outline-none"
+                        className="w-8 bg-transparent text-right outline-none"
                       />
-                      <span>
-                        m / {Math.floor(localSheet.movementMeters / 1.5)}q
-                      </span>
+                      <span>m</span>
                     </div>
                   </div>
                 </div>
@@ -994,7 +1105,7 @@ export function SheetPage({
                           ),
                         }))
                       }
-                      className="font-mono-code bg-transparent text-[11px] text-zinc-400 outline-none"
+                      className={`font-mono-code bg-transparent text-[11px] outline-none ${colorClass}`}
                     >
                       {(['agi', 'for', 'int', 'pre', 'vig'] as AttributeKey[]).map(
                         (k) => (
@@ -1033,37 +1144,34 @@ export function SheetPage({
                       }
                       className={`font-mono-code w-full border-b border-zinc-700 bg-transparent text-center text-xs outline-none ${colorClass}`}
                     >
-                      <option value={0} className="bg-[#18181c] text-zinc-200">
+                      <option value={0} className="bg-[#18181c] skill-train-0">
                         0
                       </option>
-                      <option value={5} className="bg-[#18181c] text-emerald-400">
+                      <option value={5} className="bg-[#18181c] skill-train-5">
                         5
                       </option>
-                      <option value={10} className="bg-[#18181c] text-sky-400">
+                      <option value={10} className="bg-[#18181c] skill-train-10">
                         10
                       </option>
-                      <option value={15} className="bg-[#18181c] text-purple-400">
+                      <option value={15} className="bg-[#18181c] skill-train-15">
                         15
                       </option>
                     </select>
                   </div>
 
                   <div className="col-span-1 px-0.5 text-center">
-                    <input
-                      type="number"
-                      readOnly={readOnly}
+                    <SkillOtherInput
                       value={skill.other}
-                      onChange={(e) =>
+                      readOnly={readOnly}
+                      colorClass={colorClass}
+                      onCommit={(nextVal) =>
                         updateSheet((p) => ({
                           ...p,
                           skills: p.skills.map((s) =>
-                            s.id === skill.id
-                              ? { ...s, other: Number(e.target.value) || 0 }
-                              : s
+                            s.id === skill.id ? { ...s, other: nextVal } : s
                           ),
                         }))
                       }
-                      className="font-mono-code w-full border-b border-zinc-700 bg-transparent text-center text-xs text-zinc-200 outline-none focus:border-purple-500"
                     />
                   </div>
                 </div>
@@ -1435,62 +1543,34 @@ export function SheetPage({
                         </button>
 
                         {open && (
-                          <div className="space-y-2 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-300">
-                            {!readOnly ? (
-                              <>
-                                <input
-                                  type="text"
-                                  value={ab.name}
-                                  onChange={(e) =>
+                          <div className="space-y-3 border-t border-purple-500/40 px-4 py-3 text-xs text-zinc-200">
+                            <p className="whitespace-pre-line text-[13px] leading-relaxed">
+                              {ab.description || 'Sem descrição.'}
+                            </p>
+                            {!readOnly && (
+                              <div className="flex items-center justify-between pt-1">
+                                <button
+                                  type="button"
+                                  onClick={() =>
                                     updateSheet((p) => ({
                                       ...p,
-                                      abilities: p.abilities.map((a) =>
-                                        a.id === ab.id
-                                          ? { ...a, name: e.target.value }
-                                          : a
+                                      abilities: p.abilities.filter(
+                                        (a) => a.id !== ab.id
                                       ),
                                     }))
                                   }
-                                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 font-bold text-white outline-none"
-                                />
-                                <textarea
-                                  rows={3}
-                                  value={ab.description}
-                                  onChange={(e) =>
-                                    updateSheet((p) => ({
-                                      ...p,
-                                      abilities: p.abilities.map((a) =>
-                                        a.id === ab.id
-                                          ? {
-                                              ...a,
-                                              description: e.target.value,
-                                            }
-                                          : a
-                                      ),
-                                    }))
-                                  }
-                                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-zinc-200 outline-none"
-                                />
-                                <div className="flex justify-end">
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      updateSheet((p) => ({
-                                        ...p,
-                                        abilities: p.abilities.filter(
-                                          (a) => a.id !== ab.id
-                                        ),
-                                      }))
-                                    }
-                                    className="inline-flex items-center gap-1 text-rose-400 hover:underline"
-                                  >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                    Remover
-                                  </button>
-                                </div>
-                              </>
-                            ) : (
-                              <p className="whitespace-pre-line leading-relaxed">{ab.description}</p>
+                                  className="text-xs font-bold text-rose-400 hover:underline"
+                                >
+                                  Remover
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingAbility({ ...ab })}
+                                  className="text-xs font-bold text-emerald-400 hover:underline"
+                                >
+                                  Editar
+                                </button>
+                              </div>
                             )}
                           </div>
                         )}
@@ -2228,9 +2308,103 @@ export function SheetPage({
         />
       )}
 
+      {/* Modal Editar Habilidade */}
+      {editingAbility && (
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setEditingAbility(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-2xl rounded-xl border border-zinc-800 bg-[#18181c] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <h3 className="text-base font-bold text-white">Editar Habilidade</h3>
+              <button
+                type="button"
+                onClick={() => setEditingAbility(null)}
+                className="rounded p-1 text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-4 text-xs">
+              <div>
+                <label className="mb-1 block font-bold uppercase text-zinc-400">
+                  Nome*
+                </label>
+                <input
+                  type="text"
+                  value={editingAbility.name}
+                  onChange={(e) =>
+                    setEditingAbility((prev) =>
+                      prev ? { ...prev, name: e.target.value } : null
+                    )
+                  }
+                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none focus:border-purple-500"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-bold uppercase text-zinc-400">
+                  Descrição*
+                </label>
+                <textarea
+                  rows={8}
+                  value={editingAbility.description}
+                  onChange={(e) =>
+                    setEditingAbility((prev) =>
+                      prev ? { ...prev, description: e.target.value } : null
+                    )
+                  }
+                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm leading-relaxed text-zinc-200 outline-none focus:border-purple-500"
+                />
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setEditingAbility(null)}
+                className="rounded border border-zinc-700 px-4 py-2 text-xs font-bold text-zinc-300 hover:bg-zinc-800"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={!editingAbility.name.trim()}
+                onClick={() => {
+                  updateSheet((p) => ({
+                    ...p,
+                    abilities: p.abilities.map((a) =>
+                      a.id === editingAbility.id
+                        ? {
+                            ...a,
+                            name: editingAbility.name.trim(),
+                            description: editingAbility.description,
+                          }
+                        : a
+                    ),
+                  }));
+                  setEditingAbility(null);
+                }}
+                className="rounded bg-purple-600 px-5 py-2 text-xs font-bold text-white hover:bg-purple-500 disabled:opacity-50"
+              >
+                Salvar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Modal Configurações da Ficha */}
       {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowSettingsModal(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
           <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-[#18181c] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-white">

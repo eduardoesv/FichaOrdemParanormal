@@ -63,6 +63,9 @@ export function normalizeImportedSheet(
   const now = Date.now();
   return {
     id: crypto.randomUUID(),
+    ...(typeof candidate.agentCode === 'string' && candidate.agentCode.trim()
+      ? { agentCode: candidate.agentCode.trim() }
+      : {}),
     ownerUid: user.uid,
     ownerName: user.displayName,
     name: candidate.name.trim(),

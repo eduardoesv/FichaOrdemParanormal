@@ -11,6 +11,7 @@ import {
 import {
   createAgentSheet,
   deleteAgentSheet,
+  generateUniqueAgentCode,
   getSheetOnce,
   saveAgentSheet,
   subscribeSheet,
@@ -53,6 +54,25 @@ function buildUrlForRoute(route: RouteState): string {
 }
 
 export function App() {
+  const [dossierTheme, setDossierTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('ficha_ordem_dossier_theme') === 'dark'
+        ? 'dark'
+        : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.dossierTheme = dossierTheme;
+    try {
+      localStorage.setItem('ficha_ordem_dossier_theme', dossierTheme);
+    } catch {
+      // ignore
+    }
+  }, [dossierTheme]);
+
   const [user, setUser] = useState<UserProfile | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
@@ -199,13 +219,17 @@ export function App() {
         setActiveSheetLoading(false);
         if (!doc) {
           navigate({ view: 'home' }, true);
+        } else if (!doc.agentCode && user && doc.ownerUid === user.uid) {
+          void generateUniqueAgentCode().then((code) => {
+            void saveAgentSheet({ ...doc, agentCode: code });
+          });
         }
       },
       () => {
         setActiveSheetLoading(false);
       }
     );
-  }, [selectedSheetId]);
+  }, [selectedSheetId, user]);
 
   const handleCreateSheet = async (params: CreateAgentParams) => {
     if (!user) return;
@@ -217,8 +241,10 @@ export function App() {
   const handleImportSheetRaw = async (raw: unknown) => {
     if (!user) return;
     const normalized = normalizeImportedSheet(raw, user);
-    await saveAgentSheet(normalized);
-    navigate({ view: 'sheet', sheetId: normalized.id });
+    const agentCode = normalized.agentCode || (await generateUniqueAgentCode());
+    const finalSheet = { ...normalized, agentCode };
+    await saveAgentSheet(finalSheet);
+    navigate({ view: 'sheet', sheetId: finalSheet.id });
   };
 
   const handleAcceptIncomingShare = async (updateExisting = false) => {
@@ -228,14 +254,18 @@ export function App() {
         ? sheets.find((s) => s.id === incomingShare.id)
         : undefined;
     const normalized = normalizeImportedSheet(incomingShare, user);
+    const agentCode = existing
+      ? existing.agentCode || normalized.agentCode || (await generateUniqueAgentCode())
+      : await generateUniqueAgentCode();
     const finalSheet: AgentSheet = existing
       ? {
           ...normalized,
           id: existing.id,
+          agentCode,
           createdAt: existing.createdAt,
           avatarUrl: normalized.avatarUrl || existing.avatarUrl,
         }
-      : normalized;
+      : { ...normalized, agentCode };
     await saveAgentSheet(finalSheet);
     setIncomingShare(null);
     clearImportParamsFromUrl();
@@ -250,9 +280,11 @@ export function App() {
 
   const handleDuplicateSheet = async (sheet: AgentSheet) => {
     if (!user) return;
+    const agentCode = await generateUniqueAgentCode();
     const copy: AgentSheet = {
       ...sheet,
       id: crypto.randomUUID(),
+      agentCode,
       ownerUid: user.uid,
       ownerName: user.displayName,
       name: `${sheet.name} (Cópia)`,
@@ -273,41 +305,73 @@ export function App() {
     }
   };
 
+  const activeDocLabel =
+    route.view === 'sheet' && activeSheet?.agentCode
+      ? `ORDO REALITAS // DOC. Nº ${activeSheet.agentCode}`
+      : 'ORDO REALITAS // ARQUIVO DE AGENTES';
+
+  const ribbon = (
+    <div className="dossier-top-ribbon">
+      <div className="flex items-center gap-3">
+        <span className="dossier-stamp-badge">CONFIDENCIAL</span>
+        <span className="hidden sm:inline">{activeDocLabel}</span>
+      </div>
+      <button
+        type="button"
+        className="dossier-theme-toggle"
+        onClick={() => setDossierTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+      >
+        {dossierTheme === 'light' ? '☾ Arquivo Escuro' : '☀ Papel Dossiê'}
+      </button>
+    </div>
+  );
+
   if (route.view === 'sheet') {
     if (activeSheetLoading || !activeSheet) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#111114] text-zinc-300">
-          <div className="flex items-center gap-3">
-            <Loader2 className="h-6 w-6 animate-spin text-purple-400" />
-            <span className="text-sm">Carregando ficha do agente...</span>
+        <>
+          {ribbon}
+          <div className="flex min-h-screen items-center justify-center bg-[#111114] text-zinc-300">
+            <div className="flex items-center gap-3">
+              <Loader2 className="h-6 w-6 animate-spin text-purple-400" />
+              <span className="text-sm">Carregando ficha do agente...</span>
+            </div>
           </div>
-        </div>
+        </>
       );
     }
 
     const isOwner = Boolean(user && activeSheet.ownerUid === user.uid);
     return (
-      <SheetPage
-        sheet={activeSheet}
-        readOnly={!isOwner}
-        onSave={saveAgentSheet}
-        onBack={() => navigate({ view: 'home' })}
-      />
+      <>
+        {ribbon}
+        <SheetPage
+          sheet={activeSheet}
+          readOnly={!isOwner}
+          onSave={saveAgentSheet}
+          onBack={() => navigate({ view: 'home' })}
+        />
+      </>
     );
   }
 
   if (route.view === 'create' && user) {
     return (
-      <CreateAgentPage
-        defaultPlayerName={user.displayName}
-        onCancel={() => navigate({ view: 'home' })}
-        onCreate={handleCreateSheet}
-      />
+      <>
+        {ribbon}
+        <CreateAgentPage
+          defaultPlayerName={user.displayName}
+          onCancel={() => navigate({ view: 'home' })}
+          onCreate={handleCreateSheet}
+        />
+      </>
     );
   }
 
   return (
-    <AgentsHome
+    <>
+      {ribbon}
+      <AgentsHome
       user={user}
       authLoading={authLoading}
       sheets={sheets}
@@ -330,7 +394,8 @@ export function App() {
       onDuplicateSheet={handleDuplicateSheet}
       onDeleteSheet={handleDeleteSheet}
       onSelectSheet={(id) => navigate({ view: 'sheet', sheetId: id })}
-    />
+      />
+    </>
   );
 }
 

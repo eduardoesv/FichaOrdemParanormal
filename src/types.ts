@@ -107,6 +107,7 @@ export interface AgentDescription {
 
 export interface AgentSheet {
   id: string;
+  agentCode?: string; // ex: 'AG-482917' (único entre todos os jogadores)
   ownerUid: string;
   ownerName: string;
   name: string;

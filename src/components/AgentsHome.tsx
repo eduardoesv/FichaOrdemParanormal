@@ -8,8 +8,6 @@ import {
   LogOut,
   Plus,
   Share2,
-  Shield,
-  Sparkles,
   Trash2,
   Upload,
   User,
@@ -120,8 +118,17 @@ export function AgentsHome({
       <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#111114]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600/20 text-purple-400 ring-1 ring-purple-500/40">
-              <Shield className="h-5 w-5" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center">
+              <img
+                src="/ordo-light.png"
+                alt="Ordo Realitas"
+                className="ordo-logo-light h-10 w-10 object-contain"
+              />
+              <img
+                src="/ordo-dark.png"
+                alt="Ordo Realitas"
+                className="ordo-logo-dark h-10 w-10 object-contain"
+              />
             </div>
             <div>
               <h1 className="text-base font-extrabold tracking-tight text-white sm:text-lg">
@@ -296,15 +303,34 @@ export function AgentsHome({
             Carregando sessão...
           </div>
         ) : !user ? (
-          <section className="mx-auto mt-10 max-w-2xl rounded-2xl border border-zinc-800 bg-[#18181c] p-8 text-center shadow-2xl sm:p-12">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-600/20 text-purple-400 ring-1 ring-purple-500/40">
-              <Sparkles className="h-8 w-8" />
+          <section className="mx-auto mt-8 max-w-2xl border-2 border-zinc-800 bg-[#18181c] p-8 text-center shadow-lg sm:p-12">
+            <div className="mb-6 flex items-center justify-between border-b border-zinc-800 pb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+              <span>DOC. Nº OR-001</span>
+              <span className="dossier-stamp-badge">ACESSO RESTRITO</span>
             </div>
-            <h2 className="text-3xl font-black tracking-tight text-white">
-              Fichas de Ordem Paranormal
+
+            <div className="mx-auto mb-5 flex h-28 w-28 items-center justify-center">
+              <img
+                src="/ordo-light.png"
+                alt="Ordo Realitas"
+                className="ordo-logo-light h-28 w-28 object-contain"
+              />
+              <img
+                src="/ordo-dark.png"
+                alt="Ordo Realitas"
+                className="ordo-logo-dark h-28 w-28 object-contain"
+              />
+            </div>
+
+            <div className="text-xs font-bold uppercase tracking-[0.22em] text-zinc-400">
+              ORDO REALITAS
+            </div>
+            <h2 className="mt-2 text-3xl font-black uppercase tracking-wide text-white">
+              Arquivo de Agentes
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-zinc-400">
-              Crie e gerencie todos os seus agentes com catálogo completo do
+            <div className="mx-auto my-4 h-[1.5px] w-24 bg-zinc-700" />
+            <p className="mx-auto max-w-lg text-sm leading-relaxed text-zinc-300">
+              Sistema de dossiês de Ordem Paranormal com catálogo completo do
               Livro Base 1.3, Sobrevivendo ao Horror e Arquivos Secretos —
               origens, trilhas, poderes, rituais com símbolos oficiais, armas,
               modificações e maldições.
@@ -315,10 +341,10 @@ export function AgentsHome({
                 type="button"
                 disabled={signingIn}
                 onClick={handleLogin}
-                className="inline-flex items-center gap-3 rounded-xl bg-white px-7 py-3.5 text-sm font-extrabold text-zinc-950 shadow-xl transition hover:bg-zinc-100 disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center gap-3 bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-zinc-950 transition hover:opacity-90 disabled:opacity-60"
               >
                 {signingIn ? (
-                  <Loader2 className="h-5 w-5 animate-spin text-zinc-700" />
+                  <Loader2 className="h-5 w-5 animate-spin" />
                 ) : (
                   <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                     <path
@@ -345,8 +371,12 @@ export function AgentsHome({
               </button>
             </div>
             {authError && (
-              <p className="mt-3 text-xs text-rose-400">{authError}</p>
+              <p className="mt-3 text-xs text-rose-500">{authError}</p>
             )}
+
+            <div className="mt-8 border-t border-zinc-800 pt-3 text-[11px] italic tracking-[0.2em] text-zinc-400">
+              EMITIDO PELA ORDO REALITAS // USO INTERNO
+            </div>
           </section>
         ) : (
           <div className="space-y-6">
