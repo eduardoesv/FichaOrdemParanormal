@@ -1,0 +1,226 @@
+import {
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  query,
+  setDoc,
+  where,
+} from 'firebase/firestore';
+import { CLASSES, createDefaultSkills, ORIGENS } from '../data/catalog';
+import type { AgentSheet, UserProfile } from '../types';
+import { db, isFirebaseConfigured } from './firebase';
+
+const AGENTS_COLLECTION = 'agents';
+const LOCAL_AGENTS_KEY = 'ficha_ordem_agents_v1';
+
+const localListeners = new Set<() => void>();
+
+function readLocalAgents(): Record<string, AgentSheet> {
+  try {
+    const raw = localStorage.getItem(LOCAL_AGENTS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, AgentSheet>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeLocalAgents(map: Record<string, AgentSheet>): void {
+  localStorage.setItem(LOCAL_AGENTS_KEY, JSON.stringify(map));
+  localListeners.forEach((fn) => fn());
+}
+
+export function subscribeUserSheets(
+  uid: string,
+  onUpdate: (sheets: AgentSheet[]) => void,
+  onError?: (err: Error) => void
+): () => void {
+  if (isFirebaseConfigured && db) {
+    const q = query(
+      collection(db, AGENTS_COLLECTION),
+      where('ownerUid', '==', uid)
+    );
+    return onSnapshot(
+      q,
+      (snap) => {
+        const list = snap.docs
+          .map((d) => ({ ...(d.data() as AgentSheet), id: d.id }))
+          .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+        onUpdate(list);
+      },
+      (err) => onError?.(err)
+    );
+  }
+
+  const emit = () => {
+    const list = Object.values(readLocalAgents())
+      .filter((s) => s.ownerUid === uid)
+      .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+    onUpdate(list);
+  };
+  localListeners.add(emit);
+  emit();
+
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === LOCAL_AGENTS_KEY) emit();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    localListeners.delete(emit);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+export function subscribeSheet(
+  sheetId: string,
+  onUpdate: (sheet: AgentSheet | null) => void,
+  onError?: (err: Error) => void
+): () => void {
+  if (isFirebaseConfigured && db) {
+    return onSnapshot(
+      doc(db, AGENTS_COLLECTION, sheetId),
+      (snap) => {
+        if (!snap.exists()) {
+          onUpdate(null);
+          return;
+        }
+        onUpdate({ ...(snap.data() as AgentSheet), id: snap.id });
+      },
+      (err) => onError?.(err)
+    );
+  }
+
+  const emit = () => {
+    const all = readLocalAgents();
+    onUpdate(all[sheetId] ?? null);
+  };
+  localListeners.add(emit);
+  emit();
+
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === LOCAL_AGENTS_KEY) emit();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    localListeners.delete(emit);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+export interface CreateAgentParams {
+  name: string;
+  origin: string;
+  className: string;
+  trailName: string;
+  useHorrorRules: boolean;
+  nex: number;
+  level: number;
+}
+
+export async function createAgentSheet(
+  user: UserProfile,
+  params: CreateAgentParams
+): Promise<AgentSheet> {
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  const cls = CLASSES.find((c) => c.name === params.className) ?? CLASSES[0];
+  const orig = ORIGENS.find((o) => o.name === params.origin);
+
+  const steps = params.useHorrorRules
+    ? Math.max(0, params.level - 1)
+    : Math.max(0, Math.floor(params.nex / 5) - 1);
+
+  const maxHp = cls.pvInitial + 1 + steps * (cls.pvPerLevel + 1);
+  const maxPe = cls.peInitial + 1 + steps * (cls.pePerLevel + 1);
+  const maxSan = cls.sanInitial + steps * cls.sanPerLevel;
+  const maxPd = cls.pdInitial + 1 + steps * (cls.pdPerLevel + 1);
+
+  const abilities = [];
+  if (orig?.powerName) {
+    abilities.push({
+      id: crypto.randomUUID(),
+      name: `Origem - ${orig.powerName}`,
+      category: 'Origem',
+      cost: '',
+      description: orig.powerDescription,
+      source: orig.source,
+    });
+  }
+
+  const sheet: AgentSheet = {
+    id,
+    ownerUid: user.uid,
+    ownerName: user.displayName,
+    name: params.name.trim(),
+    playerName: user.displayName,
+    avatarUrl: '',
+    origin: params.origin,
+    className: params.className,
+    trailName: params.trailName,
+    useHorrorRules: params.useHorrorRules,
+    level: params.level,
+    nex: params.nex,
+    pePerTurn: Math.max(1, params.useHorrorRules ? params.level : Math.floor(params.nex / 5)),
+    movementMeters: 9,
+    attributes: { agi: 1, for: 1, int: 1, pre: 1, vig: 1 },
+    hp: { current: maxHp, max: maxHp },
+    pe: { current: maxPe, max: maxPe },
+    san: { current: maxSan, max: maxSan },
+    pd: { current: maxPd, max: maxPd },
+    defenseEquip: 0,
+    defenseOther: 0,
+    protectionText: '',
+    resistancesText: '',
+    proficienciesText: cls.proficiencies,
+    skills: createDefaultSkills(),
+    attacks: [],
+    abilities,
+    rituals: [],
+    ritualDTMod: 0,
+    prestigePoints: 0,
+    rank: 'Recruta',
+    creditLimit: 'Baixo',
+    itemLimits: [2, 0, 0, 0],
+    loadMod: 0,
+    inventory: [],
+    description: {
+      notes: '',
+      appearance: '',
+      personality: '',
+      history: '',
+      objective: '',
+    },
+    accent: 'purple',
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  await saveAgentSheet(sheet);
+  return sheet;
+}
+
+export async function saveAgentSheet(sheet: AgentSheet): Promise<void> {
+  const sanitized = JSON.parse(
+    JSON.stringify({ ...sheet, updatedAt: Date.now() })
+  ) as AgentSheet;
+
+  if (isFirebaseConfigured && db) {
+    await setDoc(doc(db, AGENTS_COLLECTION, sanitized.id), sanitized);
+    return;
+  }
+
+  const all = readLocalAgents();
+  all[sanitized.id] = sanitized;
+  writeLocalAgents(all);
+}
+
+export async function deleteAgentSheet(sheetId: string): Promise<void> {
+  if (isFirebaseConfigured && db) {
+    await deleteDoc(doc(db, AGENTS_COLLECTION, sheetId));
+    return;
+  }
+
+  const all = readLocalAgents();
+  delete all[sheetId];
+  writeLocalAgents(all);
+}

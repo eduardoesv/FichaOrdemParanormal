@@ -1,0 +1,159 @@
+export type AttributeKey = 'agi' | 'for' | 'int' | 'pre' | 'vig';
+
+export type TrainingDegree = 0 | 5 | 10 | 15;
+
+export type AgentRank =
+  | 'Recruta'
+  | 'Operador'
+  | 'Agente Especial'
+  | 'Oficial de Operações'
+  | 'Agente de Elite';
+
+export type CreditLimit = 'Baixo' | 'Médio' | 'Alto' | 'Ilimitado';
+
+export type SheetAccent = 'purple' | 'crimson' | 'cyan' | 'emerald' | 'amber';
+
+export interface UserProfile {
+  uid: string;
+  displayName: string;
+  email: string;
+  photoURL?: string;
+}
+
+export interface AgentAttributes {
+  agi: number;
+  for: number;
+  int: number;
+  pre: number;
+  vig: number;
+}
+
+export interface AgentSkill {
+  id: string;
+  name: string;
+  attribute: AttributeKey;
+  training: TrainingDegree;
+  other: number;
+  trainedOnly?: boolean;
+  loadPenalty?: boolean;
+}
+
+export interface AgentAttack {
+  id: string;
+  name: string;
+  skillId: string; // ex: 'luta' ou 'pontaria'
+  attackBonus: number;
+  damage: string; // ex: '1d10'
+  critical: string; // ex: '19/x2' ou '17'
+  range: string;
+  damageType: string;
+  notes: string;
+}
+
+export interface AgentAbility {
+  id: string;
+  name: string;
+  category: string;
+  cost: string;
+  description: string;
+  source?: string;
+  active?: boolean;
+}
+
+export interface AgentRitual {
+  id: string;
+  name: string;
+  element: string;
+  circle: number;
+  execution: string;
+  range: string;
+  target: string;
+  duration: string;
+  resistance: string;
+  description: string;
+  discente: string;
+  verdadeiro: string;
+  normalRoll: string;
+  discenteRoll: string;
+  verdadeiroRoll: string;
+  symbolUrl?: string | null;
+}
+
+export interface AgentInventoryItem {
+  id: string;
+  name: string;
+  type: 'Arma' | 'Munição' | 'Proteção' | 'Geral' | 'Item Amaldiçoado';
+  category: '0' | 'I' | 'II' | 'III' | 'IV';
+  spaces: number;
+  equipped: boolean;
+  damage?: string;
+  critical?: string;
+  range?: string;
+  damageType?: string;
+  defenseBonus?: number;
+  modifications?: string[];
+  description: string;
+}
+
+export interface AgentDescription {
+  notes: string;
+  appearance: string;
+  personality: string;
+  history: string;
+  objective: string;
+}
+
+export interface AgentSheet {
+  id: string;
+  ownerUid: string;
+  ownerName: string;
+  name: string;
+  playerName: string;
+  avatarUrl: string;
+  origin: string;
+  className: string;
+  trailName: string;
+  useHorrorRules: boolean; // true = Sobrevivendo ao Horror (Nivel + PD); false = Ordem 1.3 (PV/PE/SAN)
+  level: number;
+  nex: number;
+  pePerTurn: number;
+  movementMeters: number;
+  attributes: AgentAttributes;
+  hp: { current: number; max: number };
+  pe: { current: number; max: number };
+  san: { current: number; max: number };
+  pd: { current: number; max: number };
+  defenseEquip: number;
+  defenseOther: number;
+  protectionText: string;
+  resistancesText: string;
+  proficienciesText: string;
+  skills: AgentSkill[];
+  attacks: AgentAttack[];
+  abilities: AgentAbility[];
+  rituals: AgentRitual[];
+  ritualDTMod: number;
+  prestigePoints: number;
+  rank: AgentRank;
+  creditLimit: CreditLimit;
+  itemLimits: [number, number, number, number]; // Cat I, II, III, IV
+  loadMod: number;
+  inventory: AgentInventoryItem[];
+  description: AgentDescription;
+  accent: SheetAccent;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface RollToastEntry {
+  id: string;
+  label: string;
+  formula: string;
+  rolls: number[];
+  chosen?: number;
+  bonus: number;
+  total: number;
+  isCrit?: boolean;
+  isFumble?: boolean;
+  timestamp: number;
+}

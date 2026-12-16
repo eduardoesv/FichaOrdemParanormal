@@ -1,0 +1,193 @@
+[
+  {
+    "name": "Combatente",
+    "pvInitial": 20,
+    "pvPerLevel": 4,
+    "peInitial": 2,
+    "pePerLevel": 2,
+    "sanInitial": 12,
+    "sanPerLevel": 3,
+    "pdInitial": 6,
+    "pdPerLevel": 3,
+    "proficiencies": "Armas simples, armas táticas e proteções leves",
+    "trails": [
+      {
+        "id": "aniquilador",
+        "name": "Aniquilador",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "comandante-de-campo",
+        "name": "Comandante de Campo",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "guerreiro",
+        "name": "Guerreiro",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "operacoes-especiais",
+        "name": "Operações Especiais",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "tropa-de-choque",
+        "name": "Tropa de Choque",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "agente-secreto",
+        "name": "Agente Secreto",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "cacador",
+        "name": "Caçador",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "monstruoso",
+        "name": "Monstruoso",
+        "source": "Sobrevivendo ao Horror"
+      }
+    ]
+  },
+  {
+    "name": "Especialista",
+    "pvInitial": 16,
+    "pvPerLevel": 3,
+    "peInitial": 3,
+    "pePerLevel": 3,
+    "sanInitial": 16,
+    "sanPerLevel": 4,
+    "pdInitial": 8,
+    "pdPerLevel": 4,
+    "proficiencies": "Armas simples e proteções leves",
+    "trails": [
+      {
+        "id": "atirador-de-elite",
+        "name": "Atirador de Elite",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "infiltrador",
+        "name": "Infiltrador",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "medico-de-campo",
+        "name": "Médico de Campo",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "negociador",
+        "name": "Negociador",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "tecnico",
+        "name": "Técnico",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "bibliotecario",
+        "name": "Bibliotecário",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "perseverante",
+        "name": "Perseverante",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "muambeiro",
+        "name": "Muambeiro",
+        "source": "Sobrevivendo ao Horror"
+      }
+    ]
+  },
+  {
+    "name": "Ocultista",
+    "pvInitial": 12,
+    "pvPerLevel": 2,
+    "peInitial": 4,
+    "pePerLevel": 4,
+    "sanInitial": 20,
+    "sanPerLevel": 5,
+    "pdInitial": 10,
+    "pdPerLevel": 5,
+    "proficiencies": "Armas simples",
+    "trails": [
+      {
+        "id": "conduite",
+        "name": "Conduíte",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "flagelador",
+        "name": "Flagelador",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "graduado",
+        "name": "Graduado",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "intuitivo",
+        "name": "Intuitivo",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "lamina-paranormal",
+        "name": "Lâmina Paranormal",
+        "source": "Ordem 1.3"
+      },
+      {
+        "id": "exorcista",
+        "name": "Exorcista",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "possuido",
+        "name": "Possuído",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "parapsicologo",
+        "name": "Parapsicólogo",
+        "source": "Sobrevivendo ao Horror"
+      }
+    ]
+  },
+  {
+    "name": "Sobrevivente",
+    "pvInitial": 8,
+    "pvPerLevel": 2,
+    "peInitial": 2,
+    "pePerLevel": 1,
+    "sanInitial": 8,
+    "sanPerLevel": 2,
+    "pdInitial": 4,
+    "pdPerLevel": 2,
+    "proficiencies": "Armas simples",
+    "trails": [
+      {
+        "id": "durao",
+        "name": "Durão",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "esperto",
+        "name": "Esperto",
+        "source": "Sobrevivendo ao Horror"
+      },
+      {
+        "id": "esoterico",
+        "name": "Esotérico",
+        "source": "Sobrevivendo ao Horror"
+      }
+    ]
+  }
+]

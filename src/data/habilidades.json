@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "classe-empenho",
+    "name": "Classe - Empenho",
+    "category": "Sobrevivente",
+    "element": "",
+    "prerequisite": "Sobrevivente",
+    "description": "Você pode gastar 1 PE para receber +2 em um teste de perícia qualquer.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "classe-escolhido-pelo-outro-lado",
+    "name": "Classe - Escolhido pelo Outro Lado",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "Ocultista",
+    "description": "Você teve uma experiência paranormal e foi marcado pelo Outro Lado, absorvendo o conhecimento e poder necessários para realizar rituais. Você pode lançar rituais de 1º círculo (e aprende novos círculos em NEX 25%, 55% e 85%).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "classe-perito",
+    "name": "Classe - Perito",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "Especialista",
+    "description": "Escolha duas perícias nas quais você é treinado (exceto Luta e Pontaria). Quando faz um teste de uma dessas perícias, pode gastar 2 PE para somar +1d6 no resultado do teste (sobe para +1d8 em 25%, +1d10 em 55% e +1d12 em 85%).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "classe-ecletico",
+    "name": "Classe - Eclético",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "Especialista",
+    "description": "Quando faz um teste de uma perícia, você pode gastar 2 PE para receber os benefícios de ser treinado nesta perícia.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "classe-ataque-especial",
+    "name": "Classe - Ataque Especial",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "Combatente",
+    "description": "Quando faz um ataque, você pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano. Conforme avança de NEX, pode gastar +1 PE para receber mais +5 (até +20 em NEX 85%).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "combatente-armas-simples-armas-taticas-e-protecoes-leves-ordem-1-3",
+    "name": "Armas simples, armas táticas e proteções leves",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "NEX 60%.",
+    "description": "TABELA 1.3: O COMBATENTE NEX Habilidades 5% Ataque especial (2 PE, +5) 10% Habilidade de trilha 15% Poder de combatente 20% Aumento de atributo 25% Ataque especial (3 PE, +10) 30% Poder de combatente 35% Grau de treinamento 40% Habilidade de trilha 45% Poder de combatente 50% Aumento de atributo, versatilidade 55% Ataque especial (4 PE, +15) 60% Poder de combatente 65% Habilidade de trilha 70% Grau de treinamento 75% Poder de combatente 80% Aumento de atributo 85% Ataque especial (5 PE, +20) 90% Poder de combatente 95% Aumento de atributo 99% Habilidade de trilha com a mesma arma contra o mesmo alvo, pagando 2 PE por cada ataque já realizado no turno. Ou seja, pode fazer o primeiro ataque extra gastando 2 PE e, se acertar, pode fazer um segundo ataque extra gastando mais 4 PE e assim por diante, até errar um ataque ou atingir o limite de seus PE por rodada. Pré-requisito: NEX 60%. b Sentido Tático. Você pode gastar uma ação de movimento e 2 PE para analisar o ambiente. Se fizer isso, recebe um bônus em Defesa e em testes de resistência igual ao seu Intelecto até o final da cena. Pré-requisitos: Int 2, treinado em Percepção e Tática. b Tanque de Guerra. Se estiver usando uma proteção pesada, a Defesa e a resistência a dano que ela fornece aumentam em +2. Pré-requisito: Proteção Pesada. b Tiro Certeiro. Se estiver usando uma arma de disparo, você soma sua Agilidade nas rolagens de dano e ignora a penalidade contra alvos envolvidos em combate corpo a corpo (mesmo se não usar a ação mirar). Pré-requisito: treinado em Pontaria. b Tiro de Cobertura. Você pode gastar uma ação padrão e 1 PE para disparar uma arma de fogo na direção de um ser no alcance da arma para forçá-lo a se proteger. Faça um teste de Pontaria contra a Vontade do alvo. Se vencer, até o início do seu próximo turno o alvo não pode sair do lugar onde está e sofre –5 em testes de ataque. A critério do mestre, o alvo recebe +5 no teste de Vontade se estiver em um lugar extremamente perigoso, como uma casa em chamas ou um barco afundando. Este é um efeito de medo. b Transcender. Escolha um poder paranormal (veja a página 114). Você recebe o poder escolhido, mas não ganha Sanidade neste aumento de NEX. Você pode escolher este poder várias vezes. b Treinamento em Perícia. Escolha duas perícias.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "combatente-aumento-de-atributo-ordem-1-3",
+    "name": "Aumento de Atributo",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 20%, e novamente em NEX 50%, 80% e 95%, aumente um atributo a sua escolha em +1. Você não pode aumentar um atributo além de 5 desta forma. david lucas paiva freire davidgalaxy217@gmail.com",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "combatente-enganacao-sobrevivendo-ao-horror",
+    "name": "Enganação",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você recebe treina­ mento na perícia escolhida ou, se já for treinado, recebe +2 nela. Como parte do esforço conjunto da sua agência e da Ordem, no início de cada mis­ são você recebe documentos que lhe fornecem privilégios jurí­ dicos especiais. Esses documentos po­ dem incluir a sua identidade verdadeira ou não, e podem ser individuais ou incluir os demais membros da sua equipe (confor­ me apropriado à missão). Os benefícios específicos desses documentos ficam a critério do mestre, mas em geral incluem acesso a locais restritos ou proibidos, permissão para portar armas de fogo e autoridade para assumir a jurisdição de investigações da polícia. Pessoas comuns não conseguem perceber que seus documentos são falsos, mas membros de agências de se­ gurança ou indivíduos veteranos em Crime podem desconfiar de",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "combatente-felix-fontana-sua-veracidade-sobrevivendo-ao-horror",
+    "name": "FELIX FONTANA sua veracidade",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "",
+    "description": "Os documentos Diretor do Setor de Crimes contam como itens operacionais que não ocupam espaço — mas Inabituais cuidado para não perdê-los em locais onde novos não podem ser fornecidos!",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "combatente-grau-de-treinamento-ordem-1-3",
+    "name": "Grau de Treinamento",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 35%, e novamente em NEX 70%, escolha um número de perícias treinadas igual a 2 + Int. Seu grau de treinamento nessas perícias aumenta em um (de treinado para veterano ou de veterano para expert).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "combatente-novos-poderes-de-combatente-b-apego-angustiado-sobrevivendo-ao-horror",
+    "name": "NOVOS PODERES DE COMBATENTE b Apego Angustiado",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "treinado em Luta ou Pontaria.",
+    "description": "Não importa o quão profun­ dos sejam seus ferimentos, você escolhe a agonia enlouquecedora da dor a perder a consciência diante da própria morte. Você não fica inconsciente por estar morrendo, mas sempre que terminar uma rodada nesta condição e consciente, perde 2 pontos de Sanidade. b Caminho para Forca. Se for para alguém do seu grupo ser pego, que seja você. Quando usa a ação sacrifício em uma cena de perseguição (p. 90), você pode gastar 1 PE para fornecer +O extra (para um total de +2O) nos testes dos outros personagens e, quando usa a ação chamar atenção em uma cena de furtividade (p. 92), você pode gastar 1 PE para diminuir a visibilidade de todos os seus aliados próximos em –2 (em vez de –1). b Ciente das Cicatrizes. Acostumado a manusear armas, você aprendeu também a identificar as marcas que elas deixam. Quando faz um teste para encontrar uma pista relacionada a armas ou feri­ mentos (como um teste para necropsia ou para identificar uma arma amaldiçoada), você pode usar Luta ou Pontaria no lugar da perícia original. Pré-requisito: treinado em Luta ou Pontaria. b Correria Desesperada. Você já esteve diante de coisas que não podem ser derrotadas e aprendeu da forma mais trágica que às vezes fugir é a única chance de vitória. Você recebe +3m em seu deslo­ camento e +O em testes de perícia para fugir em uma perseguição (veja p. 90). b Engolir o Choro. Mesmo ferido, você não vai emitir um pio até que a ameaça se afaste. Você não sofre penalidades por condições em testes de perícia para fugir e em testes de Furtividade. b Instinto de Fuga. Sabendo que nem toda batalha pode ser vencida, você desenvolveu um sexto sen­ tido para prever quando é hora de fugir. Quando uma cena de perseguição (ou semelhante) tem início, você recebe +2 em todos os testes de perícia que fizer durante a cena. Pré-requisito: treinado em Intuição. b Mochileiro. Você já precisou pegar a estrada para escapar de perseguidores o suficiente para saber como carregar tudo que precisa. Seu limite de carga aumenta em 5 espaços e você pode se beneficiar de uma vestimenta adicional. Pré-requisito: Vig 2. b Paranoia Defensiva. Você sabe que eles estão lá fora, e fará tudo ao seu alcance para man­ tê-los assim. Uma vez por cena, você pode gastar uma rodada e 3 PE. Se fizer isso, você e cada aliado presente escolhe entre receber +5 na Defesa contra o próximo ataque que sofrer na cena ou receber um bônus de +5 em um único teste de perícia feito até o fim da cena. b Sacrificar os Joelhos. Diante de algo que não pode ser vencido, você abre mão da autopre­ servação para superar seus limites de fuga.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "combatente-presenca-para-intimidacao-sobrevivendo-ao-horror",
+    "name": "Presença para Intimidação",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "",
+    "description": "Além disso, uma vez por cena, pode gas­ tar 1 PE para fazer um teste de In­ timidação para assustar como uma ação livre. NOVAS TRILHAS DE COMBATENTE AGENTE SECRETO Às vezes, um governo precisa lidar com um pro­ blema de forma discreta — por precisar operar fora de sua jurisdição, para não assustar a população ou por vários outros motivos. Quando esse é o caso, usam-se agentes secretos, indivíduos treinados para trabalhar sozinhos ou em pequenos grupos, que contam apenas com suas próprias habilidades, determinação e sorrisos carismáticos. Você se tornou um desses agentes e, por suas ca­ pacidades, foi escolhido para a missão mais confidencial de todas — trabalhar com a Ordo Realitas para proteger a humanidade contra o Outro Lado. NEX 10% - Carteirada. Escolha uma perícia entre Diplomacia ou",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "combatente-protecoes-pesadas-ordem-1-3",
+    "name": "Proteções Pesadas",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "NEX 30%.",
+    "description": "Pré-requisito: NEX 30%. b Reflexos Defensivos. Você recebe +2 em Defesa e em testes de resistência. Pré-requisitos: Agi 2. b Saque Rápido. Você pode sacar ou guardar itens como uma ação livre (em vez de ação de movimento). Além disso, caso esteja usando a regra opcional de contagem de munição, uma vez por rodada pode recarregar uma arma de disparo como uma ação livre. Pré-requisito: treinado em Iniciativa. b Segurar o Gatilho. Sempre que acerta um ataque com uma arma de fogo, pode fazer outro ataque david lucas paiva freire davidgalaxy217@gmail.com CARACTERÍSTICAS 20+VIGOR PONTOS DE VIDA INICIAIS A cada novo nível de exposição 4 PV (+Vig) PONTOS DE ESFORÇO INICIAIS A cada novo nível de exposição 2 PE (+Pre) 2+PRESENÇA 12 SANIDADE INICIAL A cada novo nível de exposição 3 SAN PERÍCIAS TREINADAS Luta ou Pontaria (uma das duas) e Fortitude ou Reflexos (uma das duas), mais uma quantidade de perícias à sua escolha igual a 1 + Intelecto. PROFICIÊNCIAS",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "combatente-uma-vez-por-cena-de-perseguicao-p-sobrevivendo-ao-horror",
+    "name": "Uma vez por cena de perseguição (p",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "treinado em Atletismo.",
+    "description": "90), quando faz a ação esforço extra, você pode gastar 2 PE para passar automaticamente no teste de pe­ rícia. Pré-requisito: treinado em Atletismo. b Sem Tempo, Irmão. Você sabe que pistas são im­ portantes, mas com o paranormal poden­ do surgir a qualquer momento, cada se­ gundo conta. Uma vez por cena de investigação, quando usa a ação facilitar investigação (OPRPG, p. 80), você pode prestar ajuda de forma apressada e descuidada. Você passa auto­ maticamente no teste para au­ xiliar seus aliados, mas faz uma rolagem adicional na tabela de eventos de investigação (p. 82). b Valentão. Em algum momento, a vida lhe ensinou que a brutali­ dade pode ser amedrontadora, e agora esse é seu principal idioma. Você pode usar Força no lugar de",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "combatente-versatilidade-ordem-1-3",
+    "name": "Versatilidade",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 50%, escolha entre receber um poder de combatente ou o primeiro poder de uma trilha de combatente que não a sua. TRILHAS DE COMBATENTE Aniquilador Você é treinado para abater alvos com eficiência e velocidade. Suas armas são suas melhores amigas e você cuida tão bem delas quanto de seus companheiros de equipe. Talvez até melhor. NEX 10% - A Favorita. Escolha uma arma para ser sua favorita, como katana ou fuzil de assalto. A categoria da arma escolhida é reduzida em I. NEX 40% - Técnica Secreta. A categoria da arma favorita passa a ser reduzida em II. Quando faz um ataque com ela, você pode gastar 2 PE para executar um dos efeitos abaixo como parte do ataque. Você pode adicionar mais efeitos gastando +2 PE por efeito adicional. b Amplo. O ataque pode atingir um alvo adicional em seu alcance e adjacente ao original (use o mesmo teste de ataque para ambos). b Destruidor. Aumenta o multiplicador de crítico da arma em +1. NEX 65% - Técnica Sublime. Você adiciona os seguintes efeitos à lista de sua Técnica Secreta: b Letal. Aumenta a margem de ameaça em +2. Você pode escolher este efeito duas vezes para aumentar a margem de ameaça em +5. b Perfurante. Ignora até 5 pontos de resistência a dano de qualquer tipo do alvo. NEX 99% - Máquina de Matar. A categoria da arma favorita passa a ser reduzida em III, ela recebe +2 na margem de ameaça e seu dano aumenta em um dado do mesmo tipo. Comandante de Campo Sem um oficial uma batalha não passa de uma briga de bar. Você é treinado para coordenar e auxiliar seus companheiros em combate, tomando decisões",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "combatente-voce-se-torna-treinado-nessas-pericias-ordem-1-3",
+    "name": "Você se torna treinado nessas perícias",
+    "category": "Combatente",
+    "element": "",
+    "prerequisite": "",
+    "description": "A partir de NEX 35%, você pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-alem-disso-escolha-uma-pericia-qualquer-sobrevivendo-ao-horror",
+    "name": "Além disso, escolha uma perícia qualquer",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você troca o atributo-base dessa perícia para Intelecto.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "especialista-aplicado-em-vez-disso-seu-custo-e-reduzido-em-1-pe-sobrevivendo-ao-horror",
+    "name": "Aplicado, em vez disso seu custo é reduzido em –1 PE",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "NEX 40% - Leitor Contumaz. Você consome livros de forma obstinada. Cada dado de bônus que você rece­ be pela ação de interlúdio ler aumenta para 1d8 e você pode aplicar esse bônus em testes de qualquer perícia. Além disso, quando usa este bônus em um teste, você pode gastar 2 PE para aumentá-lo em +1 dado (de 1d8 para 2d8). NEX 65% - Rato de Biblioteca. Acostuma­ do com bibliotecas, você sabe como extrair informações de qualquer lugar repleto de li­ vros. Se estiver em um ambiente com muitos livros (como uma livraria, uma biblioteca ou um antiquário), você pode gastar alguns minutos (ou, se estiver em uma cena de investigação, uma rodada) para receber os benefícios de uma ação de interlúdio à sua escolha entre ler e revisar caso. Você só pode usar essa habilidade uma vez por cena. NEX 99% - A Força do Saber. Tanto tempo passado entre livros e textos fortaleceu sua mente. Seu Intelecto aumenta em +1 e você soma o valor desse atributo em seu total de PE.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "especialista-aumento-de-atributo-ordem-1-3",
+    "name": "Aumento de Atributo",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 20%, e novamente em NEX 50%, 80% e 95%, aumente um atributo a sua escolha em +1. Você não pode aumentar um atributo além de 5 desta forma.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-especialista-atirador-de-elite-um-tiro-uma-morte-ordem-1-3",
+    "name": "ESPECIALISTA Atirador de Elite Um tiro, uma morte",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Ao contrário dos combatentes, você é perito em neutralizar ameaças de longe, termidavid lucas paiva freire davidgalaxy217@gmail.com nando uma briga antes mesmo que ela comece. Você trata sua arma como uma ferramenta de precisão, sendo capaz de executar façanhas incríveis. NEX 10% - Mira de Elite. Você recebe proficiência com armas de fogo que usam balas longas e soma seu Intelecto em rolagens de dano com essas armas. NEX 40% - Disparo Letal. Quando faz a ação mirar você pode gastar 1 PE para aumentar em +2 a margem de ameaça do próximo ataque que fizer até o final de seu próximo turno. NEX 65% - Disparo Impactante. Quando ataca com uma arma de fogo, você pode gastar 2 PE e, em vez de causar dano, fazer uma manobra entre derrubar, desarmar, empurrar ou quebrar. NEX 99% - Atirar para Matar. Quando faz um acerto crítico com uma arma de fogo, você causa dano máximo, sem precisar rolar dados. Infiltrador Você é um perito em infiltração e sabe neutralizar alvos desprevenidos sem causar alarde. Combinando talento acrobático, destreza manual e conhecimento técnico você é capaz de superar qualquer barreira de defesa, mesmo quando a missão parece impossível. NEX 10% - Ataque Furtivo. Você sabe atingir os pontos vitais de um inimigo distraído. Uma vez por rodada, quando atinge um alvo desprevenido com um ataque corpo a corpo ou em alcance curto, ou um alvo que você esteja flanqueando, você pode gastar 1 PE para causar +1d6 pontos de dano do mesmo tipo da arma. Em NEX 40% o dano adicional aumenta para +2d6, em NEX 65% aumenta para +3d6 e em NEX 99% aumenta para +4d6. NEX 40% - Gatuno. Você recebe +5 em Atletismo e Crime e pode percorrer seu deslocamento normal quando se esconder sem penalidade (veja a perícia",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-engenhosidade-ordem-1-3",
+    "name": "Engenhosidade",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 40%, quando usa sua habilidade Eclético, você pode gastar 2 PE adicionais para receber os benefícios de ser veterano na perícia. Em NEX 75%, pode gastar 4 PE adicionais para receber os benefícios de ser expert na perícia.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-furtividade-ordem-1-3",
+    "name": "Furtividade)",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "NEX 65% - Assassinar. Você pode gastar uma ação de movimento e 3 PE para analisar um alvo em alcance curto. Até o fim de seu próximo turno, seu primeiro Ataque Furtivo que causar dano a ele tem seus dados de dano extras dessa habilidade dobrados. Além disso, se sofrer dano de seu ataque, o alvo fica inconsciente ou morrendo, à sua escolha (Fortitude DT Agi evita). NEX 99% - Sombra Fugaz. Quando faz um teste de Furtividade após atacar ou fazer outra ação chamativa, você pode gastar 3 PE para não sofrer a penalidade de –OOO no teste.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-grau-de-treinamento-ordem-1-3",
+    "name": "Grau de Treinamento",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 35%, e novamente em NEX 70%, escolha um número de perícias treinadas igual a 5 + Int. Seu grau de treinamento nessas perícias aumenta em um (de treinado para veterano ou de veterano para expert).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-int-ordem-1-3",
+    "name": "Int",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "Int 2.",
+    "description": "Pré-requisito: Int 2. b Hacker. Você recebe +5 em testes de Tecnologia para invadir sistemas e diminui o tempo necessário para hackear qualquer sistema para uma ação completa. Pré-requisito: treinado em Tecnologia. b Mãos Rápidas. Ao fazer um teste de Crime, você pode pagar 1 PE para fazê-lo como uma ação livre. Pré-requisitos: Agi 3, treinado em Crime. b Mochila de Utilidades. Um item a sua escolha (exceto armas) conta como uma categoria abaixo e ocupa 1 espaço a menos. b Movimento Tático. Você pode gastar 1 PE para ignorar a penalidade em deslocamento por terreno difícil e por escalar até o final do turno. Pré-requisito: treinado em Atletismo. b Na Trilha Certa. Sempre que tiver sucesso em um teste para procurar pistas, você pode gastar 1 PE para receber +O no próximo teste. Os custos e os bônus são cumulativos (se passar num segundo teste, pode pagar 2 PE para receber um total de +OO no próximo teste, e assim por diante). b Nerd. Você é um repositório de conhecimento útil (e inútil). Uma vez por cena, pode gastar 2 PE para fazer um teste de Atualidades (DT 20). Se passar, recebe uma informação útil para essa cena (se for uma investigação, uma dica para uma pista; se for um combate, uma fraqueza de um inimigo, e assim por diante). A fonte da informação pode ser desde um livro antigo que você leu na biblioteca até um episódio de sua série de ficção favorita. b Ninja Urbano. Você recebe proficiência com armas táticas de ataque corpo a corpo e de disparo david lucas paiva freire davidgalaxy217@gmail.com CARACTERÍSTICAS 16+VIGOR PONTOS DE VIDA INICIAIS A cada novo nível de exposição 3 PV (+Vig) PONTOS DE ESFORÇO INICIAIS A cada novo nível de exposição 3 PE (+Pre) 3+PRESENÇA 16 SANIDADE INICIAL A cada novo nível de exposição 4 SAN PERÍCIAS TREINADAS Uma quantidade de perícias à sua escolha igual a 7 + Intelecto.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-novos-poderes-de-especialista-b-acolher-o-terror-sobrevivendo-ao-horror",
+    "name": "NOVOS PODERES DE ESPECIALISTA b Acolher o Terror",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você já sofreu tanto medo que às vezes aceitar o terror é como voltar para casa.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "especialista-pe-temporarios-que-duram-ate-o-fim-da-missao-sobrevivendo-ao-horror",
+    "name": "PE temporários que duram até o fim da missão",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "treinado em Intuição.",
+    "description": "Esse poder só pode ser usado uma vez em cada pessoa, e apenas em NPCs. Pré-requisito: treinado em Intuição. b Mãos Firmes. Quando há um caçador à espreita, derrubar sequer uma agulha pode ser o suficiente para revelar sua localização. E você não quer que isso aconteça. Quando faz um teste de Furtivida­ de para esconder-se ou para executar uma ação discreta que envolva manipular um objeto (como em uma cena de furtividade), você pode gastar 2 PE para receber +O nesse teste. Pré-requisito: treinado em Furtividade. b Plano de Fuga. A todo momento você está criando cenários imaginários e pos­ sibilidades na sua mente, pensando em estratégias que usaria para escapar de perseguidores. Você pode usar Intelec­ to no lugar de Força para a ação criar obstáculos (p. 90) em uma perseguição. Além disso, uma vez por cena, pode gastar 2 PE para dispensar o teste e ser bem-sucedido nesta ação. b Remoer Memórias. Sua mente está cons­ tantemente revivendo memórias do pas­ sado, sejam elas boas ou ruins. Uma vez por cena, quando faz um teste de perícia baseada em Intelecto ou Presença, você pode gastar 2 PE para substituir esse teste por um teste de Intelecto com DT 15. Pré-requisito: Int 1. PAULO MACHADO Estrategista da Ordo Realitas b Resistir à Pressão. A ansiedade de correr contra o relógio o deixa mais eficiente. Uma vez por cena de investigação, você pode gastar 5 PE para coordenar os esforços de seus companheiros. A urgência da investigação aumenta em 1 rodada, e durante esta rodada adicional todos os personagens (incluindo você) recebem +2 em testes de perícia. Pré-requisito: treinado em Investigação. NOVAS TRILHAS DE ESPECIALISTA BIBLIOTECÁRIO Poucas pessoas lêem tanto quanto você, mas diferente do que imaginam, passar a vida cercado de conhecimento não o torna menos apto. Na verdade, seu vasto conhe­ cimento é muitas vezes a única solução para situações desesperadoras. Alguém precisa ser a chave dos segredos. Alguém precisa saber, mesmo que isso signifique perder. NEX 10% - Conhecimento Prático. Você pode se lembrar de muitas informações úteis de suas leituras. Quando faz um teste de perícia (exceto Luta e Ponta­ ria), você pode gastar 2 PE para mudar o atributo-base da perícia para Int. Se possuir o poder Conhecimento",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "especialista-proficiencias-armas-simples-e-protecoes-leves-ordem-1-3",
+    "name": "PROFICIÊNCIAS Armas simples e proteções leves",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "TABELA 1.4: O ESPECIALISTA NEX Habilidades 5% Eclético, perito (2 PE, +1d6) 10% Habilidade de trilha 15% Poder de especialista 20% Aumento de atributo 25% Perito (3 PE, +1d8) 30% Poder de especialista 35% Grau de treinamento 40% Engenhosidade (veterano), habilidade de trilha 45% Poder de especialista 50% Aumento de atributo, versatilidade 55% Perito (4 PE, +1d10) 60% Poder de especialista 65% Habilidade de trilha 70% Grau de treinamento 75% Engenhosidade (expert), poder de especialista 80% Aumento de atributo 85% Perito (5 PE, +1d12) 90% Poder de especialista 95% Aumento de atributo 99% Habilidade de trilha (exceto de fogo) e +2 em rolagens de dano com armas de corpo a corpo e de disparo. b Pensamento Ágil. Uma vez por rodada, durante uma cena de investigação, você pode gastar 2 PE para fazer uma ação de procurar pistas adicional. b Perito em Explosivos. Você soma seu Intelecto na DT para resistir aos seus explosivos e pode excluir dos efeitos da explosão um número de alvos igual ao seu valor de Intelecto. b Primeira Impressão. Você recebe +OO no primeiro teste de Diplomacia, Enganação, Intimidação ou Intuição que fizer em uma cena. b Transcender. Escolha um poder paranormal (veja a página 114). Você recebe o poder escolhido, mas não ganha Sanidade neste aumento de NEX. Você pode escolher este poder várias vezes. b Treinamento em Perícia. Escolha duas perícias.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-poder-de-especialista-ordem-1-3",
+    "name": "Poder de Especialista",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 15%, você recebe um poder de especialista à sua escolha. Você recebe um novo poder de especialista em NEX 30% e a cada 15% de NEX subsequentes, conforme indicado na tabela. Veja a lista de poderes a seguir. b Artista Marcial. Seus ataques desarmados causam 1d6 pontos de dano, podem causar dano letal e contam como armas ágeis. Em NEX 35%, o dano aumenta para 1d8 e, em NEX 70%, para 1d10. b Balística Avançada. Você recebe proficiência com armas táticas de fogo e +2 em rolagens de dano com armas de fogo. b Conhecimento Aplicado. Quando faz um teste de perícia (exceto Luta e Pontaria), você pode gastar 2 PE para mudar o atributo-base da perícia para",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-versatilidade-ordem-1-3",
+    "name": "Versatilidade",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 50%, escolha entre receber um poder de especialista ou o primeiro poder de uma trilha de especialista que não a sua. TRILHAS DE",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "especialista-voce-pode-se-entregar-para-o-medo-veja-p-sobrevivendo-ao-horror",
+    "name": "Você pode se entregar para o medo (veja p",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "treinado em Crime.",
+    "description": "88) uma vez por sessão de jogo adicional. b Contatos Oportunos. Ao longo de sua vida, você fez amizades úteis com pessoas de vários tipos em muitos lugares. Você pode usar uma ação de interlúdio para acionar seus contatos locais. Você recebe um aliado de um tipo à sua escolha (veja OPRPG, p. 170), que lhe acompanha até o fim da missão ou até ser dispensado. Você só pode ter um desses aliados por vez, e o mestre tem a palavra final sobre a disponibilidade de cada aliado. Pré-requisito: treinado em Crime. b Disfarce Sutil. Você sabe como se disfarçar rapida­ mente, usando pequenos detalhes para alterar sua aparência. Quando faz um disfarce em si mesmo usando Enganação, você pode gastar 1 PE para se disfarçar como uma ação completa e sem ne­ cessidade de um kit de disfarces (se usar um kit, recebe +5 no teste). Pré-requisitos: Pre 2, treinado em Enganação. b Esconderijo Desesperado. Você já esteve diante de coisas que não podem ser derrotadas e aprendeu da forma mais trágica que às vezes se esconder é a única chance de vitória. Você não sofre –O em testes de Furtividade por se mover ao seu desloca­ mento normal. Além disso, em cenas de furtividade (veja p. 92), sempre que passa em um teste para esconder-se, sua visibilidade diminui em –2 (em vez de apenas –1). b Especialista Diletante. A vida lhe ensinou que todo tipo de conhecimento pode ser útil. Você aprende um poder que não pertença à sua classe (exceto poderes de trilha ou paranormais), à sua escolha, cujos pré-requisitos possa cumprir. Pré­ -requisito: NEX 30%. b Flashback. Um novo trauma recente desbloqueia um conhecimento adormecido. Talvez fosse uma memória enterrada fundo em sua mente, ou uma habilidade desenvolvida por seu cérebro como um mecanismo de defesa. Escolha uma origem que não seja a sua. Você recebe o poder dessa origem. b Leitura Fria. Você estudou técnicas de “leitura fria”, a capacidade de analisar e compreender uma pessoa através de suas mais sutis reações. Uma vez em cada interlúdio, se passar alguns minutos interagindo com uma pessoa, ou mesmo obser­ vando-a no mesmo ambiente, você pode fazer três perguntas pessoais sobre ela, tais como “Qual seu filme favorito?”, “Qual sua profissão?” “Tem algum animal de estimação?”. O mestre pode responder com a verdade ou se negar a responder, mas, para cada pergunta não respondida, você recebe 2",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "especialista-voce-se-torna-treinado-nessas-pericias-ordem-1-3",
+    "name": "Você se torna treinado nessas perícias",
+    "category": "Especialista",
+    "element": "",
+    "prerequisite": "",
+    "description": "A partir de NEX 35%, você pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "geral-duas-armas-saque-rapido-e-tiro-certeiro-sobrevivendo-ao-horror",
+    "name": "Duas Armas, Saque Rápido e Tiro Certeiro",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Agi 2.",
+    "description": "Acrobático Você possui um talento natural para piruetas, cam­ balhotas e outras acrobacias complexas. Você recebe treinamento em Acrobacia ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, terreno difícil não reduz seu deslocamento nem o impede de realizar investidas. Pré-requisito: Agi 2. Ás do Volante Você é um apaixonado por velocidade, e tem a co­ ragem (ou falta de juízo) necessária para executar qualquer manobra. Você recebe treinamento em Pi­ lotagem ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, uma vez por rodada, quando um veículo que você está pilotando sofre dano, você pode fazer um teste de Pilotagem (DT igual ao resultado do teste de ataque ou à DT do efeito que causou o dano). Se passar, evita esse dano. Pré-requisito: Agi 2. Atlético Você possui um corpo atlético, resultado de uma fortuita disposição genética ou árduo treinamento. Você recebe treinamento em Atletismo ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, recebe +3m em seu deslocamento. Pré-requisito: For 2. Atraente Seja por pura beleza física ou por sua postura e atitude, você atrai olhares por onde passa. Você recebe +5 em testes de Artes, Diplomacia, Enganação, e Intimida­ ção contra pessoas que possam se sentir fisicamente atraídas por você. Pré-requisito: Pre 2. Dedos Ágeis Você possui uma motricidade fina precisa, particu­ larmente útil para manipular ferramentas delicadas. Você recebe treinamento em Crime ou, se já for trei­ nado nesta perícia, recebe +2 nela. Além disso, pode arrombar com uma ação padrão, furtar com uma ação livre (apenas uma vez por rodada) e sabotar com uma ação completa. Pré-requisito: Agi 2. Detector de Mentiras Você possui uma aptidão para perceber os sutis sinais de alguém que está mentindo. Você recebe treina­ mento em Intuição ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, outros seres sofrem uma penalidade de –10 em testes de Enganação para mentir para você. Pré-requisito: Pre 2. Especialista em Emergências Você recebeu treinamento como socorrista de emer­ gência, e sabe como tratar um paciente em situações de urgência. Você recebe treinamento em Medicina ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, pode aplicar cicatrizantes e medicamen­ tos como uma ação de movimento e, uma vez por rodada, pode sacar um desses itens como uma ação livre. Pré-requisito: Int 2. Estigmado A adrenalina causada pela dor faz você se manter focado no que está acontecendo. Sempre que sofre dano mental de efeitos de medo, você pode conver­ ter esse dano em perda de pontos de vida (se sofre 5 pontos de dano mental de medo você pode, em vez disso, perder 5 pontos de vida). Foco em Perícia Você se dedicou a estudar e treinar os vários por­ menores de uma área de conhecimento específica.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-escolha-uma-pericia-exceto-luta-e-pontaria-sobrevivendo-ao-horror",
+    "name": "Escolha uma perícia (exceto Luta e Pontaria)",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "treinado na perícia escolhida.",
+    "description": "Quando faz um teste dessa perícia, você rola +O. Você pode escolher este poder outras vezes para perícias dife­ rentes. Pré-requisito: treinado na perícia escolhida. Inventário Organizado Você sabe como organizar sua mochila e seu equipa­ mento de forma organizada e racional. Você soma seu",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-fortitude-sobrevivendo-ao-horror",
+    "name": "Fortitude",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Vig 2.",
+    "description": "Pré-requisito: Vig 2. Vontade Inabalável Sua mente é preparada para su­ portar os mais rigorosos trau­ mas. Você recebe +1 PE para cada 10% de NEX (ou para cada 2 níveis, se estiver usando a regra de nível de experiência) e +2 em",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-intelecto-no-limite-de-espacos-que-pode-carregar-sobrevivendo-ao-horror",
+    "name": "Intelecto no limite de espaços que pode carregar",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Int 2.",
+    "description": "Para você, itens muito leves ou pequenos, que normalmente ocupam meio espaço (0,5), em vez disso ocupam 1/4 de espaço (0,25). Pré-requisito: Int 2. TABELA 2.3: PODERES GERAIS Poder Geral Pré-requisitos Acrobático Agi 2 Ás do Volante Agi 2 Atlético For 2 Atraente Pre 2 Dedos Ágeis Agi 2 Detector de Mentiras Pre 2 Especialista em Emergências Int 2 Estigmado — Foco em Perícia Treinado na perícia Inventário Organizado Int 2 Informado Int 2 Interrogador For 2 Mentiroso Nato Pre 2 Observador Int 2 Pai de Pet Pre 2 Palavras de Devoção Pre 2 Parceiro Treinado em Diplomacia, NEX 30% Pensamento Tático Int 2 Personalidade Esotérica Int 2 Persuasivo Pre 2 Pesquisador Científico Int 2 Proativo Agi 2 Provisões de Emergência — Racionalidade Inflexível Int 3 Rato de Computador Int 2 Resposta Rápida Agi 2 Talentoso Pre 2 Teimosia Obstinada Pre 2 Tenacidade Vig 2 Sentidos Aguçados Pre 2 Sobrevivencialista Int 2 Sorrateiro Agi 2 Vitalidade Reforçada Vig 2 Vontade Inabalável Pre 2 Informado Você passa bastante tempo consumindo fo­ focas… bem, notícias sobre o mundo ao seu redor. Você recebe treinamento em Atualida­ des ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, pode usar Atualidades no lugar de qualquer outra perícia para testes envolvendo informações, desde que aprova­ do pelo mestre. Pré-requisito: Int 2. Interrogador Você sabe como usar o medo para extrair todo tipo de informação das outras pessoas. Você recebe treinamento em Intimidação ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, pode fazer testes de Intimidação para coagir como uma ação padrão, mas apenas uma vez por cena contra a mesma pessoa. Pré-requisito: For 2. Mentiroso Nato Você é um cara de pau, capaz de mentir des­ caradamente sem que ninguém perceba. Você recebe treinamento em Enganação ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, a penalidade que você sofre por mentiras muito implausíveis diminui para –O. Pré-requisito: Pre 2. Observador Você possui uma combinação de sentidos apurados para perceber pistas e intelec­ to afiado para processá-las. Você recebe treinamento em Investigação ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, soma seu Intelecto em Intuição. Pré­ -requisito: Int 2. Pai de Pet Você adora animais, e cuida de seus pets como se fossem seus filhos. Você recebe treinamento em Adestramento ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, possui um animal de estimação que o auxilia e o acompanha em suas aventuras. Em termos de jogo, é um aliado que fornece +2 em duas perícias a sua escolha (exceto",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-luta-ou-pontaria-e-aprovadas-pelo-mestre-sobrevivendo-ao-horror",
+    "name": "Luta ou Pontaria e aprovadas pelo mestre)",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Pre 2.",
+    "description": "Pré-requisito: Pre 2. Palavras de Devoção Você combina uma fé verdadeira com o conhecimen­ to dos ritos e tradições de sua religião. Você recebe treinamento em Religião ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, uma vez por cena, pode gastar 3 PE e uma ação completa para executar uma oração para um número de pessoas até o dobro de sua Presença. Até o fim da cena, todos os participantes dessa oração recebem resistência a dano mental 5. Pré-requisito: Pre 2. Parceiro Em algum momento da sua vida, você conquistou uma amizade fiel e verdadeira; alguém disposto a até mesmo a se arriscar para lhe ajudar. Você possui um parceiro, uma pessoa que o acompanha e o auxilia em suas missões. Escolha os detalhes dele, como nome, aparência e personalidade. Em termos de jogo, é um aliado de um tipo à sua escolha (veja OPRPG, p. 171). O parceiro obedece às suas ordens e se arrisca para ajudá-lo, mas, se for maltratado, pode parar de segui-lo (de acordo com o mestre). Se perder seu aliado, você precisa gastar uma folga da Ordem (veja p. 94) para receber outro. Pré-requisitos: treinado em Diplomacia, NEX 30%. Pensamento Tático Você possui uma mente voltada para análises táticas e pensamento estratégico. Você recebe treinamento em Tática ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, quando você passa em um teste de Tática para analisar terreno, você e seus aliados em alcance médio recebem uma ação de movimento adicional na primeira rodada do próximo combate neste terreno (desde que ele ocorra até o fim do dia). Pré-requisito: Int 2. Personalidade Esotérica Você sempre teve uma afinidade com assuntos eso­ téricos. Você recebe +3 PE e recebe treinamento em",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-ocultismo-sobrevivendo-ao-horror",
+    "name": "Ocultismo",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Int 2.",
+    "description": "Se já for treinado nesta perícia, recebe +2 nela. Pré-requisito: Int 2. Persuasivo Você possui uma personalidade diplomática e sabe obter o que deseja por meio de argumentação e con­ versa. Você recebe treinamento em Diplomacia ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, ao fazer um teste para persuasão, a penalidade que você sofre por perguntar ou pedir coisas custosas ou perigosas diminui em –5. Pré-requisito: Pre 2. Pesquisador Científico Você possui um profundo respeito pela ciência e acre­ dita que ela é a resposta para muitos de seus questio­ namentos. Você recebe treinamento em Ciências ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, você pode usar Ciências no lugar de Ocultismo e Sobrevivência para identificar criaturas e animais, respectivamente. Pré-requisito: Int 2. Proativo Seu negócio é fazer as coisas, e não deixar para depois. Você recebe treinamento em Iniciativa ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, ao rolar um 19 ou 20 em pelo menos um dos dados de um teste de Iniciativa, você recebe uma ação padrão adicional em seu primeiro turno. Pré-requisito: Agi 2. Provisões de Emergência Você é um sujeito precavido e mantém uma reserva secreta para quando as coisas ficarem ruins. Você pos­ sui um esconderijo com equipamentos e suprimentos escondidos para uma situação de emergência. Uma vez por missão, você pode usar uma ação de inter­ lúdio para recuperar o conteúdo de seu esconderijo (pessoalmente ou através de algum contato). Você recebe novos equipamentos a sua escolha equivalente à sua patente no início desta missão (como se tivesse uma nova fase de preparação de missão). Racionalidade Inflexível Suas convicções e sua visão de mundo são baseadas em argumentos racionais e lógicos. Você pode usar Intelecto no lugar de Presença como atributo-chave de Vontade e para calcular seus pontos de esforço. Pré-requisito: Int 3. Rato de Computador Você adora computadores e outros dispositivos tecno­ lógicos. Você recebe treinamento em Tecnologia ou, se já for treinado nesta perícia, recebe +2 nela. Você pode hackear, localizar arquivo ou operar dispositivo como uma ação completa e, uma vez por cena de investigação, se tiver acesso a um computador, pode fazer um teste de Tecnologia para procurar pistas sem gastar uma rodada de investigação. Pré-requisito: Int 2. Resposta Rápida Seus reflexos são tão apurados que o permitem agir antes mesmo de você perceber as ameaças de forma consciente. Você recebe treinamento em Reflexos ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, ao falhar em um teste de Percepção para evitar ficar desprevenido, você pode gastar 2",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-pe-para-rolar-novamente-o-teste-usando-reflexos-sobrevivendo-ao-horror",
+    "name": "PE para rolar novamente o teste usando Reflexos",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Agi 2.",
+    "description": "Pré-requisito: Agi 2. Talentoso Você possui inclinação para todas as formas de expres­ são artística. Você recebe treinamento em Artes ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, quando faz um teste de Artes para impressionar, o bônus em perícias que você recebe aumenta em +1 para cada 5 pontos adicionais em que o resultado de seu teste passar a DT. Pré-requisito: Pre 2.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-se-for-bem-sucedido-encerra-a-condicao-morrendo-sobrevivendo-ao-horror",
+    "name": "Se for bem-sucedido, encerra a condição morrendo",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Vig 2.",
+    "description": "Pré-requisito: Vig 2. Sentidos Aguçados Todos os seus sentidos são mais aguçados que o nor­ mal. Você recebe treinamento em Percepção ou, se já for treinado nessa perícia, recebe +2 nela. Além disso, não fica desprevenido contra inimigos que não possa ver e, sempre que erra um ataque devido a camuflagem, pode rolar mais uma vez o dado da chance de falha. Pré-requisito: Pre 2. Sobrevivencialista Você aprecia — ou aprecia enfrentar — a natureza. Você recebe treinamento em Sobrevivência ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, você recebe +2 em testes para resistir a efeitos de clima e terreno difícil natural não reduz seu des­ locamento nem impede que você execute investidas. Pré-requisito: Int 2. Sorrateiro",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-teimosia-obstinada-as-pessoas-chamam-voce-de-teimoso-sobrevivendo-ao-horror",
+    "name": "Teimosia Obstinada As pessoas chamam você de teimoso",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Pre 2.",
+    "description": "Mas elas estão erradas! Você recebe treina­ mento em Vontade ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, quando faz um teste de Vontade contra um efeito que cause uma condição men­ tal ou tente modificar sua categoria de atitude (como o ritual Enfeitiçar), você pode gastar 2 PE para receber +5 neste teste. Pré-requisito: Pre 2. Tenacidade Seu corpo desenvolveu a capacidade de supor­ tar rigores extremos. Você recebe treinamento em Fortitude ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, ao estar morrendo, mas consciente (com pelo menos 1 PV), você pode fazer um teste de Fortitude (DT 20 + 10 por teste anterior na mesma cena) como ação livre.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "geral-voce-sabe-ser-discreto-em-qualquer-situacao-sobrevivendo-ao-horror",
+    "name": "Você sabe ser discreto em qualquer situação",
+    "category": "Geral",
+    "element": "",
+    "prerequisite": "Agi 2.",
+    "description": "Você recebe treinamento em Furtividade ou, se já for trei­ nado nesta perícia, recebe +2 nela. Além disso, você não sofre penalidades por se mover normalmente enquanto está furtivo, nem por seguir alguém em ambientes sem esconderijos ou sem movimento. Pré-requisito: Agi 2. Vitalidade Reforçada Você possui uma capacidade superior de suportar ferimentos. Você recebe +1 PV para cada 5% de NEX (ou para cada nível, se estiver usando a regra de nível de experiência) e +2 em",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "ocultista-aumento-de-atributo-ordem-1-3",
+    "name": "Aumento de Atributo",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 20%, e novamente em NEX 50%, 80% e 95%, aumente um atributo a sua escolha em +1. Você não pode aumentar um atributo além de 5 desta forma.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-de-ocultista-b-deixe-os-sussurros-guiarem-sobrevivendo-ao-horror",
+    "name": "DE OCULTISTA b Deixe os Sussurros Guiarem",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "Int 3.",
+    "description": "Você sabe abrir sua mente para os sussurros do Paranormal, vozes que lhe guiam às custas de sua Sanidade. Uma vez por cena, você pode gastar 2 PE e uma rodada para receber +2 em testes de perícia para investigação até o fim da cena. Entretanto, enquanto este poder estiver ativo, sempre que falha em um teste de perícia, você perde 1 ponto de Sanidade. b Domínio Esotérico. Você estudou a fundo a com­ plexidade de catalisadores esotéricos e aprendeu a combinar suas propriedades paranormais. Ao lançar um ritual, você pode combinar os efeitos de até dois catalisadores ritualísticos diferentes ao mesmo tempo. Pré-requisito: Int 3. b Estalos Macabros. Você sabe colidir pequenos objetos amaldiçoados para gerar distrações for­ tuitas em momentos de necessidade. Quando faz uma ação para atrapalhar a atenção de outro ser (como distrair em uma cena de furtividade ou fin­ tar em combate), você pode gastar 1 PE para usar",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "ocultista-grau-de-treinamento-ordem-1-3",
+    "name": "Grau de Treinamento",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 35%, e novamente em NEX 70%, escolha um número de perícias treinadas igual a 3 + Int. Seu grau de treinamento nessas david lucas paiva freire davidgalaxy217@gmail.com perícias aumenta em um (de treinado para veterano ou de veterano para expert).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-habilidade-de-trilha-ordem-1-3",
+    "name": "Habilidade de Trilha",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 10% você escolhe uma das trilhas de ocultista disponíveis e recebe o primeiro poder da trilha escolhida. Você recebe um novo poder da trilha escolhida respectivamente em NEX 40%, 65% e 99%. Veja a descrição das trilhas nas páginas 34 e 35.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-habilidade-de-trilha-b-guiado-pelo-paranormal-ordem-1-3",
+    "name": "Habilidade de trilha b Guiado pelo Paranormal",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "Especialista em Elemento no elemento escolhido, NEX 45%.",
+    "description": "Uma vez por cena, você pode gastar 2 PE para fazer uma ação de investigação adicional. b Identificação Paranormal. Você recebe +10 em testes de Ocultismo para identificar criaturas, objetos ou rituais. b Improvisar Componentes. Uma vez por cena, você pode gastar uma ação completa para fazer um teste de Investigação (DT 15). Se passar, encontra objetos que podem servir como componentes ritualísticos de um elemento à sua escolha. O mestre define se é possível usar esse poder na cena atual. b Intuição Paranormal. Sempre que usa a ação facilitar investigação, você soma seu Intelecto ou Presença no teste (à sua escolha). b Mestre em Elemento. Escolha um elemento. O custo para lançar rituais desse elemento diminui em –1 PE. Pré-requisitos: Especialista em Elemento no elemento escolhido, NEX 45%. b Ritual Potente. Você soma seu Intelecto nas rolagens de dano ou nos efeitos de cura de seus rituais. Pré-requisito: Int 2. b Ritual Predileto. Escolha um ritual que você conhece. Você reduz em –1 PE o custo do ritual. Essa redução se acumula com reduções fornecidas por outras fontes. b Tatuagem Ritualística. Símbolos marcados em sua pele reduzem em –1 PE o custo de rituais de alcance pessoal que têm você como alvo. b Transcender. Escolha um poder paranormal (veja a página 114). Você recebe o poder escolhido, mas não ganha Sanidade neste aumento de NEX. Você pode escolher este poder várias vezes. b Treinamento em Perícia. Escolha duas perícias.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-ocultismo-em-vez-da-pericia-original-sobrevivendo-ao-horror",
+    "name": "Ocultismo em vez da perícia original",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "Vig 2.",
+    "description": "Se o alvo da sua distração for uma pessoa ou animal, você recebe +5 no teste. b Minha Dor me Impulsiona. Você está acostumado com sacrifícios dolorosos e aprendeu a transformar sua dor em impulso físico. Quando faz um teste de Acrobacia, Atletismo ou Furtividade, você pode gastar 1 PE para receber +1d6 no teste. Você só pode usar este poder se estiver com pelo menos 5 pontos de dano em seus PV. Pré-requisito: Vig 2. b Nos Olhos do Monstro. Por mais assustador que seja encarar o paranormal, fazer isso pode fornecer a chave para escapar dele com vida. Se estiver em uma cena envolvendo uma criatura paranormal, você pode gastar uma rodada e 3 PE para encarar essa criatura (você precisa ser capaz de ver os olhos ou o mais próximo de um “rosto” da criatura, defi­ nido pelo mestre). Se fizer isso, você recebe +5 em testes contra a criatura (exceto testes de ataque) até o fim da cena. b Olhar Sinistro. Aquilo que para outros é quase uma ciência, para você é a imposição da própria vontade. Você pode usar Presença no lugar de Intelecto para Ocultismo e pode usar esta perícia para coagir (veja Intimidação). Pré-requisito: Pre 1. b Sentido Premonitório. Sua exposição paranormal dá outros significados para arrepios e calafrios. Você pode gastar 3 PE para ativar um sentido pre­ monitório. Enquanto seu sentido estiver ativo, você tem um déjà vu do futuro próximo (equivalente a uma rodada). Entre outras coisas, você sabe com uma rodada de antecedência quando a urgência de uma investigação vai acabar, se irá ocorrer um evento na investigação e qual será ele (o mestre rola antecipadamente o evento) e sabe quais ações seus inimigos irão tomar em cenas de furtividade e perseguição (essencialmente, você pode decidir suas próprias ações após ver o resultado das ro­ lagens dos demais envolvidos na cena). O mestre pode aprovar outros usos criativos deste poder. Devido à natureza acelerada e caótica de um com­ bate, este poder não tem efeito nestas cenas. Para manter seu sentido ativado, você deve gastar 1 PE no início de cada rodada. b Sincronia Paranormal. A exposição Paranormal de momentos terríveis que você compartilhou com seus aliados criou uma conexão invisível de Medo entre vocês, como uma linha entrelaçada dos seus destinos. Você pode gastar uma ação padrão e 2 PE para estabelecer uma sincronia mental com qualquer número de personagens, em alcance médio, com os quais você já tenha sobrevivido a pelo menos um encontro com o Paranormal. Essa sincronia é uma conexão inconsciente, e não permite uma troca clara de informações; em ter­ mos de regras, no início de cada rodada em que a sincronia estiver em efeito você pode distribuir uma quantidade de O de bônus igual à sua Presença entre os demais participantes. Estes dados podem ser usados em tes­ tes de perícias baseadas em Intelecto ou Presença e desaparecem no final de cada rodada. Manter a sincronia custa 1 PE no início de cada ro­ dada. Pré-requisito: Pre 2. b Traçado Conjura­ tório. Você conhece versões de proteção e fortalecimento de vários símbolos para­ normais, e pode usá-los para reforçar seus rituais. Você pode gastar 1 PE e uma ação completa tra­ çando um símbolo pa­ ranormal no chão que ocupa um quadrado de 1,5m. Enquanto estiver dentro desse símbolo, você recebe +2 em testes de Ocultismo e de resistência e a DT para resistir aos seus rituais aumenta em +2. O símbolo dura até o fim da cena. AMIR FJELLSPØKELSE Agente independente NOVAS TRILHAS DE OCULTISTA EXORCISTA Da escuridão da noite, quando as sombras se tornam mais densas, emerge um chamado desesperado. Um grito sufocado pela presença maligna que assola uma alma atormentada. É então que o exorcista se ergue para enfrentar o paranormal. Com sua fé como escudo e suas palavras como espada, independente de sua religião ou crença, você mergulha na escuridão, onde a Realidade e o Outro Lado travam uma batalha pelo medo humano. NEX 10% - Revelação do Mal. Qualquer que seja sua fé, seus estu­ dos teológicos o prepararam para perceber os sinais do paranor­ mal. Você recebe treinamento em Religião ou, se já for trei­ nado nesta perícia, recebe +2 nela. Além disso, pode usar essa perícia no lugar de Investigação e Percepção para notar e en­ contrar seres, rastros ou pistas que tenham traços paranormaise no lugar de Ocultismo. NEX 40% - Poder da Fé. Sua fé e o estudo de suas doutrinas religiosas ali­ mentam suas defesas mentais e espiri­ tuais. Você se torna veterano em Reli­ gião ou, se já for veterano, recebe +O nessa perícia. Quando falha em um teste de resistência, você pode gastar 2 PE para repetir o teste usando Re­ ligião, mas deve aceitar o resultado da segunda rolagem, mesmo que seja menor que a primeira. NEX 65% - Parareligiosi­ dade. Você conjura rituais com uma intensidade tão fervorosa que potencializa seus efeitos. Quando conjura um ritual, você pode gastar +2 PE para adicionar a ele um efeito equivalente ao de um catalisador ritualístico a sua escolha.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "ocultista-proficiencias-armas-simples-ordem-1-3",
+    "name": "PROFICIÊNCIAS Armas simples",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "TABELA 1.5: O OCULTISTA NEX Habilidades 5% Escolhido pelo Outro Lado (1º círculo) 10% Habilidade de trilha 15% Poder de ocultista 20% Aumento de atributo 25% Escolhido pelo Outro Lado (2º círculo) 30% Poder de ocultista 35% Grau de treinamento 40% Habilidade de trilha 45% Poder de ocultista 50% Aumento de atributo, versatilidade 55% Escolhido pelo Outro Lado (3º círculo) 60% Poder de ocultista 65% Habilidade de trilha 70% Grau de treinamento 75% Poder de ocultista 80% Aumento de atributo 85% Escolhido pelo Outro Lado (4º círculo) 90% Poder de ocultista 95% Aumento de atributo 99%",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-pv-por-pe-pago-ordem-1-3",
+    "name": "PV por PE pago",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Pontos de vida gastos dessa forma só podem ser recuperados com descanso. NEX 40% - Abraçar a Dor. Sempre que sofrer dano não paranormal, você pode gastar uma reação e 2 PE para reduzir esse dano à metade. NEX 65% - Absorver Agonia. Sempre que reduz um ou mais inimigos a 0 PV com um ritual, você",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-poder-de-ocultista-ordem-1-3",
+    "name": "Poder de Ocultista",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "NEX 60%.",
+    "description": "Em NEX 15%, você recebe um poder de ocultista à sua escolha. Você recebe um novo poder de ocultista em NEX 30% e a cada 15% de NEX subsequentes, conforme indicado na tabela. Veja a lista de poderes a seguir. b Camuflar Ocultismo. Você pode gastar uma ação livre para esconder símbolos e sigilos que estejam desenhados ou gravados em objetos ou em sua pele, tornando-os invisíveis para outras pessoas além de você mesmo. Além disso, quando lança um ritual, pode gastar +2 PE para lançá-lo sem usar componentes ritualísticos e sem gesticular (o que permite conjurar um ritual com as mãos presas), usando apenas concentração. Outros seres só perceberão que você lançou um ritual se passarem num teste de Ocultismo (DT 25). b Criar Selo. Você sabe fabricar selos paranormais de rituais que conheça (veja a página 151). Fabricar um selo gasta uma ação de interlúdio e um número de PE iguais ao custo de conjurar o ritual. Você pode ter um número máximo de selos criados ao mesmo tempo igual à sua Presença. b Envolto em Mistério. Sua aparência e postura assombrosas o permitem manipular e assustar pessoas ignorantes ou supersticiosas. O mestre define o que exatamente você pode fazer e quem se encaixa nessa descrição. Como regra geral, você recebe +5 em Enganação e Intimidação contra pessoas não treinadas em Ocultismo. b Especialista em Elemento. Escolha um elemento. A DT para resistir aos seus rituais desse elemento aumenta em +2. b Ferramentas Paranormais. Você reduz a categoria de um item paranormal em I e pode ativar itens paranormais sem pagar seu custo em PE. b Fluxo de Poder. Você pode manter dois efeitos sustentados de rituais ativos ao mesmo tempo com apenas uma ação livre, pagando o custo de cada efeito separadamente. Pré-requisito: NEX 60%. david lucas paiva freire davidgalaxy217@gmail.com CARACTERÍSTICAS 12+VIGOR PONTOS DE VIDA INICIAIS A cada novo nível de exposição 2 PV (+Vig) PONTOS DE ESFORÇO INICIAIS A cada novo nível de exposição 4 PE (+Pre) 4+PRESENÇA 20 SANIDADE INICIAL A cada novo nível de exposição 5 SAN PERÍCIAS TREINADAS Ocultismo e Vontade, mais uma quantidade de perícias a sua escolha igual a 3 + Intelecto.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-realitas-sobrevivendo-ao-horror",
+    "name": "Realitas",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Mais do que apenas conjuradores de rituais, ocultistas são especialistas em assuntos relacionados ao Outro Lado. Combinando seu conhecimento com uma mente treinada para suportar os horrores que atravessam a Membrana, ocultistas podem ser ver­ dadeiros guardiões da Realidade. Em histórias de sobrevivência, ocultistas talvez sejam os únicos capazes de realmente contra-atacar, usando o Outro Lado contra ele mesmo. Porém, tal poder tem seu custo, e ocultistas nesse gênero tendem a ser figuras trágicas, com destinos selados — afinal, lidar com o paranormal por muito tempo sempre traz consequências irreparáveis. NOVOS PODERES",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "ocultista-versatilidade-ordem-1-3",
+    "name": "Versatilidade",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "Em NEX 50%, escolha entre receber um poder de ocultista ou o primeiro poder de uma trilha de ocultista que não a sua. TRILHAS DE OCULTISTA Conduíte Você domina os aspectos fundamentais da conjuração de rituais e é capaz de aumentar o alcance e velocidade de suas conjurações. Conforme sua conexão com as entidades paranormais aumenta você se torna capaz de interferir com os rituais de outros ocultistas. NEX 10% - Ampliar Ritual. Quando lança um ritual, você pode gastar +2 PE para aumentar seu alcance em um passo (de curto para médio, de médio para longo ou de longo para extremo) ou dobrar sua área de efeito. NEX 40% - Acelerar Ritual. Uma vez por rodada, você pode aumentar o custo de um ritual em 4 PE para conjurá-lo como uma ação livre. NEX 65% - Anular Ritual. Quando for alvo de um ritual, você pode gastar uma quantidade de PE igual ao custo pago por esse ritual e fazer um teste oposto de Ocultismo contra o conjurador. Se vencer, você anula o ritual, cancelando todos os seus efeitos. NEX 99% - Canalizar o Medo. Você aprende o ritual Canalizar o Medo. Flagelador Dor é um poderoso catalisador paranormal e você aprendeu a transformá-la em poder para seus rituais. Quando se torna especialmente poderoso, consegue usar a dor e o sofrimento de seus inimigos como instrumento de seus rituais ocultistas. NEX 10% - Poder do Flagelo. Ao conjurar um ritual, você pode gastar seus próprios pontos de vida para pagar o custo em pontos de esforço, à taxa de 2",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "ocultista-voce-se-torna-treinado-nessas-pericias-ordem-1-3",
+    "name": "Você se torna treinado nessas perícias",
+    "category": "Ocultista",
+    "element": "",
+    "prerequisite": "",
+    "description": "A partir de NEX 35%, você pode escolher perícias nas quais já é treinado para se tornar veterano. A partir de NEX 70%, pode escolher perícias nas quais já é veterano para se tornar expert. Você pode escolher este poder várias vezes.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "origem-saber-e-poder",
+    "name": "Origem (Acadêmico) - Saber é Poder",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Quando faz um teste usando Intelecto, você pode gastar 2 PE para receber +5 nesse teste.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "origem-tecnica-medicinal",
+    "name": "Origem (Agente de Saúde) - Técnica Medicinal",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Sempre que cura um personagem, você adiciona seu Intelecto no total de PV curados.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "origem-acostumado-ao-extremo",
+    "name": "Origem (Astronauta) - Acostumado ao Extremo",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Quando sofre dano de fogo, de frio ou mental, você pode gastar 1 PE para reduzir esse dano em 5. A cada vez que usa esta habilidade novamente na mesma cena, seu custo aumenta em +1 PE.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-fome-do-outro-lado",
+    "name": "Origem (Chef do Outro Lado) - Fome do Outro Lado",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você pode usar partes de criaturas do Outro Lado como ingredientes culiná­ rios. No início de cada missão você pode solicitar essas partes como itens de Categoria I que ocupam 0,5 espaço, e pode obtê-las de criaturas derrotadas (cada criatura Pequena ou maior fornece 1 ingre­ diente paranormal). Você pode gastar uma ação de interlúdio e 1 ingrediente para preparar um prato especial; faça um teste de Profissão (cozinheiro) com DT 15 + O (o mestre oculta o resultado do teste até alguém comer o prato). Se você passar no teste, o prato fornece RD 10 contra o tipo de dano do ele­ mento da criatura cujo ingrediente foi usado. Caso contrário, o prato causa vulnerabilidade a esse tipo de dano. Os efeitos duram até o fim da próxima cena. Independentemente do resultado, se alimentar do paranormal, por menor que seja a porção, gera con­ sequências brutais e permanentes em seu organismo, sendo uma das formas mais rápidas de destruir sua mente. A cada refeição consumida, você perde 1 ponto permanente de Sanidade. Além disso, se estiver usan­ do a regra opcional Nível de Experiência e Nível de Exposição (p. 98), o NEX do personagem aumenta em 3% para cada parte de criatura diferente que ingerir (mesmo que não esteja usando essa regra, use as alterações descritas na regra para personagens que ingerem partes de criaturas dessa forma). A coragem para se beneficiar desses pratos é algo muito mais presente em grupos de cultistas e, por todas essas razões, não é uma ação apoiada pela Ordo Realitas.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-poder-da-amizade",
+    "name": "Origem (Colegial) - Poder da Amizade",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Escolha um personagem para ser seu melhor amigo. Se estiver em alcance médio dele e vocês puderem, pelo menos, trocar olhares, você recebe +2 em todos os testes de perícia. Entre­ tanto, se ele morrer, seu total de PE é reduzido em –1 para cada 5% de NEX até o fim da missão. Se perder seu melhor amigo, você pode escolher outro entre os demais personagens no início da próxima missão.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-conexoes",
+    "name": "Origem (Diplomata) - Conexões",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você recebe +2 em Diplomacia. Além disso, se puder contatar um NPC capaz de lhe au­ xiliar, você pode gastar 10 minutos e 2 PE para substituir um teste de uma perícia relacionada ao conhecimento desse NPC, feito até o fim da cena, por um teste de Diplomacia.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-mutacao",
+    "name": "Origem (Experimento) - Mutação",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você recebe resistência a dano 2 e +2 em uma perícia à sua escolha que seja originalmente baseada em Força, Agilidade ou Vigor. Entretanto, sofre −O em Diplomacia.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-manual-do-sobrevivente",
+    "name": "Origem (Explorador) - Manual do Sobrevivente",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Ao fazer um teste para resistir a armadilhas, clima, doenças, fome, sede, fumaça, sono, sufocamento ou veneno, incluindo de fontes paranormais, você pode gastar 2 PE para receber +5 nesse teste. Além disso, em cenas de in­ terlúdio, você considera condições de sono precárias como normais.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-conhecimento-oculto",
+    "name": "Origem (Fanático por Criaturas) - Conhecimento Oculto",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você pode fazer testes de Ocultismo para identificar criatura a partir de informações como uma imagem, rastros, indícios de sua presença ou outras pistas que o mestre considere suficientes. Se passar, você descobre as características da criatura (conforme descrito na perícia), mas não sua identidade ou tipo específico. Além disso, quando passa em um teste de Ocultismo para identificar criatura, você recebe também +2 em todos os testes contra a criatura até o fim da missão.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-atraves-da-lente",
+    "name": "Origem (Fotógrafo) - Através da Lente",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Quando faz um teste de Investigação ou de Percepção ou para adquirir pistas olhando através de uma câmera ou analisando fotos, você pode gastar 2 PE para receber +5 nesse teste (um personagem que se move olhando através de uma lente anda à metade de seu deslocamento).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-invencao-paranormal",
+    "name": "Origem (Inventor Paranormal) - Invenção Paranormal",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Escolha um ritual de 1º círculo. Você possui um invento paranormal, um item de categoria 0 que ocupa 1 espaço e que permite que você execute o efeito do ritual escolhido. Para ativar o invento, você gasta uma ação padrão (ou a ação necessária para lançar o ritual, o que for maior) e faz um teste de Profissão (engenheiro) com DT 15 +5 para cada ativação na mesma missão. Se passar, o item faz o equivalente a conjurar o ritual em sua forma básica sem pagar seu custo em PE. Se falhar, ele enguiça. Você pode gastar uma ação de interlúdio para fazer a manutenção do seu invento; fazer isso o conserta e redefine sua DT de ativação para 15. Você pode trocar o ritual contido em seu invento no início de cada missão.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-a-culpa-e-das-estrelas",
+    "name": "Origem (Jovem Místico) - A Culpa é das Estrelas",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Escolha um número da sorte entre 1 e 6. No início de cada cena, você pode gastar 1 PE e rolar 1d6. Se o resultado for seu número da sorte, você recebe +2 em testes de perícia até o fim da cena. Caso contrário, na próxima vez que usar esta habilidade, escolha mais um número como número da sorte. Quando rolar um de seus números da sorte, a quantidade de nú­ meros volta a 1. LEGISTA DO TURNO DA NOITE Ivo “Eddu” e Ana Beatriz “Bix” Luto Habitual. Você sofre apenas a metade do dano mental por presenciar uma cena que, a critério do mestre, esteja relacionada à rotina de um legista (como presenciar uma morte, ver um cadáver ou encontrar órgãos humanos). Além disso, quando faz um teste de Medicina para primeiros socorros ou necropsia, você pode gastar 2 PE para receber +5 nesse teste. Arquivos Confidenciais Em um trabalho como o seu, é de se esperar que você já tenha visto muita coisa. No entanto, quando o sol se põe, seus colegas vão embora e a luz artificial deixa cantos sombrios do necrotério, talvez você veja mais do que gostaria. Os sons que poderiam ter sido fruto de sua imaginação se revelaram mais do que um truque da sua própria mente, fazendo você descobrir que nem sempre a morte é o fim de tudo. Perícias treinadas. Ciências e Medicina. TABELA 1.1: NOVAS ORIGENS Origem Perícias treinadas Poder Amigo dos Animais Adestramento e Percepção Companheiro Animal Astronauta Ciências e Fortitude Acostumado ao Extremo Chef do Outro Lado Ocultismo e Profissão (cozinheiro) Fome do Outro Lado Colegial Atualidades e Tecnologia Poder da Amizade Cosplayer Artes e Vontade Não é fantasia, é cosplay! Diplomata Atualidades e Diplomacia Conexões Explorador Fortitude e Sobrevivência Manual do Sobrevivente Experimento Atletismo e Fortitude Mutação Fanático por Criaturas Investigação e Ocultismo Conhecimento Oculto Fotógrafo Artes e Percepção Através da Lente Inventor Paranormal Profissão (engenheiro) e Vontade Invenção Paranormal Jovem Místico Ocultismo e Religião A Culpa é das Estrelas",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-mapa-celeste",
+    "name": "Origem (Psicólogo) - Mapa Celeste",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Desde que possa ver o céu, você sempre sabe as direções dos pontos cardeais e con­ segue chegar sem se perder em qualquer lugar que já tenha visitado ao menos uma vez. Quando faz um teste de Sobrevivência, você pode gastar 2 PE para rolar o teste novamente e escolher o melhor entre os dois resultados. Além disso, em cenas de interlúdio, você considera condições de sono precárias como normais. MERGULHADOR Seja por profissão ou por hobby, você é um aventureiro subaquático que explora os mistérios e maravilhas do mundo submerso. Trajando seu equipamento de mergulho, você consegue se aventurar a grandes profundidades para descobrir um mundo totalmente diferente daquele que conhecemos na superfície. In­ felizmente, no dia em que você olhou para o abismo, ele encarou você de volta. Perícias treinadas. Atletismo e Fortitude. Fôlego de Nadador. Você recebe +5 PV e pode prender a respiração por um número de rodadas igual ao dobro do seu Vigor. Além disso, quando passa em um teste de Atletismo para natação, você avança seu deslocamento normal (em vez da metade). MOTORISTA Você é um caminhoneiro, motorista de aplicativo, motoboy, piloto de corrida, motorista de ambulância ou qualquer outro tipo de condutor profissional. Você levava a vida transportando cargas ou passageiros, até o dia em que suas viagens cruzaram o caminho do Outro Lado. Perícias treinadas. Pilotagem e Reflexos. Mãos no Volante. Você não sofre penalidades em testes de ataque por estar em um veículo em movi­ mento e, sempre que estiver pilotando e tiver que fazer um teste de Pilotagem ou resistência, pode gastar 2 PE para receber +5 nesse teste. NERD ENTUSIASTA Daniel Dill e Lukas Castanho Remate Paranormal Você dedicou muito do seu tempo aprendendo sobre videogames, RPGs de mesa, ficção científica ou qual­ quer outro assunto considerado “nerd”. Sua obsessão em pesquisar fundo seus assuntos de interesse e sua capacidade em lidar com os mais variados temas chamou a atenção de organizações paranormais. Perícias treinadas. Ciências e Tecnologia. O Inteligentão. O bônus que você recebe ao utili­ zar a ação de interlúdio ler aumenta em +1 dado (de +1d6 para +2d6). PSICÓLOGO Luiz Giovane e Matheus Santana Missões Ordem Você se especializou no estudo e tratamento das questões mentais do ser humano. Em sua prática profissional, você teve contato com o paranormal e descobriu que algumas aflições mentais possuem origens sombrias e perigosas. Agora, você emprega seus conhecimentos para enfrentar o Outro Lado. Perícias treinadas. Intuição e Profissão (psicólogo). Terapia. Você pode usar Profissão (psicólogo) como Diplomacia. Além disso, uma vez por rodada, quando você ou um aliado em alcance curto falha em um teste de resistência contra um efeito que causa dano mental, você pode gastar 2 PE para fazer um teste de Profissão (psicólogo) e usar o resultado desse teste no lugar do teste de resistência falho.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-mapa-celeste",
+    "name": "Origem (Repórter Investigativo) - Mapa Celeste",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Desde que possa ver o céu, você sempre sabe as direções dos pontos cardeais e con­ segue chegar sem se perder em qualquer lugar que já tenha visitado ao menos uma vez. Quando faz um teste de Sobrevivência, você pode gastar 2 PE para rolar o teste novamente e escolher o melhor entre os dois resultados. Além disso, em cenas de interlúdio, você considera condições de sono precárias como normais. MERGULHADOR Seja por profissão ou por hobby, você é um aventureiro subaquático que explora os mistérios e maravilhas do mundo submerso. Trajando seu equipamento de mergulho, você consegue se aventurar a grandes profundidades para descobrir um mundo totalmente diferente daquele que conhecemos na superfície. In­ felizmente, no dia em que você olhou para o abismo, ele encarou você de volta. Perícias treinadas. Atletismo e Fortitude. Fôlego de Nadador. Você recebe +5 PV e pode prender a respiração por um número de rodadas igual ao dobro do seu Vigor. Além disso, quando passa em um teste de Atletismo para natação, você avança seu deslocamento normal (em vez da metade). MOTORISTA Você é um caminhoneiro, motorista de aplicativo, motoboy, piloto de corrida, motorista de ambulância ou qualquer outro tipo de condutor profissional. Você levava a vida transportando cargas ou passageiros, até o dia em que suas viagens cruzaram o caminho do Outro Lado. Perícias treinadas. Pilotagem e Reflexos. Mãos no Volante. Você não sofre penalidades em testes de ataque por estar em um veículo em movi­ mento e, sempre que estiver pilotando e tiver que fazer um teste de Pilotagem ou resistência, pode gastar 2 PE para receber +5 nesse teste. NERD ENTUSIASTA Daniel Dill e Lukas Castanho Remate Paranormal Você dedicou muito do seu tempo aprendendo sobre videogames, RPGs de mesa, ficção científica ou qual­ quer outro assunto considerado “nerd”. Sua obsessão em pesquisar fundo seus assuntos de interesse e sua capacidade em lidar com os mais variados temas chamou a atenção de organizações paranormais. Perícias treinadas. Ciências e Tecnologia. O Inteligentão. O bônus que você recebe ao utili­ zar a ação de interlúdio ler aumenta em +1 dado (de +1d6 para +2d6). PSICÓLOGO Luiz Giovane e Matheus Santana Missões Ordem Você se especializou no estudo e tratamento das questões mentais do ser humano. Em sua prática profissional, você teve contato com o paranormal e descobriu que algumas aflições mentais possuem origens sombrias e perigosas. Agora, você emprega seus conhecimentos para enfrentar o Outro Lado. Perícias treinadas. Intuição e Profissão (psicólogo). Terapia. Você pode usar Profissão (psicólogo) como Diplomacia. Além disso, uma vez por rodada, quando você ou um aliado em alcance curto falha em um teste de resistência contra um efeito que causa dano mental, você pode gastar 2 PE para fazer um teste de Profissão (psicólogo) e usar o resultado desse teste no lugar do teste de resistência falho. PROFETIZADO Como qualquer pessoa, você vai morrer. Entretanto, diferente delas, você sabe como isso vai acontecer. De algum jeito, seja por pesadelos, pensamentos intrusivos ou até visões inesperadas, você tem uma premonição clara — ou misteriosa e enigmática — de como serão seus últimos momentos de vida. O mestre pode determinar essa “cena de morte” em segredo e revelar apenas os detalhes que você já premuniu ou ambos podem determinar as condições para esse inevitável falecimento. A cena pode ser bem detalhada ou conter apenas alguns sinais. Por exemplo: “você se vê pendurado em um gancho de carne, sangrando até desfalecer, no subsolo de um açougue” ou “a única coisa de que se lembra é da visão de um gancho”. Será que você é capaz de mudar seu próprio destino? Perícias treinadas. Vontade e mais uma à sua escolha, relacionada a sua premonição. Luta ou Fuga. Conhecer os sinais de sua morte o deixa mais confiante, principalmente quando eles não estão presentes. Você recebe +2 em Vontade. Quando surge uma referência a sua premonição (um objeto semelhante a um gancho, por exemplo, para alguém cuja morte está ligada a morrer em um gancho de carne), uma onda de adrenalina toma seu corpo e seus instintos de luta ou fuga se intensificam. Além do bônus em Vontade, você recebe +2 PE temporários que duram até o fim da cena. REPÓRTER INVESTIGATIVO Você está sempre em busca de histórias significa­ tivas, investigando eventos, entrevistando fontes e analisando dados para descobrir a verdade por trás dos acontecimentos. Profissionais do seu ramo costumam ser curiosos, persistentes e, em muitos casos, éticos em sua busca pela verdade. Por outro lado, essa profissão leva pessoas ao encontro do indescritível, e com você não foi diferente. Perícias treinadas. Atualidades e Investigação. Encontrar a Verdade. Você pode usar Inves­ tigação no lugar de Diplomacia ao fazer testes para persuadir e mudar atitude e, quando faz um teste de Investigação, pode gastar 2 PE para receber +5 nesse teste.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "origem-mao-pesada",
+    "name": "Origem (Vítima) - Mão Pesada",
+    "category": "Origem",
+    "element": "",
+    "prerequisite": "",
+    "description": "Você recebe +2 em rolagens de dano com ataques corpo a corpo. Magnata Você possui muito dinheiro ou patrimônio. Pode ser o herdeiro de uma família antiga ligada ao oculto, ter criado e vendido uma empresa e decidido usar sua riqueza para uma causa maior, ou ter ganho uma loteria após inadvertidamente escolher números amaldiçoados que formavam um ritual. Perícias treinadas. Diplomacia e Pilotagem. Patrocinador da Ordem. Seu limite de crédito é sempre considerado um acima do atual. Mercenário Você é um soldado de aluguel, que trabalha sozinho ou como parte de alguma organização que vende serviços militares. Escoltas e assassinatos fizeram parte de sua rotina por tempo o suficiente para você se envolver em alguma situação com o paranormal. Perícias Treinadas. Iniciativa e Intimidação. Posição de Combate. No primeiro turno de cada cena de ação, você pode gastar 2 PE para receber uma ação de movimento adicional. Militar Você serviu em uma força militar, como o exército ou a marinha. Passou muito tempo treinando com armas de fogo, até se tornar um perito no uso delas. Acostumado a obedecer ordens e partir em missões, está em casa na Ordo Realitas. O inimigo é diferente, mas um tiro bem dado continua resolvendo o problema. Perícias Treinadas. Pontaria e Tática. Para Bellum. Você recebe +2 em rolagens de dano com armas de fogo. Operário Pedreiro, industriário, operador de máquinas em uma fábrica… Você passou uma parte de sua vida em um emprego braçal, desempenhando atividades práticas que lhe deram uma visão pragmática do mundo. Sua rotina mundana, entretanto, foi confrontada de alguma forma pelo paranormal, e você não consegue mais esquecer tudo que viu sobre os mistérios do mundo. david lucas paiva freire davidgalaxy217@gmail.com Perícias Treinadas. Fortitude e Profissão. Ferramenta de Trabalho. Escolha uma arma simples ou tática que, a critério do mestre, poderia ser usada como ferramenta em sua profissão (como uma marreta para um pedreiro). Você sabe usar a arma escolhida e recebe +1 em testes de ataque, rolagens de dano e margem de ameaça com ela. Policial Você fez parte de uma força de segurança pública, civil ou militar. Em alguma patrulha ou chamado se deparou com um caso paranormal e sobreviveu para contar a história. Perícias Treinadas. Percepção e Pontaria. Patrulha. Você recebe +2 em Defesa. Religioso Você é devoto ou sacerdote de uma fé. Independentemente da religião que pratica, se dedica a auxiliar as pessoas com problemas espirituais. A partir disso, teve contato com o paranormal, o que fez com que fosse convocado pela Ordem. Perícias Treinadas. Religião e Vontade. Acalentar. Você recebe +5 em testes de Religião para acalmar. Além disso, quando acalma uma pessoa, ela recebe um número de pontos de Sanidade igual a 1d6 + a sua Presença. Servidor Público Você possuía carreira em um órgão do governo, lidando com burocracia e atendendo pessoas. Sua rotina foi quebrada quando você viu que o prefeito era um cultista ou que a câmara de vereadores se reunia à noite para realizar rituais. Quando os próprios representantes do povo estão dispostos a sacrificá-lo para entidades malignas, onde reside nossa esperança? Hoje, você sabe a resposta para essa pergunta: na Ordo Realitas. Perícias Treinadas. Intuição e Vontade. Espírito Cívico. Sempre que faz um teste para ajudar, você pode gastar 1 PE para aumentar o bônus concedido em +2. Teórico da Conspiração A humanidade nunca pisou na lua. Reptilianos ocupam importantes cargos públicos. A Terra é plana… E secretamente governada pelos Illuminati. Você sabe isso tudo, pois investigou a fundo esses importantes assuntos. Quando sua pesquisa esbarrou no paranormal, você foi recrutado. Na Ordem, sua loucura determinação será usada para um bom propósito. Perícias Treinadas. Investigação e Ocultismo. Eu Já Sabia. Você não se abala tanto com entidades ou anomalias. Afinal, sempre soube que isso tudo existia. Você recebe resistência a dano mental igual ao seu Intelecto. T.I. Programador, engenheiro de software ou simplesmente “o cara da T.I.”, você tem treinamento e experiência para lidar com sistemas informatizados. Seu talento (ou curiosidade exagerada) chamou a atenção da Ordem. Perícias Treinadas. Investigação e Tecnologia. Motor de Busca. A critério do mestre, sempre que tiver acesso a internet, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Tecnologia. Trabalhador Rural Você trabalhava no campo ou em áreas isoladas, como fazendeiro, pescador, biólogo, veterinário… Você se acostumou com o convívio com a natureza e os animais e talvez tenha ouvido uma ou outra história de fantasmas ao redor da fogueira. Em algum momento da sua vida, porém, descobriu que muitas dessas histórias são verdadeiras. Perícias Treinadas. Adestramento e Sobrevivência. Desbravador. Quando faz um teste de Adestramento ou Sobrevivência, você pode gastar 2 PE para receber +5 nesse teste. Além disso, você não sofre penalidade em deslocamento por terreno difícil. david lucas paiva freire davidgalaxy217@gmail.com Trambiqueiro Uma vida digna exige muito trabalho, então é melhor nem tentar. Você vivia de pequenos golpes, jogatina ilegal e falcatruas. Certo dia, enganou a pessoa errada; no dia seguinte, se viu servindo à Ordem. Pelo menos agora tem a chance de usar sua lábia para o bem. Perícias Treinadas. Crime e Enganação. Impostor. Uma vez por cena, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Enganação. Universitário Você era aluno de uma faculdade. Em sua rotina de estudos, provas e festas, acabou descobrindo algo — talvez um livro amaldiçoado na antiga biblioteca do campus? Por seu achado, foi convocado pela Ordem. Agora, estuda com mais afinco: nesse novo curso, ouviu dizer que as provas podem ser mortais. Perícias Treinadas. Atualidades e Investigação. Dedicação. Você recebe +1 PE, e mais 1 PE adicional a cada NEX ímpar (15%, 25%…). Além disso, seu limite de PE por turno aumenta em 1 (em NEX 5% seu limite é 2, em NEX 10% é 3 e assim por diante; isso não afeta a DT de seus efeitos). Vítima Em algum momento de sua vida — infância, juventude ou início da vida adulta — você encontrou o paranormal… E a experiência não foi nada boa. Você viu os espíritos dos mortos, foi atacado por uma entidade ou mesmo foi sequestrado para ser sacrificado em um ritual impedido no último momento. A experiência foi traumática, mas você não se abateu; em vez disso, decidiu lutar para impedir que outros inocentes passem pelo mesmo. E, já tendo sido vítima do paranormal, se tornou habilidoso em evitar perigos. Perícias Treinadas. Reflexos e Vontade. Cicatrizes Psicológicas. Você recebe +1 de Sanidade para cada 5% de NEX.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-a-energia-considera-resultados-mediocres-entediantes-ordem-1-3",
+    "name": "A Energia considera resultados medíocres entediantes",
+    "category": "Paranormal",
+    "element": "Energia/Morte",
+    "prerequisite": "Energia 1.",
+    "description": "Uma vez por rolagem, você pode rolar novamente um resultado 1 em qualquer dado que não seja d20. Afinidade: além disso, uma vez por teste, você pode rolar novamente um resultado 1 em d20. Campo Protetor Você consegue gerar um campo de Energia que o protege de perigos. Quando usa a ação esquiva, você pode gastar 1 PE para receber +5 em Defesa. Pré-requisito: Energia 1. Afinidade: quando usa este poder, você também recebe +5 em Reflexo e, até o início de seu próximo turno, se passar em um teste de Reflexo que reduziria o dano à metade, em vez disso não sofre nenhum dano. Causalidade Fortuita",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-a-energia-o-conduz-rumo-a-descobertas-ordem-1-3",
+    "name": "A Energia o conduz rumo a descobertas",
+    "category": "Paranormal",
+    "element": "Energia/Morte",
+    "prerequisite": "Energia 1.",
+    "description": "Em cenas de investigação, a DT para procurar pistas diminui em –5 para você até você encontrar uma pista. Afinidade: a DT para procurar pistas sempre diminui em –5 para você. Golpe de Sorte Seus ataques recebem +1 na margem de ameaça. Pré-requisito: Energia 1. Afinidade: seus ataques recebem +1 no multiplicador de crítico. Manipular Entropia Nada diverte mais a Energia do que a possibilidade de um desastre ainda maior. Quando outro ser em alcance curto faz um teste de perícia, você pode gastar 2 PE para fazê-lo rolar novamente um dos dados desse teste. Pré-requisito: Energia 1. Afinidade: o alvo rola novamente todos os dados que você escolher. david lucas paiva freire davidgalaxy217@gmail.com PODERES DE MORTE Encarar a Morte Sua conexão com a Morte faz com que você não hesite em situações de perigo. Durante cenas de ação, seu limite de gasto de PE aumenta em +1 (isso não afeta a DT de seus efeitos). Afinidade: durante cenas de ação, seu limite de gasto de PE aumenta em +2 (para um total de +3). Escapar da Morte",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-a-morte-tem-um-interesse-especial-em-sua-caminhada-ordem-1-3",
+    "name": "A Morte tem um interesse especial em sua caminhada",
+    "category": "Paranormal",
+    "element": "Energia/Morte",
+    "prerequisite": "Morte 1.",
+    "description": "Uma vez por cena, quando receber dano que o deixaria com 0 PV, você fica com 1 PV. Não funciona em caso de dano massivo. Pré-requisito: Morte 1. Afinidade: em vez do normal, você evita completamente o dano. Em caso de dano massivo, você fica com 1 PV. Potencial Aprimorado A Morte lhe concede potencial latente de momentos roubados de outro lugar. Você recebe +1 ponto de esforço por NEX. Quando sobe de NEX, os PE que recebe por este poder aumentam de acordo. Por exemplo, se escolher este poder em NEX 30%, recebe 6 PE. Quando subir para NEX 35%, recebe +1 PE adicional, e assim por diante. Afinidade: você recebe +1 PE adicional por NEX (para um total de +2 PE por NEX). Potencial Reaproveitado Você absorve os momentos desperdiçados de outros seres. Uma vez por rodada, quando passa num teste de resistência, você ganha 2 PE temporários cumulativos.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-apatia-herege-saber-tudo-e-perder-tudo-sobrevivendo-ao-horror",
+    "name": "Apatia Herege Saber tudo é perder tudo",
+    "category": "Paranormal",
+    "element": "Paranormal",
+    "prerequisite": "Conhecimento 1.",
+    "description": "Contudo, não se deve su­ bestimar a capacidade de adaptação humana. Ao se conectar com o Conhecimento do Outro Lado, você TABELA 1.6: NOVOS PODERES PARANORMAIS Poder Elemento Pré-requisito Absorver Conhecimento Conhecimento — Antecipar Vitalidade Morte — Apatia Herege Conhecimento Conhecimento 1 Aura de Pavor Morte — Conexão Empática Energia Energia 1 Espreitar da Besta Sangue — Instintos Sanguinários Sangue — Valer-se do Caos Energia — usa as experiências grotescas que já viveu para desligar suas emoções e blindar sua mente. Quando faz um teste contra uma condição de medo, você pode gastar 2 PE para rolar o teste novamente. Você deve aceitar o resultado da segunda rolagem, mesmo que seja menor que a primeira. Pré-requisito: Conhecimento 1. Afinidade: você pode usar esse poder depois de saber se passou no teste, além de poder escolher a melhor rolagem entre as duas. PODERES DE ENERGIA Conexão Empática Você consegue usar a Energia do Outro Lado para se conectar com objetos tecnológicos energizados. Você pode gastar uma ação completa e 2 PE para tocar um objeto elétrico que esteja ligado, como um celular, uma batedeira ou uma máquina de lavar roupa. Até o fim da cena, ou até deixar de tocá-lo, você pode conver­ sar com o objeto como se ele fosse um ser senciente, e de algum jeito consegue escutar respostas. Um objeto tem percepção limitada de seus arredores, e sua personalidade e memórias são definidas apenas pelos arquivos ou programas que contém registrado em si; um objeto não tem lembranças do que ocorreu em seus arredores a não ser que tenha uma câmera e arquivos de vídeo em seu sistema, por exemplo. O objeto possui uma atitude inicial indiferente, mas pode ser persuadido com testes de Diplomacia (objetos normalmente têm Vontade 1, mas objetos particular­ mente sofisticados ou protegidos podem ter Vontade 2 ou 3, a critério do mestre). Apenas você é capaz de “ouvir” o objeto e precisa falar em voz alta para que ele te “escute”. Quando o efeito termina, o item emite um lamento enquanto experimenta uma sensação traumática de morte; se você tentar falar novamente com ele, sua atitude será hostil devido ao sofrimento ao qual foi exposto. Pré-requisito: Energia 1. Afinidade: você recebe +5 em testes de perícias baseadas em Intelecto ou Presença com o item. Valer-se do Caos Você pode tentar manipular o caos do mundo ao seu redor, um ato que fornece grande poder às custas da ordem de sua mente. Quando faz um teste, você pode escolher tentar controlar o caos. Se fizer isso, você recebe +O nesse teste. Entretanto, se o teste for uma falha, ou se o resultado desse d20 adicional (use um dado de cor diferente para identificá-lo) for igual ou menor que 5, você perde 1d4 pontos de Sanidade. Afinidade: você perde Sanidade se o teste for uma falha ou se o resultado do O extra for 1 ou 2.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "paranormal-este-poder-conta-como-um-poder-do-elemento-escolhido-ordem-1-3",
+    "name": "Este poder conta como um poder do elemento escolhido",
+    "category": "Paranormal",
+    "element": "Conhecimento",
+    "prerequisite": "Conhecimento 1.",
+    "description": "Afinidade: aumenta a resistência para 20. PODERES DE CONHECIMENTO Expansão de Conhecimento Você se conecta com o Conhecimento do Outro Lado, rompendo os limites de sua compreensão. Você aprende um poder de classe que não pertença à sua classe (caso o poder possua pré-requisitos, você precisa preenchê-los). Pré-requisito: Conhecimento 1. Afinidade: você aprende um segundo poder de classe que não pertença à sua classe. Percepção Paranormal",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-o-conhecimento-sussurra-em-sua-mente-ordem-1-3",
+    "name": "O Conhecimento sussurra em sua mente",
+    "category": "Paranormal",
+    "element": "Conhecimento",
+    "prerequisite": "Conhecimento 1.",
+    "description": "Em cenas de investigação, sempre que fizer um teste para procurar pistas, você pode rolar novamente um dado com resultado menor que 10. Você deve aceitar a segunda rolagem, mesmo que seja menor que a primeira. Afinidade: você pode rolar novamente até dois dados com resultado menor que 10. Precognição Você possui um “sexto sentido” que o avisa do perigo antes que ele aconteça. Você recebe +2 em Defesa e em testes de resistência. Pré-requisito: Conhecimento 1. Afinidade: você fica imune à condição desprevenido. Sensitivo Você consegue sentir as emoções e intenções de outros seres, como medo, raiva ou malícia, recebendo +5 em testes de Diplomacia, Intimidação e Intuição. Afinidade: quando você faz um teste oposto usando uma dessas perícias, o oponente sofre –O.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-os-pontos-desaparecem-no-final-da-cena-ordem-1-3",
+    "name": "Os pontos desaparecem no final da cena",
+    "category": "Paranormal",
+    "element": "Energia/Morte",
+    "prerequisite": "Morte 2.",
+    "description": "Afinidade: você ganha 3 PE temporários, em vez de 2. Surto Temporal A sua percepção temporal se torna distorcida e espiralizada, fazendo com que a noção de passagem do tempo nunca mais seja a mesma para você. Uma vez por cena, durante seu turno, você pode gastar 3 PE para realizar uma ação padrão adicional. Pré-requisito: Morte 2. Afinidade: em vez de uma vez por cena, você pode usar este poder uma vez por turno.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-sangue-ordem-1-3",
+    "name": "Sangue",
+    "category": "Paranormal",
+    "element": "Sangue",
+    "prerequisite": "Sangue 2.",
+    "description": "Uma vez por turno, quando você usa a ação agredir, pode gastar 1 PE para fazer um ataque adicional com essa arma. A arma dura até o final da cena, e então se desfaz numa poça de sangue coagulado. Afinidade: a arma se torna parte permanente de você e causa 1d10 pontos de dano de Sangue. Sangue de Ferro O seu sangue flui de forma paranormal e agressiva, concedendo vigor não natural. Você recebe +2 ponRESPONDENDO AO OUTRO LADO RESPONDENDO AO OUTRO LADO Assim como somos atraídos pelo mistério do paranormal, entidades do Outro Lado também parecem se interessar por alguns daqueles que buscam transcender e se conectar com elas. Por causa disso, ao entrar no estado de transe de transcender, um personagem pode se sentir inquirido por um dos elementos, como se as perguntas mais íntimas fossem feitas ao próprio cerne de sua existência. \"Você deixaria alguém da sua equipe morrer em seu lugar?\", \"O que você teria feito diferente?\", \"Quem você mais odeia?\" ou até \"Qual seu maior segredo?\" são algumas das perguntas descritas por aqueles que já se conectaram. É como se, em troca das memórias ilógicas da exposição ao paranormal, o Outro Lado quisesse respostas que apenas habitantes da Realidade podem dar. É importante notar que apenas pessoas específicas passam por essa experiência singular e direta com o Outro Lado: aqueles conhecidos como \"Marcados\". N RA david lucas paiva freire davidgalaxy217@gmail.com tos de vida por NEX. Quando sobe de NEX, os PV que recebe por este poder aumentam de acordo. Por exemplo, se escolher este poder em NEX 50%, recebe 20 PV. Quando subir para NEX 55%, recebe +2 PV, e assim por diante. Afinidade: você recebe +5 em Fortitude e se torna imune a venenos e doenças. Sangue Fervente A intensidade da dor desperta em você sentimentos bestiais e prazerosos que você nem imaginava que existiam. Enquanto estiver machucado, você recebe +1 em Agilidade ou Força, à sua escolha (escolha sempre que este efeito for ativado). Pré-requisito: Sangue 2. Afinidade: o bônus que você recebe em Agilidade ou Força aumenta para +2. Sangue Vivo A carnificina não pode parar, o Sangue precisa continuar fluindo. Na primeira vez que ficar machucado durante uma cena, você recebe cura acelerada 2 (veja a página 179). Esse efeito nunca cura você acima da metade dos PV máximos (ou seja, você nunca deixa de estar machucado) e termina no fim da cena ou caso você perca a condição machucado. Pré-requisito: Sangue 1. Afinidade: a cura acelerada aumenta para 5. ORMAL",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "paranormal-transcender-nao-e-apenas-uma-ferramenta-sobrevivendo-ao-horror",
+    "name": "Transcender não é apenas uma ferramenta",
+    "category": "Paranormal",
+    "element": "Paranormal",
+    "prerequisite": "",
+    "description": "É algo que se torna um pedaço de sua identidade. Dizem que, ao voltar do Transcender, você também volta com uma mísera memória do absoluto horror, um fragmento que resta após esquecer quase tudo que viu. Essa lembrança perturbadora é a manifestação que dá origem ao poder adquirido após transcender. PODERES DE SANGUE Espreitar da Besta O Sangue do Outro Lado deu a você o poder de con­ trolar seu corpo e se mover exatamente como as bestas predadoras fazem. Você recebe +5 em Furtividade. Em cenas de perseguição (p. 90), se for o caçador, pode usar Furtividade em vez de Atletismo. Em cenas de furtividade (p. 92), seus movimentos são calculados pelos seus instintos, o que permite que faça ações discretas sem sofrer –O de penalidade. Afinidade: o bônus em Furtividade aumenta para +10. Instintos Sanguinários Ao se conectar com o Sangue do Outro Lado, você desperta instintos animalescos paranormais. Você recebe visão no escuro e faro. Afinidade: seus instintos aguçados transformam o terror da perseguição em uma tempestade viciante de adrenalina. Você não pode mais ser flanqueado, não fica desprevenido e recebe +5 em testes de resistência contra armadilhas da realidade ou paranormais. PODERES DE MORTE Antecipar Vitalidade Sua ligação com a Morte permite que você sacrifi­ que sua vitalidade futura para auxiliar seu presente. Quando faz um teste, você pode acumular uma carga de antecipação para adicionar +O a esse teste. Você pode acumular um máximo de cargas de antecipação igual ao seu Vigor. Enquanto tiver uma carga de an­ tecipação, em sua próxima ação de interlúdio dormir em vez de recuperar pontos de vida você perde uma dessas cargas. Afinidade: você amplia sua capacidade de sacrificar o presente pelo futuro. O limite de cargas de anteci­ pação que você pode acumular aumenta em +2 e você passa a perder 2 cargas por ação dormir. Aura de Pavor Ao receber esse poder, você é tomado por uma aura de Morte que nunca mais o abandona. Do ponto de vista dos outros, é como se o mundo ao seu redor perdesse as cores e se tornasse mais opressor. Você pode gastar 2 PE e uma ação de movimento para deixar uma pessoa ou animal em alcance médio apavorado (Vontade DT Pre reduz para abalado). O alvo não precisa ser capaz de ver você. Esta condição termina ao fim da cena, se o alvo se afastar de você além de alcance médio ou se você usar este efeito em outro alvo. Uma mesma pessoa ou animal só pode sofrer o efeito deste poder uma vez por dia. Afinidade: a DT para resistir ao poder aumenta em +5 e o número de alvos muda para quaisquer pessoas ou animais escolhidos no alcance. PODERES DE CONHECIMENTO Absorver Conhecimento Você se conecta com o Conhecimento do Outro Lado para adquirir informação de forma paranormal, sem precisar gastar tempo de pesquisa. Se estiver empu­ nhando uma fonte de conhecimento escrito (como um livro, um texto aberto em um celular ou uma pedra de runas), você pode gastar 1 PE e uma ação completa para fazer uma pergunta a esta fonte. Se a resposta estiver armazenada na fonte, você a obtém automaticamente. Se usar este poder em conjunto com a ação de interlúdio ler, você aumenta o dado de bônus recebido por esta ação em um passo (de d6 para 1d8, por exemplo). Afinidade: quando usa um ritual de Conhecimento que tenha como alvo 1 pessoa (exceto você), se puder tocar o alvo o custo desse ritual é reduzido em –1 PE.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-aniquilador-nex-10-a-favorita",
+    "name": "Aniquilador (NEX 10%) - A Favorita",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Aniquilador • NEX 10%",
+    "description": "Escolha uma arma para ser sua favorita, como katana ou fuzil de assalto. A categoria da arma escolhida é reduzida em I.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-aniquilador-nex-40-tecnica-secreta",
+    "name": "Aniquilador (NEX 40%) - Técnica Secreta",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Aniquilador • NEX 40%",
+    "description": "A categoria da arma favorita passa a ser reduzida em II. Quando faz um ataque com ela, você pode gastar 2 PE para executar um dos efeitos abaixo como parte do ataque. Você pode adicionar mais efeitos gastando +2 PE por efeito adicional. b Amplo. O ataque pode atingir um alvo adicional em seu alcance e adjacente ao original (use o mesmo teste de ataque para ambos). b Destruidor. Aumenta o multiplicador de crítico da arma em +1.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-aniquilador-nex-65-tecnica-sublime",
+    "name": "Aniquilador (NEX 65%) - Técnica Sublime",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Aniquilador • NEX 65%",
+    "description": "Você adiciona os seguintes efeitos à lista de sua Técnica Secreta: b Letal. Aumenta a margem de ameaça em +2. Você pode escolher este efeito duas vezes para aumentar a margem de ameaça em +5. b Perfurante. Ignora até 5 pontos de resistência a dano de qualquer tipo do alvo.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-aniquilador-nex-99-maquina-de-matar",
+    "name": "Aniquilador (NEX 99%) - Máquina de Matar",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Aniquilador • NEX 99%",
+    "description": "A categoria da arma favorita passa a ser reduzida em III, ela recebe +2 na margem de ameaça e seu dano aumenta em um dado do mesmo tipo.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-comandante-de-campo-nex-10-inspirar-confianca",
+    "name": "Comandante de Campo (NEX 10%) - Inspirar Confiança",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Comandante de Campo • NEX 10%",
+    "description": "Sua liderança inspira seus aliados. Você pode gastar uma reação e 2 PE para fazer um aliado em alcance curto rolar novamente um teste recém realizado.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-comandante-de-campo-nex-40-estrategista",
+    "name": "Comandante de Campo (NEX 40%) - Estrategista",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Comandante de Campo • NEX 40%",
+    "description": "Você pode direcionar aliados em alcance curto. Gaste uma ação padrão e 1 PE por aliado que quiser direcionar (limitado pelo seu Intelecto). No próximo turno dos aliados afetados, eles ganham uma ação de movimento adicional.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-comandante-de-campo-nex-65-brecha-na-guarda",
+    "name": "Comandante de Campo (NEX 65%) - Brecha na Guarda",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Comandante de Campo • NEX 65%",
+    "description": "Uma vez por rodada, quando um aliado causar dano em um inimigo que esteja em seu alcance curto, você pode gastar uma reação e 2 PE para que você ou outro aliado em alcance curto faça um ataque adicional contra o mesmo inimigo. Além disso, o alcance de inspirar confiança e estrategista aumenta para médio.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-comandante-de-campo-nex-99-oficial-comandante",
+    "name": "Comandante de Campo (NEX 99%) - Oficial Comandante",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Comandante de Campo • NEX 99%",
+    "description": "Você pode gastar uma ação padrão e 5 PE para que cada aliado que você possa ver em alcance médio receba uma ação padrão adicional no próximo turno dele.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-guerreiro-nex-10-tecnica-letal",
+    "name": "Guerreiro (NEX 10%) - Técnica Letal",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Guerreiro • NEX 10%",
+    "description": "Você recebe um aumento de +2 na margem de ameaça com todos os seus ataques corpo a corpo.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-guerreiro-nex-40-revidar",
+    "name": "Guerreiro (NEX 40%) - Revidar",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Guerreiro • NEX 40%",
+    "description": "Sempre que bloquear um ataque, você pode gastar uma reação e 2 PE para fazer um ataque corpo a corpo no inimigo que o atacou.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-guerreiro-nex-65-forca-opressora",
+    "name": "Guerreiro (NEX 65%) - Força Opressora",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Guerreiro • NEX 65%",
+    "description": "Quando acerta um ataque corpo a corpo, você pode gastar 1 PE para realizar uma manobra derrubar ou empurrar contra o alvo do ataque como ação livre. Se escolher empurrar, recebe um bônus de +5 para cada 10 pontos de dano que causou no alvo. Se escolher derrubar e vencer no teste oposto, você pode gastar 1 PE para fazer um ataque adicional contra o alvo caído.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-guerreiro-nex-99-potencia-maxima",
+    "name": "Guerreiro (NEX 99%) - Potência Máxima",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Guerreiro • NEX 99%",
+    "description": "Quando usa seu Ataque Especial com armas corpo a corpo, todos os bônus numéricos são dobrados. Por exemplo, se usar 5 PE para receber +5 no ataque e +15 no dano, você recebe +10 no ataque e +30 no dano. david lucas paiva freire davidgalaxy217@gmail.com",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-operacoes-especiais-nex-10-iniciativa-aprimorada",
+    "name": "Operações Especiais (NEX 10%) - Iniciativa Aprimorada",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Operações Especiais • NEX 10%",
+    "description": "Você recebe +5 em Iniciativa e uma ação de movimento adicional na primeira rodada.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-operacoes-especiais-nex-40-ataque-extra",
+    "name": "Operações Especiais (NEX 40%) - Ataque Extra",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Operações Especiais • NEX 40%",
+    "description": "Uma vez por rodada, quando faz um ataque, você pode gastar 2 PE para fazer um ataque adicional.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-operacoes-especiais-nex-65-surto-de-adrenalina",
+    "name": "Operações Especiais (NEX 65%) - Surto de Adrenalina",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Operações Especiais • NEX 65%",
+    "description": "Uma vez por rodada, você pode gastar 5 PE para realizar uma ação padrão ou de movimento adicional.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-operacoes-especiais-nex-99-sempre-alerta",
+    "name": "Operações Especiais (NEX 99%) - Sempre Alerta",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Operações Especiais • NEX 99%",
+    "description": "Você recebe uma ação padrão adicional no início de cada cena de combate.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tropa-de-choque-nex-10-casca-grossa",
+    "name": "Tropa de Choque (NEX 10%) - Casca Grossa",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Tropa de Choque • NEX 10%",
+    "description": "Você recebe +1 PV para cada 5% de NEX e, quando faz um bloqueio, soma seu Vigor na resistência a dano recebida.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tropa-de-choque-nex-40-cai-dentro",
+    "name": "Tropa de Choque (NEX 40%) - Cai Dentro",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Tropa de Choque • NEX 40%",
+    "description": "Sempre que um oponente em alcance curto ataca um de seus aliados, você pode gastar uma reação e 1 PE para fazer com que esse oponente faça um teste de Vontade (DT Vig). Se falhar, o oponente deve atacar você em vez de seu aliado. Este poder só funciona se você puder ser efetivamente atacado e estiver no alcance do ataque (por exemplo, adjacente a um oponente atacando em corpo a corpo ou dentro do alcance de uma arma de ataque à distância). Um oponente que passe no teste de Vontade não pode ser afetado por seu poder Cai Dentro até o final da cena.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tropa-de-choque-nex-65-duro-de-matar",
+    "name": "Tropa de Choque (NEX 65%) - Duro de Matar",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Tropa de Choque • NEX 65%",
+    "description": "Ao sofrer dano não paranormal, você pode gastar uma reação e 2 PE para reduzir esse dano à metade. Em NEX 85%, você pode usar esta habilidade para reduzir dano paranormal.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tropa-de-choque-nex-99-inquebravel",
+    "name": "Tropa de Choque (NEX 99%) - Inquebrável",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Tropa de Choque • NEX 99%",
+    "description": "Enquanto estiver machucado, você recebe +5 na Defesa e resistência a dano 5. Enquanto estiver morrendo, em vez do normal, você não fica indefeso e ainda pode realizar ações. Você ainda segue as regras de morte normalmente.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-atirador-de-elite-nex-10-mira-de-elite",
+    "name": "Atirador de Elite (NEX 10%) - Mira de Elite",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Atirador de Elite • NEX 10%",
+    "description": "Você recebe proficiência com armas de fogo que usam balas longas e soma seu Intelecto em rolagens de dano com essas armas.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-atirador-de-elite-nex-40-disparo-letal",
+    "name": "Atirador de Elite (NEX 40%) - Disparo Letal",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Atirador de Elite • NEX 40%",
+    "description": "Quando faz a ação mirar você pode gastar 1 PE para aumentar em +2 a margem de ameaça do próximo ataque que fizer até o final de seu próximo turno.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-atirador-de-elite-nex-65-disparo-impactante",
+    "name": "Atirador de Elite (NEX 65%) - Disparo Impactante",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Atirador de Elite • NEX 65%",
+    "description": "Quando ataca com uma arma de fogo, você pode gastar 2 PE e, em vez de causar dano, fazer uma manobra entre derrubar, desarmar, empurrar ou quebrar.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-atirador-de-elite-nex-99-atirar-para-matar",
+    "name": "Atirador de Elite (NEX 99%) - Atirar para Matar",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Atirador de Elite • NEX 99%",
+    "description": "Quando faz um acerto crítico com uma arma de fogo, você causa dano máximo, sem precisar rolar dados.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-infiltrador-nex-10-ataque-furtivo",
+    "name": "Infiltrador (NEX 10%) - Ataque Furtivo",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Infiltrador • NEX 10%",
+    "description": "Você sabe atingir os pontos vitais de um inimigo distraído. Uma vez por rodada, quando atinge um alvo desprevenido com um ataque corpo a corpo ou em alcance curto, ou um alvo que você esteja flanqueando, você pode gastar 1 PE para causar +1d6 pontos de dano do mesmo tipo da arma. Em NEX 40% o dano adicional aumenta para +2d6, em NEX 65% aumenta para +3d6 e em NEX 99% aumenta para +4d6.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-infiltrador-nex-40-gatuno",
+    "name": "Infiltrador (NEX 40%) - Gatuno",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Infiltrador • NEX 40%",
+    "description": "Você recebe +5 em Atletismo e Crime e pode percorrer seu deslocamento normal quando se esconder sem penalidade (veja a perícia Furtividade).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-infiltrador-nex-65-assassinar",
+    "name": "Infiltrador (NEX 65%) - Assassinar",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Infiltrador • NEX 65%",
+    "description": "Você pode gastar uma ação de movimento e 3 PE para analisar um alvo em alcance curto. Até o fim de seu próximo turno, seu primeiro Ataque Furtivo que causar dano a ele tem seus dados de dano extras dessa habilidade dobrados. Além disso, se sofrer dano de seu ataque, o alvo fica inconsciente ou morrendo, à sua escolha (Fortitude DT Agi evita).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-infiltrador-nex-99-sombra-fugaz",
+    "name": "Infiltrador (NEX 99%) - Sombra Fugaz",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Infiltrador • NEX 99%",
+    "description": "Quando faz um teste de Furtividade após atacar ou fazer outra ação chamativa, você pode gastar 3 PE para não sofrer a penalidade de –OOO no teste.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-medico-de-campo-nex-10-paramedico",
+    "name": "Médico de Campo (NEX 10%) - Paramédico",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Médico de Campo • NEX 10%",
+    "description": "Você pode usar uma ação padrão e 2 PE para curar 2d10 pontos de vida de si mesmo ou de um aliado adjacente. Você pode curar +1d10 PV respectivamente em NEX 40%, 65% e 99%, gastando +1 PE por dado adicional de cura.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-medico-de-campo-nex-40-equipe-de-trauma",
+    "name": "Médico de Campo (NEX 40%) - Equipe de Trauma",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Médico de Campo • NEX 40%",
+    "description": "Você pode usar uma ação padrão e 2 PE para remover uma condição negativa (exceto morrendo) de um aliado adjacente.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-medico-de-campo-nex-65-resgate",
+    "name": "Médico de Campo (NEX 65%) - Resgate",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Médico de Campo • NEX 65%",
+    "description": "Uma vez por rodada, se estiver em alcance curto de um aliado machucado ou morrendo, você pode se aproximar do aliado com uma ação livre (desde que seja capaz de fazê-lo usando seu deslocamento normal). Além disso, sempre que curar PV ou remover condições do aliado, você e o aliado recebem +5 na Defesa até o início de seu próximo turno. Por fim, para você, o total de espaços ocupados por carregar um personagem é reduzido pela metade.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-medico-de-campo-nex-99-reanimacao",
+    "name": "Médico de Campo (NEX 99%) - Reanimação",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Médico de Campo • NEX 99%",
+    "description": "Uma vez por cena, você pode gastar uma ação completa e 10 PE para trazer de volta à vida um personagem que tenha morrido na mesma cena (exceto morte por dano massivo).",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-negociador-nex-10-eloquencia",
+    "name": "Negociador (NEX 10%) - Eloquência",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Negociador • NEX 10%",
+    "description": "Você pode usar uma ação completa e 1 PE por alvo em alcance curto para afetar outras pessoas com sua fala. Faça um teste de Diplomacia, Enganação ou Intimidação contra a Vontade dos alvos. Se você vencer, os alvos ficam fascinados enquanto você se concentrar (uma ação padrão por rodada). Um alvo hostil ou que esteja envolvido em combate recebe +5 em seu teste de resistência e tem direito a um novo teste por rodada, sempre que você se concentrar. Uma pessoa que passar no teste fica imune a este efeito por um dia.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-negociador-nex-40-discurso-motivador",
+    "name": "Negociador (NEX 40%) - Discurso Motivador",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Negociador • NEX 40%",
+    "description": "Você pode gastar uma ação padrão e 4 PE para inspirar seus aliados david lucas paiva freire davidgalaxy217@gmail.com com suas palavras. Você e todos os seus aliados em alcance curto ganham +O em testes de perícia até o fim da cena. A partir de NEX 65%, você pode gastar 8 PE para fornecer um bônus total de +OO.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-negociador-nex-65-eu-conheco-um-cara",
+    "name": "Negociador (NEX 65%) - Eu Conheço um Cara",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Negociador • NEX 65%",
+    "description": "Uma vez por missão, você pode ativar sua rede de contatos para pedir um favor, como por exemplo trocar todo o equipamento do seu grupo (como se tivesse uma segunda fase de preparação de missão), conseguir um local de descanso ou mesmo ser resgatado de uma cena. O mestre tem a palavra final de quando é possível usar essa habilidade e quais favores podem ser obtidos.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-negociador-nex-99-truque-de-mestre",
+    "name": "Negociador (NEX 99%) - Truque de Mestre",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Negociador • NEX 99%",
+    "description": "Acostumado a uma vida de fingimento e manipulação, você pode gastar 5 PE para simular o efeito de qualquer habilidade que você tenha visto um de seus aliados usar durante a cena. Você ignora os pré-requisitos da habilidade, mas ainda precisa pagar todos os seus custos, incluindo ações, PE e materiais, e ela usa os seus parâmetros de jogo, como se você estivesse usando a habilidade em questão.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tecnico-nex-10-inventario-otimizado",
+    "name": "Técnico (NEX 10%) - Inventário Otimizado",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Técnico • NEX 10%",
+    "description": "Você soma seu Intelecto à sua Força para calcular sua capacidade de carga. Por exemplo, se você tem Força 1 e Intelecto 3, seu inventário tem 20 espaços.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tecnico-nex-40-remendao",
+    "name": "Técnico (NEX 40%) - Remendão",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Técnico • NEX 40%",
+    "description": "Você pode gastar uma ação completa e 1 PE para remover a condição quebrado de um equipamento adjacente até o final da cena. Além disso, qualquer equipamento geral tem sua categoria reduzida em I para você.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tecnico-nex-65-improvisar",
+    "name": "Técnico (NEX 65%) - Improvisar",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Técnico • NEX 65%",
+    "description": "Você pode improvisar equipamentos com materiais ao seu redor. Escolha um equipamento geral e gaste uma ação completa e 2 PE, mais 2 PE por categoria do item escolhido. Você cria uma versão funcional do equipamento, que segue suas regras de espaço e categoria como normal. Ao final da cena, seu equipamento improvisado se torna inútil.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-tecnico-nex-99-preparado-para-tudo",
+    "name": "Técnico (NEX 99%) - Preparado para Tudo",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Técnico • NEX 99%",
+    "description": "Você sempre tem o que precisa para qualquer situação. Sempre que precisar de um item qualquer (exceto armas), pode gastar uma ação de movimento e 3 PE por categoria do item para lembrar que colocou ele no fundo da bolsa! Depois de encontrado, o item segue normalmente as regras de inventário.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-conduite-nex-10-ampliar-ritual",
+    "name": "Conduíte (NEX 10%) - Ampliar Ritual",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Conduíte • NEX 10%",
+    "description": "Quando lança um ritual, você pode gastar +2 PE para aumentar seu alcance em um passo (de curto para médio, de médio para longo ou de longo para extremo) ou dobrar sua área de efeito.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-conduite-nex-40-acelerar-ritual",
+    "name": "Conduíte (NEX 40%) - Acelerar Ritual",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Conduíte • NEX 40%",
+    "description": "Uma vez por rodada, você pode aumentar o custo de um ritual em 4 PE para conjurá-lo como uma ação livre.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-conduite-nex-65-anular-ritual",
+    "name": "Conduíte (NEX 65%) - Anular Ritual",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Conduíte • NEX 65%",
+    "description": "Quando for alvo de um ritual, você pode gastar uma quantidade de PE igual ao custo pago por esse ritual e fazer um teste oposto de Ocultismo contra o conjurador. Se vencer, você anula o ritual, cancelando todos os seus efeitos.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-conduite-nex-99-canalizar-o-medo",
+    "name": "Conduíte (NEX 99%) - Canalizar o Medo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Conduíte • NEX 99%",
+    "description": "Você aprende o ritual Canalizar o Medo.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-flagelador-nex-10-poder-do-flagelo",
+    "name": "Flagelador (NEX 10%) - Poder do Flagelo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Flagelador • NEX 10%",
+    "description": "Ao conjurar um ritual, você pode gastar seus próprios pontos de vida para pagar o custo em pontos de esforço, à taxa de 2 PV por PE pago. Pontos de vida gastos dessa forma só podem ser recuperados com descanso.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-flagelador-nex-40-abracar-a-dor",
+    "name": "Flagelador (NEX 40%) - Abraçar a Dor",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Flagelador • NEX 40%",
+    "description": "Sempre que sofrer dano não paranormal, você pode gastar uma reação e 2 PE para reduzir esse dano à metade.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-flagelador-nex-65-absorver-agonia",
+    "name": "Flagelador (NEX 65%) - Absorver Agonia",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Flagelador • NEX 65%",
+    "description": "Sempre que reduz um ou mais inimigos a 0 PV com um ritual, você",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-flagelador-nex-10-mente-sa",
+    "name": "Flagelador (NEX 10%) - Mente Sã",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Flagelador • NEX 10%",
+    "description": "Você compreende melhor as entidades do Outro Lado, e passa a ser menos abalado por seus efeitos. Você recebe resistência paranormal +5 (+5 em testes de resistência contra efeitos paranormais). recebe uma quantidade de PE temporários igual ao círculo do ritual utilizado. Por exemplo, se ativar esse poder com um ritual de 2º círculo, receberá 2 PE.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-flagelador-nex-99-medo-tangivel",
+    "name": "Flagelador (NEX 99%) - Medo Tangível",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Flagelador • NEX 99%",
+    "description": "Você aprende o ritual Medo Tangível.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-40-presenca-poderosa",
+    "name": "Graduado (NEX 40%) - Presença Poderosa",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 40%",
+    "description": "Sua resiliência mental faz com que você possa extrair mais do Outro Lado. Você adiciona sua Presença ao seu limite de PE por turno, mas apenas para conjurar rituais (não para DT). Você foca seus estudos em se tornar um conjurador versátil e poderoso, conhecendo mais rituais que os outros ocultistas e sendo capaz de torná-los mais difíceis de serem resistidos. Seu objetivo é desvendar e dominar os segredos do Outro Lado, custe o que custar.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-65-inabalavel",
+    "name": "Graduado (NEX 65%) - Inabalável",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 65%",
+    "description": "Você recebe resistência a dano mental e paranormal 10. Além disso, quando é alvo de um efeito paranormal que permite um teste de Vontade para reduzir o dano à metade, você não sofre dano algum se passar.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-10-saber-ampliado",
+    "name": "Graduado (NEX 10%) - Saber Ampliado",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 10%",
+    "description": "Você aprende um ritual de 1º círculo. Toda vez que ganha acesso a um novo círculo, aprende um ritual adicional daquele círculo. Esses rituais não contam no seu limite de rituais.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-99-presenca-do-medo",
+    "name": "Graduado (NEX 99%) - Presença do Medo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 99%",
+    "description": "Você aprende o ritual Presença do Medo. Lâmina Paranormal Alguns ocultistas preferem ficar fechados em suas bibliotecas estudando livros e rituais. Outros preferem investigar fenômenos paranormais em sua fonte. Já você, prefere usar o paranormal como uma arma. Você aprendeu e dominou técnicas de luta mesclando suas habilidades de conjuração com suas capacidades de combate.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-40-grimorio-ritualistico",
+    "name": "Graduado (NEX 40%) - Grimório Ritualístico",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 40%",
+    "description": "Você cria um grimório especial, que armazena rituais que sua mente não seria capaz de guardar. Você aprende uma quantidade de rituais de 1º ou 2º círculos igual ao seu Intelecto. Quando ganha acesso a um novo círculo, pode incluir um novo ritual desse círculo em seu grimório. Esses rituais não contam em seu limite de rituais conhecidos. Para conjurar um ritual armazenado em seu grimório, você precisa antes empunhar o grimório e gastar uma ação completa o folheando para relembrar o ritual. O grimório ocupa 1 espaço em seu inventário. Se perdê-lo, você pode replicá-lo com duas ações de interlúdio.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-10-lamina-maldita",
+    "name": "Graduado (NEX 10%) - Lâmina Maldita",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 10%",
+    "description": "Você aprende o ritual Amaldiçoar Arma. Se já o conhece, pode gastar +1 PE quando o lança para reduzir seu tempo de conjuração para movimento. Além disso, quando conjura esse ritual, você pode usar Ocultismo, em vez de Luta ou Pontaria, para testes de ataque com a arma amaldiçoada.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-40-gladiador-paranormal",
+    "name": "Graduado (NEX 40%) - Gladiador Paranormal",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 40%",
+    "description": "Sempre que acerta um ataque corpo a corpo em um inimigo, você recebe 2 PE temporários. Você pode ganhar um máximo de PE temporários por cena igual ao seu limite de PE. PE temporários desaparecem no final da cena.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-65-rituais-eficientes",
+    "name": "Graduado (NEX 65%) - Rituais Eficientes",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 65%",
+    "description": "A DT para resistir a todos os seus rituais aumenta em +5.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-graduado-nex-99-conhecendo-o-medo",
+    "name": "Graduado (NEX 99%) - Conhecendo o Medo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Graduado • NEX 99%",
+    "description": "Você aprende o ritual Conhecendo o Medo.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-intuitivo-nex-65-conjuracao-marcial",
+    "name": "Intuitivo (NEX 65%) - Conjuração Marcial",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Intuitivo • NEX 65%",
+    "description": "Uma vez por rodada, quando você lança um ritual com execução de uma ação padrão, pode gastar 2 PE para fazer um ataque corpo a corpo como uma ação livre. Assim como combatentes treinam seus corpos para resistir a traumas físicos, você preparou sua mente para resistir aos efeitos do Outro Lado. Seu foco e força de vontade fazem com que você expanda os limites de suas capacidades paranormais.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-intuitivo-nex-99-lamina-do-medo",
+    "name": "Intuitivo (NEX 99%) - Lâmina do Medo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Intuitivo • NEX 99%",
+    "description": "Você aprende o ritual Lâmina do Medo. david lucas paiva freire davidgalaxy217@gmail.com Tudo comeca pelo Sangue",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-lamina-paranormal-nex-40-grimorio-ritualistico",
+    "name": "Lâmina Paranormal (NEX 40%) - Grimório Ritualístico",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Lâmina Paranormal • NEX 40%",
+    "description": "Você cria um grimório especial, que armazena rituais que sua mente não seria capaz de guardar. Você aprende uma quantidade de rituais de 1º ou 2º círculos igual ao seu Intelecto. Quando ganha acesso a um novo círculo, pode incluir um novo ritual desse círculo em seu grimório. Esses rituais não contam em seu limite de rituais conhecidos. Para conjurar um ritual armazenado em seu grimório, você precisa antes empunhar o grimório e gastar uma ação completa o folheando para relembrar o ritual. O grimório ocupa 1 espaço em seu inventário. Se perdê-lo, você pode replicá-lo com duas ações de interlúdio.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-lamina-paranormal-nex-10-lamina-maldita",
+    "name": "Lâmina Paranormal (NEX 10%) - Lâmina Maldita",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Lâmina Paranormal • NEX 10%",
+    "description": "Você aprende o ritual Amaldiçoar Arma. Se já o conhece, pode gastar +1 PE quando o lança para reduzir seu tempo de conjuração para movimento. Além disso, quando conjura esse ritual, você pode usar Ocultismo, em vez de Luta ou Pontaria, para testes de ataque com a arma amaldiçoada.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-lamina-paranormal-nex-40-gladiador-paranormal",
+    "name": "Lâmina Paranormal (NEX 40%) - Gladiador Paranormal",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Lâmina Paranormal • NEX 40%",
+    "description": "Sempre que acerta um ataque corpo a corpo em um inimigo, você recebe 2 PE temporários. Você pode ganhar um máximo de PE temporários por cena igual ao seu limite de PE. PE temporários desaparecem no final da cena.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-lamina-paranormal-nex-65-rituais-eficientes",
+    "name": "Lâmina Paranormal (NEX 65%) - Rituais Eficientes",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Lâmina Paranormal • NEX 65%",
+    "description": "A DT para resistir a todos os seus rituais aumenta em +5.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-lamina-paranormal-nex-99-conhecendo-o-medo",
+    "name": "Lâmina Paranormal (NEX 99%) - Conhecendo o Medo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Lâmina Paranormal • NEX 99%",
+    "description": "Você aprende o ritual Conhecendo o Medo. Intuitivo",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-lamina-paranormal-nex-65-conjuracao-marcial",
+    "name": "Lâmina Paranormal (NEX 65%) - Conjuração Marcial",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Lâmina Paranormal • NEX 65%",
+    "description": "Uma vez por rodada, quando você lança um ritual com execução de uma ação padrão, pode gastar 2 PE para fazer um ataque corpo a corpo como uma ação livre. Assim como combatentes treinam seus corpos para resistir a traumas físicos, você preparou sua mente para resistir aos efeitos do Outro Lado. Seu foco e força de vontade fazem com que você expanda os limites de suas capacidades paranormais.",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-lamina-paranormal-nex-99-lamina-do-medo",
+    "name": "Lâmina Paranormal (NEX 99%) - Lâmina do Medo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Lâmina Paranormal • NEX 99%",
+    "description": "Você aprende o ritual Lâmina do Medo. david lucas paiva freire davidgalaxy217@gmail.com Tudo comeca pelo Sangue",
+    "source": "Ordem 1.3"
+  },
+  {
+    "id": "trilha-agente-secreto-nex-10-carteirada",
+    "name": "Agente Secreto (NEX 10%) - Carteirada",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Agente Secreto • NEX 10%",
+    "description": "Escolha uma perícia entre Diplomacia ou Enganação. Você recebe treina­ mento na perícia escolhida ou, se já for treinado, recebe +2 nela. Como parte do esforço conjunto da sua agência e da Ordem, no início de cada mis­ são você recebe documentos que lhe fornecem privilégios jurí­ dicos especiais. Esses documentos po­ dem incluir a sua identidade verdadeira ou não, e podem ser individuais ou incluir os demais membros da sua equipe (confor­ me apropriado à missão). Os benefícios específicos desses documentos ficam a critério do mestre, mas em geral incluem acesso a locais restritos ou proibidos, permissão para portar armas de fogo e autoridade para assumir a jurisdição de investigações da polícia. Pessoas comuns não conseguem perceber que seus documentos são falsos, mas membros de agências de se­ gurança ou indivíduos veteranos em Crime podem desconfiar de FELIX FONTANA sua veracidade. Os documentos Diretor do Setor de Crimes contam como itens operacionais que não ocupam espaço — mas Inabituais cuidado para não perdê-los em locais onde novos não podem ser fornecidos!",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-agente-secreto-nex-40-o-sorriso",
+    "name": "Agente Secreto (NEX 40%) - O Sorriso",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Agente Secreto • NEX 40%",
+    "description": "Em seu trabalho como agente, você aprendeu que se manter contido com um sorriso “sincero” e palavras gentis são ferramentas muito eficientes em uma investigação. Você recebe +2 em Diplomacia e Enganação e, quando falha em um teste de uma dessas perícias, pode gastar 2 PE para repetir a rolagem (apenas uma vez por teste), mas deve aceitar o novo resultado, mesmo que seja pior que o primeiro. Por fim, uma vez por cena, você pode fazer um teste de Diplomacia para acalmar a si mesmo.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-agente-secreto-nex-65-metodo-investigativo",
+    "name": "Agente Secreto (NEX 65%) - Método Investigativo",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Agente Secreto • NEX 65%",
+    "description": "Acostumado a vasculhar locais em segredo, você aprendeu a ser rápido ou “controlar a situação” antes que coisas ruins aconteçam. A urgência de qualquer cena de investigação em que você esteja pre­ sente aumenta em 1 rodada. Além disso, quando o mestre faz uma rolagem na tabela de eventos de investigação, você pode gastar 2 PE para transformar o resultado em “sem evento”. Você pode usar este efei­ to mais de uma vez na mesma cena, mas a cada uso adicional seu custo aumenta em +2 PE.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-cacador-nex-10-rastrear-o-paranormal",
+    "name": "Caçador (NEX 10%) - Rastrear o Paranormal",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Caçador • NEX 10%",
+    "description": "Você es­ tudou criaturas paranormais o suficiente para saber como identificar seus sinais e seguir seus rastros. Você recebe treinamento em Sobrevivência ou, se já for treinado nesta perícia, recebe +2 nela. Além disso, pode usar essa perícia no lugar de Ocul­ tismo para identificar criaturas e no lugar de Investigação e Percepção para perceber e encontrar rastros, pistas e criaturas que tenham traços paranormais.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-cacador-nex-40-estudar-fraquezas",
+    "name": "Caçador (NEX 40%) - Estudar Fraquezas",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Caçador • NEX 40%",
+    "description": "Você acredita que todo ser, mesmo aqueles do Outro Lado, tem uma fraque­ za. E você vai encontrá-la… você precisa! Você pode gastar uma ação de interlúdio estudando as fraquezas de um ser específico, como uma criatura paranormal ou um membro de um culto. Para isso, você precisa de uma pista diretamente ligada ao ser, como uma parte do seu corpo ou de suas vestes. Ao fim dos estudos, você recebe uma informa­ ção útil sobre o ser. Isso pode ser uma caracterís­ tica relevante (“a criatura é do ele­ mento Sangue”) ou uma informação sobre seus hábitos (“apesar de matar qualquer coisa, ela parece preferir idosos”). Além das informações, para cada pista você recebe +1 em testes de perícia contra a criatura até o fim da missão. Cada pista fornece apenas uma informação e, a critério do mestre, informações di­ ferentes podem exigir pistas específicas.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-cacador-nex-65-atacar-das-sombras",
+    "name": "Caçador (NEX 65%) - Atacar das Sombras",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Caçador • NEX 65%",
+    "description": "Você aprende a usar as sombras contra o Paranormal. Você não sofre a penalidade de –O em testes de Furtividade por se mover ao seu deslocamento normal e, se estiver usando uma arma que não faça barulho (como uma faca ou um arco), a penalidade que você sofre em Furtividade por atacar na mesma rodada é reduzida para –O. Além disso, sua visibilidade inicial em cenas de furtividade (veja p. 92) é sempre 1 ponto abaixo da inicial (podendo ser negativa).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-cacador-nex-99-estudar-a-presa",
+    "name": "Caçador (NEX 99%) - Estudar a Presa",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Caçador • NEX 99%",
+    "description": "Você sabe que eles são mais fortes e que para derrotá-los preci­ sará revelar todos os seus segredos. Quando usa Estudar Fraquezas contra uma criatura paranormal ou um cultista, você pode transformar o tipo desse ser em sua “presa”. Contra seres desse tipo, você recebe +O em testes de perícia, +1 na margem de ameaça e no multiplicador de crítico e re­ sistência a dano 5. Você só pode ter um tipo de ser como presa ao mesmo tempo.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-monstruoso-nex-10-ser-amaldicoado",
+    "name": "Monstruoso (NEX 10%) - Ser Amaldiçoado",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Monstruoso • NEX 10%",
+    "description": "Em suas veias corre uma maldição paranormal que aos poucos o está transformando em um monstro. Você se torna treinado em Ocultismo (se já for treinado, em vez disso recebe +2 nessa perícia). Escolha um elemento paranormal entre Sangue, Morte, Conhecimento ou Energia. Uma vez por dia, você precisa executar uma eta­ pa ritualística desse elemento (por exemplo, beber sangue humano para Sangue, inalar cinzas de mortos para Morte, tatuar palavras que causam medo para Conheci­ mento ou receber choques de cabos elétricos para Energia). Se fizer isso, até o fim do dia você recebe os efeitos des­ critos a seguir, conforme o elemento escolhido. Caso contrário, você sofre de fome e sede nesse dia (OPRPG, p. 292). Por fim, se adquirir afinidade com um elemento, deverá escolher aquele selecionado para esta habilidade. I SANGUE Suas presas ficam protuberan­ tes e seus olhos se tornam vermelhos. Você recebe resistência a balístico e Sangue 5 e faro e, quando faz um con­ tra-ataque bem-su­ I MORTE Você fica pálido e seu metabolismo se torna bem mais lento. Você recebe resistência a perfuração e Morte 5 e imunidade a fadiga e soma sua Força em seu total de pontos de vida, mas sofre –O em Diplo­ macia e Enganação. I CONHECIMENTO Seus olhos são banhados em um dourado sobrenatural. Você recebe resistência a balístico e Conhecimento 5 e visão no escuro e soma seu Intelecto na Defesa, mas sofre –O em Atletismo e Acrobacia. I ENERGIA Sua pele ganha cicatrizes de quei­ maduras elétricas com múltiplas cores. Você recebe resistência a corte, eletricidade, fogo e Energia 5 e soma sua Agilidade na RD re­ cebida por um bloqueio bem-sucedido, mas sofre –O em Investi­ gação e Percepção.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-monstruoso-nex-65-ser-assustador",
+    "name": "Monstruoso (NEX 65%) - Ser Assustador",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Monstruoso • NEX 65%",
+    "description": "Como um parasi­ ta, você sente a Entidade andar por todo o seu corpo, fazendo de você uma morada. A resistência a dano que você recebe por exe­ cutar a etapa ritualística de seu elemento aumenta para 15, mas sua Presença é reduzida permanentemente em 1. Por fim, quando executa sua etapa ritualística, você recebe os seguintes efeitos adicionais associa­ dos ao seu elemento. I SANGUE Você dilace­ rou seus próprios ór­ gãos sensitivos, como olhos, nariz e orelhas, para que possa sentir com total intensidade o sabor e a dor da sua existência. Arames farpados e lâminas enroladas em seu corpo permitem que você não pare de sentir. A esse pon­ to, a palavra “não” já parece ser um conceito inútil para suas decisões: você está disposto a aceitar tudo, provar de tudo, sofrer tudo. Você tem 50% de chance de igno­ rar o dano adicional de um acerto crítico ou ataque furtivo. Além disso, recebe uma arma natural de mordida (dano 1d8, crítico x2, perfuração). Uma vez por rodada, quando usa a ação agredir para atacar com outra arma, você pode gastar 1 PE para fa­ zer um ataque cor­ po a corpo extra com a mordida. I MORTE O Lodo preto da Morte faz parte do seu consumo diário, ele se espalha pelo seu organismo apodrecendo seu sistema, mantendo-o vivo através da morte. Não é incomum você ser considerado um “acumulador de lixo”: é difícil diferenciar um animal vivo de um galho morto, pois perante a Morte todas as coisas são iguais. No início de cada turno em que estiver morrendo, você pode fazer um teste de Vigor (DT 15). Se passar, encerra a condição morrendo e acorda com 1 PV. Além disso, sempre que faz um acerto crítico em combate ou reduz um inimigo a 0 PV, você recupera 2 PE. I CONHECIMENTO Você injeta e ingere ouro líquido esporadicamente e não há mais espaço para tatuagens. Ler, reler e escrever novos registros faz parte da sua rotina extre­ mamente organizada e metódica. Você pode deixar de ser treinado em uma de suas perícias para receber um número de dados de bônus igual ao seu In­ telecto. Até o fim da cena, sempre que fizer um teste, você pode gastar um desses dados de bônus para receber +O nesse teste. Você recupera todas as perícias treinadas perdidas dessa forma ao final de seu pró­ ximo interlúdio. I ENERGIA A inten­ sidade dos choques aumenta, além de ter conectado em suas veias pequenos tubos para gotejamen­ to de ácido. Respirar através de uma máscara de gás para inalar alucinógenos a todo momento deixa tudo mais divertido, colorido e caóti­ co. Sua resistência a dano passa a se aplicar também a dano químico. Além disso, você pode extrair energia de fontes elétricas; para isso, deve gastar uma ação de NAMKUZU Ascendido de Conhecimento movimento e tocar uma fonte de eletricidade. Você recupera uma quantidade de PE conforme o tipo de fonte: 1d4 PE para um dispositivo portátil, como um ta­ blet ou celular, 2d4 PE para um dispositivo grande, como uma moto ou um carro elétrico, e 4d4 para uma fonte do tamanho de uma casa. Usar este efeito descarrega completamente a fonte e sobre­ carrega seus circuitos, que se tornam incapazes de transmitir energia.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-monstruoso-nex-99-ser-aterrorizante",
+    "name": "Monstruoso (NEX 99%) - Ser Aterrorizante",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Monstruoso • NEX 99%",
+    "description": "Você foi transfor­ mado no habitat perfeito para a entidade que reside no interior de seu corpo e mente. Os efeitos por exe­ cutar sua etapa ritualística se tornam permanentes (mas você ainda precisa executá-la para evitar sentir fome e sede) e você passa a ser considerado uma cria­ tura paranormal para efeitos de habilidades e itens. Além disso, a resistência a dano que você recebe por essa trilha aumenta para 20 e você recebe os seguintes efeitos adicionais associados ao seu elemento. I SANGUE Você se move como uma criatura bestial; não existe sensibilidade ou empatia. Apenas o instinto e a necessidade de consumir mais. Se o resultado é devo­ rar, essa é a decisão correta. Pensamentos são esporádicos e raros, como pequenos sustos de humanidade que são engoli­ dos pelo fluxo que banha o Outro Lado. Seu Intelecto diminui em –1 e sua Força aumenta em +1. Sempre que causa dano com sua mordida em um ser, você recupera 5 PV (esse ganho também é multiplicado em um acerto crítico). Além disso, você aprende o ritual Forma Monstruosa. Entretanto, seu desejo de assumir essa forma pode so­ brepujar sua própria vontade; sempre que sofre dano, você deve fazer um teste de Vontade (DT 10 + o dano sofrido). Se falhar e não estiver sob efeito de Forma Monstruosa, sua próxima ação padrão deve ser conjurar esse ritual (se não puder, você perde a ação). I MORTE Você está morto, mas ainda é forçado a existir. Sua aparência é a de um cadáver apodrecido, todos os seus órgãos foram consumidos pela Morte e, por dedicar sua existência inteira à entidade, você se tornou imortal. Preso na eternidade de cada segundo, você ainda é arrastado pela Realidade pela percepção alheia, pois mesmo que sua mente tenha se tornado o próprio tempo, todas as coisas precisam de um fim. Sua Presença diminui em –1 e seu Vigor aumenta em +1. Você recebe imunidade a dano de Morte e se torna imortal (se morrer, você volta à vida no dia seguinte, sendo “restaurado” pelo Lodo). Entretanto, se for reduzido a 0 PV por dano de fogo ou Energia, seu Lodo é destruído e você não retorna à vida. Por fim, você aprende o ritual Fim Inevitável. #_MAELSTR0M* Transfigurado de Caos I CONHECIMENTO Sua boca desa­ pareceu após você costurá-la com fios dourados, pois ninguém é digno do seu ensinamento. Seus olhos au­ mentaram e ficaram mais profundos, com escleras negras. Todos os seus membros se alongaram e ficaram mais finos. Suas tatuagens e textos se con­ verteram em sigilos do Outro Lado. A verdade que você deve esquecer está atrás de uma porta dourada, e você consegue enxergá-la, mas sabe que ao abri-la, irá perder tudo. Sua Força dimi­ nui em –1 e seu Intelecto aumenta em +1. Além disso, você recebe Percepção às Cegas e aprende um ritual de Conheci­ mento de 4º círculo a sua escolha. Entre­ tanto, sempre que conjura esse ritual, você perde a memória de tudo que vivenciou desde o início da cena. I ENERGIA Tudo faz parte de você e você é tudo. Você se tornou uma metamorfose am­ bulante, assumindo uma forma plasmática que não pode ser descrita nem como líquida, sólida ou gasosa. Seu corpo flutua alguns centímetros acima do chão e não é mais possível segurar objetos, afinal tudo que você toca também se torna parte de você enquanto está em contato. Seus traços físicos mudam constantemente e você não pode ser mais descrito com apenas uma aparência definitiva. Decisões ló­ gicas não fazem mais parte da sua vida, o Caos é inevitável. Sua Força diminui em –1 e sua Agilidade aumenta em +1. Você pode pairar a 1,5m do chão com deslocamento 12m (o que permite que ignore terreno difícil e o torna imu­ ne a dano por queda), pode passar por qualquer espaço por onde uma criatura Minúscula poderia passar e se torna imune a condições de paralisia de origem física (como ser agarrado ou enredado). Por fim, você aprende o ritual Deflagração de Energia. Entretanto, você não pode mais se beneficiar de itens vestidos e, por não ter corpo físico, só consegue manipular objetos com sua mente; você pode manipular um objeto dessa forma por vez, e apenas objetos que poderia manipular com suas duas mãos. MONSTRUOSA TRANSFORMAÇÃO Apesar dos alertas e resultados anteriores desastrosos, a tentação de usar o paranormal contra si mesmo é muito grande. Alguns agentes, movidos por orgulho, ingenuidade ou desespero, acabam seguindo esse caminho, acreditando que com eles “será diferente”, e que eles serão aqueles que conseguirão fitar as Entidades e usar seu poder para o bem. Eles sempre estão errados. A trilha monstruoso representa uma busca por poder contra o Outro Lado que fatalmente se volta contra o personagem, e cobra o maior dos preços: a perda gradual da humanidade. Quando o personagem atinge NEX 75%, se torna permanentemente perturbado. Suas ações já não são mais aceitas pela Ordem, que vai banir e potencialmente caçar o ex-agente. Um personagem nessa situação ainda pode auxiliar seus antigos colegas, mas perde todo o suporte da Ordem, incluindo acesso a equipamentos (considere que ele começa cada missão com equipamento equivalente a uma patente um nível inferior à sua, conseguido por conta própria). Quando o personagem atinge NEX 99%, entretanto, sua situação se torna ainda mais severa: sua mente e seu corpo estão no limiar de serem completamente consumidos pelo Outro Lado. Nesse ponto, sua Sanidade é reduzida a 1. Por fim, sempre que ficar enlouquecendo, em vez de sofrer um efeito de insanidade (veja OPRPG, p.111), o personagem fica confuso (a condição se encerra normalmente ou quando o personagem não está mais enlouquecendo). Se um personagem Monstruoso enlouquecer com 99% de NEX, se torna permanentemente uma criatura do Outro Lado. Se estiver usando a regra opcional Jogando sem Sanidade (p. 104), em vez disso considere que o personagem está sempre perturbado e fica enlouquecendo (e confuso) sempre que perde 1 ponto de determinação por qualquer efeito (exceto por pagar custos de habilidades e itens).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-bibliotecario-nex-10-conhecimento-pratico",
+    "name": "Bibliotecário (NEX 10%) - Conhecimento Prático",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Bibliotecário • NEX 10%",
+    "description": "Você pode se lembrar de muitas informações úteis de suas leituras. Quando faz um teste de perícia (exceto Luta e Ponta­ ria), você pode gastar 2 PE para mudar o atributo-base da perícia para Int. Se possuir o poder Conhecimento Aplicado, em vez disso seu custo é reduzido em –1 PE.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-bibliotecario-nex-40-leitor-contumaz",
+    "name": "Bibliotecário (NEX 40%) - Leitor Contumaz",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Bibliotecário • NEX 40%",
+    "description": "Você consome livros de forma obstinada. Cada dado de bônus que você rece­ be pela ação de interlúdio ler aumenta para 1d8 e você pode aplicar esse bônus em testes de qualquer perícia. Além disso, quando usa este bônus em um teste, você pode gastar 2 PE para aumentá-lo em +1 dado (de 1d8 para 2d8).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-bibliotecario-nex-65-rato-de-biblioteca",
+    "name": "Bibliotecário (NEX 65%) - Rato de Biblioteca",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Bibliotecário • NEX 65%",
+    "description": "Acostuma­ do com bibliotecas, você sabe como extrair informações de qualquer lugar repleto de li­ vros. Se estiver em um ambiente com muitos livros (como uma livraria, uma biblioteca ou um antiquário), você pode gastar alguns minutos (ou, se estiver em uma cena de investigação, uma rodada) para receber os benefícios de uma ação de interlúdio à sua escolha entre ler e revisar caso. Você só pode usar essa habilidade uma vez por cena.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-bibliotecario-nex-99-a-forca-do-saber",
+    "name": "Bibliotecário (NEX 99%) - A Força do Saber",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Bibliotecário • NEX 99%",
+    "description": "Tanto tempo passado entre livros e textos fortaleceu sua mente. Seu Intelecto aumenta em +1 e você soma o valor desse atributo em seu total de PE. Além disso, escolha uma perícia qualquer. Você troca o atributo-base dessa perícia para Intelecto.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-perseverante-nex-10-solucoes-improvisadas",
+    "name": "Perseverante (NEX 10%) - Soluções Improvisadas",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Perseverante • NEX 10%",
+    "description": "Você não é um sobrevivente à toa. Quando as coisas dão errado, você consegue pensar em alguma solução inusitada. Você pode gastar 2 PE para rolar novamente 1 MIA dos dados de um teste recém-realizado (apenas uma vez por teste) e ficar com o melhor resultado entre as duas rolagens.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-perseverante-nex-40-fuga-obstinada",
+    "name": "Perseverante (NEX 40%) - Fuga Obstinada",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Perseverante • NEX 40%",
+    "description": "Seu instinto de so­ brevivência lhe impulsiona para desprender as mais desesperadas fugas. Você recebe +O em testes de perícia para fugir de um inimigo (seja em uma perse­ guição ou não). Além disso, em cenas de perseguição, se você for a presa, pode acumular até 4 falhas antes de ser pego.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-perseverante-nex-65-determinacao-inquestionavel",
+    "name": "Perseverante (NEX 65%) - Determinação Inquestionável",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Perseverante • NEX 65%",
+    "description": "Nos momentos mais sombrios, você consegue encontrar em seu interior a força para perseverar. Uma vez por cena, você pode gastar 5 PE e uma ação padrão para remover uma condição de medo, mental ou de paralisia que esteja lhe afligindo. A critério do mestre, certas condições, como paralisia causada por uma doença, não podem ser removidas por essa habilidade.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-perseverante-nex-99-so-mais-um-passo",
+    "name": "Perseverante (NEX 99%) - Só Mais um Passo",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Perseverante • NEX 99%",
+    "description": ".. Você não chegou até aqui para morrer, e fará qualquer coisa para escapar com vida. Uma vez por rodada, quando sofre dano que reduziria seus PV a 0, você pode gastar 5 PE para, em vez disso, ficar com 1 PV. Esta habilidade não funciona contra dano massivo. LUPI",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-muambeiro-nex-10-mascate",
+    "name": "Muambeiro (NEX 10%) - Mascate",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Muambeiro • NEX 10%",
+    "description": "Você aprendeu um ofí­ cio útil e desenvolveu métodos para ter sempre à mão o que precisa para praticá-lo. Você recebe trei­ namento em uma Profissão à sua escolha entre armeiro, engenheiro ou químico, e re­ cebe +5 em sua capacidade de carga. Além disso, quando fabrica um item improvisado a DT é reduzida em –10 (em vez de –5).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-muambeiro-nex-65-laboratorio-de-campo",
+    "name": "Muambeiro (NEX 65%) - Laboratório de Campo",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Muambeiro • NEX 65%",
+    "description": "Sua habilidade em reparar e fabricar itens permite que você lide com a complexidade de dispositivos paranormais. Você recebe treinamento em uma Profissão à sua escolha entre armeiro, engenheiro ou químico ou, se já for treinado em uma dessas perícias, recebe +5 nela. Além disso, você pode usar fabricação em campo para fabricar e consertar itens paranormais (fabricar um item paranormal exige três ações de interlúdio que não precisam ser consecutivas, veja p. 94).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-muambeiro-nex-99-achado-conveniente",
+    "name": "Muambeiro (NEX 99%) - Achado Conveniente",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Muambeiro • NEX 99%",
+    "description": "Entre protótipos e itens encontrados durante a missão, sua mochila sempre pode ter a ferramenta certa para a ocasião. Você pode gastar uma ação completa e 5 PE para “produzir” um item de até categoria III (exceto itens paranormais). O item pode ser um protótipo em que você estava trabalhando, um item encontrado anteriormente na missão ou qualquer outra justificativa apro­ vada pelo mestre. O item permanece em funcionamento até o fim da cena, quando então deixa de funcionar permanentemente (fica sem energia ou munição, uma peça fundamental se gasta ou quebra etc). KLAUS ZAKAV Membro do Mercado Oculto",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-exorcista-nex-10-revelacao-do-mal",
+    "name": "Exorcista (NEX 10%) - Revelação do Mal",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Exorcista • NEX 10%",
+    "description": "Qualquer que seja sua fé, seus estu­ dos teológicos o prepararam para perceber os sinais do paranor­ mal. Você recebe treinamento em Religião ou, se já for trei­ nado nesta perícia, recebe +2 nela. Além disso, pode usar essa perícia no lugar de Investigação e Percepção para notar e en­ contrar seres, rastros ou pistas que tenham traços paranormaise no lugar de Ocultismo.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-exorcista-nex-40-poder-da-fe",
+    "name": "Exorcista (NEX 40%) - Poder da Fé",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Exorcista • NEX 40%",
+    "description": "Sua fé e o estudo de suas doutrinas religiosas ali­ mentam suas defesas mentais e espiri­ tuais. Você se torna veterano em Reli­ gião ou, se já for veterano, recebe +O nessa perícia. Quando falha em um teste de resistência, você pode gastar 2 PE para repetir o teste usando Re­ ligião, mas deve aceitar o resultado da segunda rolagem, mesmo que seja menor que a primeira.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-exorcista-nex-99-chagas-da-resistencia",
+    "name": "Exorcista (NEX 99%) - Chagas da Resistência",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Exorcista • NEX 99%",
+    "description": "Por meio de sua fé, sua mente consegue extrair forças de seu corpo para suportar qualquer agressão. Quando sua Sanidade é reduzida a 0, você pode gastar 10 PV para, em vez disso, ficar com SAN 1.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-possuido-nex-10-poder-nao-desejado",
+    "name": "Possuído (NEX 10%) - Poder Não Desejado",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Possuído • NEX 10%",
+    "description": "Você sente o paranormal tomando forma em seu interior. Ele oferece um poder assus­ tador, mas ao mesmo tempo exige que você siga o caminho que ele escolheu. Sempre que receber um novo poder de ocultista, em vez disso você recebe o poder Transcender. Entretanto, você possui uma reserva paranormal alimentada pela presença em seu interior. Essa reserva é represen­ tada por pontos de possessão (PP); seu total de PP é igual a 3, mais 2 pontos para cada po­ der Transcender que possui. O limite de PP que você pode gastar por turno é igual à sua Presença; para cada PP gasto, você recupera 10 PV ou 2 PE. Você recupera 1 PP a cada ação de interlúdio dormir.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-possuido-nex-65-ele-me-ensina",
+    "name": "Possuído (NEX 65%) - Ele Me Ensina",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Possuído • NEX 65%",
+    "description": "Mais do que apenas uma força, o paranormal lentamente se torna uma voz, sussurrando segredos em sua mente. Escolha entre transcender ou receber o primeiro poder de uma trilha de ocultista que não a sua. Você precisa atender os pré-requisitos do poder.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-possuido-nex-99-tornamo-nos-um",
+    "name": "Possuído (NEX 99%) - Tornamo-nos Um",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Possuído • NEX 99%",
+    "description": "Desa­ brochando em seu interior, o paranormal se manifesta como uma dádiva poderosa. Baseado no elemento com que tem afi­ nidade, você recebe um dos poderes a seguir. b Presente da Obsessão (Sangue). Uma vez por rodada, você pode gastar 6 PE para recuperar 50 PV. Quando faz isso, até o iní­ cio do seu próximo turno, os bônus por treinamento em suas perícias baseadas em Força e Vigor, e em Inti­ midação, mudam para +35. As demais perícias baseadas em Presença mudam para –10. Você pode ativar esse poder mesmo inconsciente. b Presente do Tempo (Morte). Uma vez por rodada, você pode gastar 6 PE para receber um turno adicional na última contagem de iniciativa da rodada. Você pode ativar essa habilidade mesmo inconsciente. b Presente do Saber (Conhecimento). Uma vez por cena, você pode gastar 6 PE para reescrever uma fração de seu próprio ser. Você recebe um poder qualquer até o fim da cena. Você deve cumprir os pré-requisitos do poder escolhido, e não pode escolher poderes de trilha de NEX 99%. A cada vez que usa este poder, você deve fazer um teste de Vontade (DT 15 + 5 para cada vez que usou este poder na mesma missão). Se falhar, perde 1d6 pontos de Sanidade para cada vez que usou esse poder nesta missão. b Presente do Espaço (Energia). Uma vez por roda­ da, você pode gastar 6 PE para se teletransportar para outro ponto em alcance médio. Você não precisa conhecer o local para onde vai nem precisa vê-lo, mas se teletransportar-se para um espaço ocupado vai ser arremessado para o espaço disponível mais próximo.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-parapsicologo-nex-10-terapia",
+    "name": "Parapsicólogo (NEX 10%) - Terapia",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Parapsicólogo • NEX 10%",
+    "description": "Por meio de seus estudos pa­ rapsicológicos, você come­ ça a compreender os efeitos do paranormal sobre a mente humana. Você pode usar Pro­ fissão (psicólogo) como Diploma­ cia. Além disso, uma vez por rodada, quando você ou um aliado em alcance curto falha em um teste de resistên­ cia contra um efeito que causa dano mental, você pode gastar 2 PE para fazer um teste de Profissão (psicólogo) e usar o resultado desse teste no lugar do teste de resistência falho. Se já possuir esta habilidade, em vez disso seu custo é reduzido em –1 PE e você recebe +2 em Profissão (psicólogo).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-parapsicologo-nex-40-palavras-chave",
+    "name": "Parapsicólogo (NEX 40%) - Palavras-chave",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Parapsicólogo • NEX 40%",
+    "description": "Combinando psi­ cologia e estudos do Outro Lado, você desenvolveu técnicas e sabe o que dizer para restaurar a sanidade de seus pacientes. Quando passa em um teste de perícia para acalmar (veja OPRPG, p. 44), você pode gastar uma quantidade de pontos de esforço até seu limite de PE. Para cada 1 PE gasto desta forma, a pessoa que está sendo tratada recupera 1 ponto de Sanidade (ou 1 PD, se estiver usando a regra “Jogando sem Sanidade” da p. 104).",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-parapsicologo-nex-65-reprogramacao-mental",
+    "name": "Parapsicólogo (NEX 65%) - Reprogramação Mental",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Parapsicólogo • NEX 65%",
+    "description": "Ignorando os avisos de cautela de seus pa­ res, você descobriu como hipnotizar e manipular a mente humana para repro­ gramar suas capacida­ des. Você pode gastar 5 PE e uma ação de inter­ lúdio para manipular o cérebro de outra pessoa vo­ luntária em alcance curto (essa pessoa também gasta sua ação de interlúdio). Até o próximo interlúdio, a pessoa recebe, à escolha dela, um poder geral, um poder da própria classe ou o primeiro poder de uma trilha que não a dela, acreditando que isso sempre fez parte de sua vida. A pessoa precisa cumprir os pré-requisitos do poder es­ colhido.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-durao-estagio-2-durao",
+    "name": "Durão (Estágio 2) - Durão",
+    "category": "Trilha (Sobrevivente)",
+    "element": "",
+    "prerequisite": "Sobrevivente • Durão • Estágio 2",
+    "description": "Você recebe +4 PV. Quando subir para o 3º estágio, recebe +2 PV.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-durao-estagio-4-pancada-forte",
+    "name": "Durão (Estágio 4) - Pancada Forte",
+    "category": "Trilha (Sobrevivente)",
+    "element": "",
+    "prerequisite": "Sobrevivente • Durão • Estágio 4",
+    "description": "Quando faz um ataque, você pode gastar 1 PE para receber +O no teste de ataque. Se você se tornar um combatente (veja “Treinamento Especial”, a seguir), perde esta habilidade, mas reduz o custo de ativação de Ataque Especial em –1 PE.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-esperto-estagio-2-esperto",
+    "name": "Esperto (Estágio 2) - Esperto",
+    "category": "Trilha (Sobrevivente)",
+    "element": "",
+    "prerequisite": "Sobrevivente • Esperto • Estágio 2",
+    "description": "Você se torna treinado em uma perícia adicional a sua escolha.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-esperto-estagio-4-entendido",
+    "name": "Esperto (Estágio 4) - Entendido",
+    "category": "Trilha (Sobrevivente)",
+    "element": "",
+    "prerequisite": "Sobrevivente • Esperto • Estágio 4",
+    "description": "Escolha duas perícias nas quais você é treinado (exceto Luta e Pontaria). Quando faz um teste de uma dessas perícias, você pode gastar 1 PE para somar +1d4 no resultado do teste. Se você se tornar um especialista (veja “Treinamento Especial”, a seguir), perde esta habilidade, mas reduz o custo de ativação de Perito em –1 PE.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-esoterico-estagio-2-esoterico",
+    "name": "Esotérico (Estágio 2) - Esotérico",
+    "category": "Trilha (Sobrevivente)",
+    "element": "",
+    "prerequisite": "Sobrevivente • Esotérico • Estágio 2",
+    "description": "Você pode gastar uma ação padrão e 1 PE para sentir energias paranormais em alcance curto. Isso pode dar alguma pista em uma investigação ou alertá-lo de algum perigo iminente. O mestre dirá quais informações você consegue obter, se houver.",
+    "source": "Sobrevivendo ao Horror"
+  },
+  {
+    "id": "trilha-esoterico-estagio-4-iniciado",
+    "name": "Esotérico (Estágio 4) - Iniciado",
+    "category": "Trilha (Sobrevivente)",
+    "element": "",
+    "prerequisite": "Sobrevivente • Esotérico • Estágio 4",
+    "description": "Você aprende e pode conjurar um ritual de 1º círculo a sua escolha. Se você se tornar um ocultista (veja “Treina­ mento Especial”, a seguir), soma este ritual aos três rituais que aprende com Escolhido pelo Outro Lado. QUANDO JOGAR DE SOBREVIVENTE A classe sobrevivente é uma versão mais detalhada da classe mundano, apresentada na regra opcional “Personagens de Nex 0%” presente no livro básico. A classe mundano servia para histórias envolvendo pessoas comuns que se envolvem com o terror e o paranormal de alguma forma, e a classe sobrevivente tem exatamente o mesmo propósito. Porém, por ser mais detalhada e possuir uma progressão de níveis, permite que o grupo continue jogando por mais tempo como indivíduos normais e tendo alguma evolução. Após algumas sessões, os personagens podem ser encontrados e recrutados pela Ordem, a partir daí se tornando combatentes, especialistas ou ocultistas, e tendo pelo menos alguma chance de revidar contra o mal. Isto é, se sobreviverem até lá… Se o grupo todo quiser, pode ser possível misturar sobreviventes com combatentes, especialistas e ocultistas. Os personagens não serão equilibrados entre si, mas se os jogadores estiverem de acordo com isso, é algo que pode gerar histórias muito divertidas! TREINAMENTO ESPECIAL É possível mudar de sobrevivente para uma das três outras classes. Isso não é uma decisão do jogador, mas sim algo que depende da história. Por exemplo, se o personagem for acolhido pela Ordo Realitas e rece­ ber treinamento especial, poderá vir a se tornar um combatente, especialista ou ocultista. Nesse caso, na próxima vez que ele subir de estágio, em vez de subir como sobrevivente, se torna um personagem de NEX 5% da classe escolhida. Nesse momento, ele recebe os seguintes benefícios, conforme a classe escolhida. Combatente: +8 PV; perícias: Fortitude ou Reflexos e Luta ou Pontaria; proficiências: Armas Táticas e Proteções Leves; habilidades: Ataque Especial. Especialista: +4 PV, +1 PE, +4 SAN; perícias: 6 a sua escolha; proficiências: Proteções Leves; habilidades: Eclético e Perito. Ocultista: +2 PE, +8 SAN; perícias: Ocultismo e Vontade mais 2 a sua escolha; proficiências: nenhuma; habilidades: Escolhido pelo Outro Lado. A partir disso, o personagem não sobe mais estágios como sobrevivente (mas mantém todas as habilidades já recebidas) e passa a subir de NEX como combatente, especialista ou ocultista.",
+    "source": "Sobrevivendo ao Horror"
+  }
+]
