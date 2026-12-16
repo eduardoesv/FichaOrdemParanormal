@@ -37,6 +37,25 @@ const ATTR_LABELS: { key: AttributeKey; short: string; full: string }[] = [
   { key: 'vig', short: 'VIG', full: 'Vigor' },
 ];
 
+const NEX_STEPS = [
+  5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 99,
+];
+const LEVEL_STEPS = Array.from({ length: 20 }, (_, i) => i + 1);
+const STAGE_STEPS = [1, 2, 3, 4];
+
+function snapNexToStep(val: number): number {
+  let closest = NEX_STEPS[0];
+  let bestDist = Math.abs(val - closest);
+  for (const s of NEX_STEPS) {
+    const d = Math.abs(val - s);
+    if (d < bestDist) {
+      bestDist = d;
+      closest = s;
+    }
+  }
+  return closest;
+}
+
 interface CreateAgentPageProps {
   defaultPlayerName: string;
   onCancel: () => void;
@@ -69,6 +88,7 @@ export function CreateAgentPage({
   const [separateLevelAndNex, setSeparateLevelAndNex] = useState(false);
   const [nex, setNex] = useState('5');
   const [level, setLevel] = useState('1');
+  const [stage, setStage] = useState('1');
 
   const [attributes, setAttributes] = useState<AgentAttributes>({
     agi: 1,
@@ -80,19 +100,39 @@ export function CreateAgentPage({
 
   const [creating, setCreating] = useState(false);
 
+  const isSurvivor = className === 'Sobrevivente';
   const selectedClassObj =
     CLASSES.find((c) => c.name === className) ?? CLASSES[0];
   const selectedOriginObj = origin
     ? ORIGENS.find((o) => o.name === origin) ?? null
     : null;
 
+  const nexNum = Math.max(0, Math.min(99, Number(nex) || 0));
+  const levelNum = Math.max(1, Math.min(20, Number(level) || 1));
+  const stageNum = Math.max(1, Math.min(4, Number(stage) || 1));
+
+  // Progressão oficial de pontos de atributo:
+  // - Sobrevivente: 3 iniciais + 1 no Estágio 3 (SaHp31)
+  // - Outras classes: 4 iniciais + 1 em NEX 20/50/80/95% (ou Nível 4/10/16/19)
+  const baseAttrPoints = isSurvivor ? 3 : 4;
+  const progressionBonusPoints = isSurvivor
+    ? stageNum >= 3
+      ? 1
+      : 0
+    : separateLevelAndNex
+      ? [4, 10, 16, 19].filter((m) => levelNum >= m).length
+      : [20, 50, 80, 95].filter((m) => nexNum >= m).length;
+
+  const totalDistributablePoints = baseAttrPoints + progressionBonusPoints;
   const totalAttrPoints =
     attributes.agi +
     attributes.for +
     attributes.int +
     attributes.pre +
     attributes.vig;
-  const remainingPoints = 9 - totalAttrPoints; // 5 iniciais (1 cada) + 4 pontos
+  const remainingPoints = 5 + totalDistributablePoints - totalAttrPoints;
+  const maxAttrCap = progressionBonusPoints > 0 ? 5 : 3;
+  const zeroCount = Object.values(attributes).filter((v) => v === 0).length;
 
   const filteredOrigins = useMemo(() => {
     const q = originSearch.trim().toLowerCase();
@@ -157,8 +197,9 @@ export function CreateAgentPage({
         trailName,
         useDetermination,
         separateLevelAndNex,
-        nex: Math.max(0, Math.min(99, Number(nex) || 5)),
-        level: Math.max(1, Math.min(20, Number(level) || 1)),
+        nex: isSurvivor ? 0 : nexNum,
+        level: isSurvivor ? 0 : levelNum,
+        stage: isSurvivor ? stageNum : undefined,
         attributes,
       });
     } finally {
@@ -221,6 +262,50 @@ export function CreateAgentPage({
           </div>
         </div>
       </header>
+
+      {/* Faixa isolada de Regras Opcionais (separada do resto da ficha) */}
+      <div className="border-b border-zinc-800/90 bg-[#17171d]">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-zinc-400">
+            Regras Opcionais da Mesa
+          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-zinc-200 hover:text-white">
+              <input
+                type="checkbox"
+                checked={useDetermination}
+                onChange={(e) => setUseDetermination(e.target.checked)}
+                className="h-4 w-4 accent-purple-500"
+              />
+              <span className="font-semibold">
+                Usar PD no lugar de Sanidade + PE
+              </span>
+              <span className="font-mono-code hidden text-[10px] text-rose-300/80 sm:inline">
+                (SaHp105)
+              </span>
+            </label>
+
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-zinc-200 hover:text-white">
+              <input
+                type="checkbox"
+                checked={separateLevelAndNex}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setSeparateLevelAndNex(checked);
+                  if (!checked) {
+                    setNex(String(snapNexToStep(nexNum)));
+                  }
+                }}
+                className="h-4 w-4 accent-purple-500"
+              />
+              <span className="font-semibold">Usar Nível e NEX separados</span>
+              <span className="font-mono-code hidden text-[10px] text-rose-300/80 sm:inline">
+                (SaHp98)
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
 
       {/* Corpo em 3 Colunas (Tela Cheia) */}
       <main className="mx-auto grid max-w-[1440px] gap-6 px-4 pt-6 sm:px-6 lg:grid-cols-12">
@@ -333,81 +418,83 @@ export function CreateAgentPage({
               />
             </div>
 
-            <div
-              className={`grid gap-2.5 ${
-                separateLevelAndNex ? 'grid-cols-2' : 'grid-cols-1'
-              }`}
-            >
+            {/* Progressão: Estágio (Sobrevivente) | NEX 5 em 5% | Nível 1-20 + NEX livre */}
+            {isSurvivor ? (
+              <div className="space-y-2.5">
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-purple-300">
+                    Estágio (Sobrevivente)
+                  </label>
+                  <select
+                    value={stage}
+                    onChange={(e) => setStage(e.target.value)}
+                    className="font-mono-code w-full rounded-lg border border-purple-500/50 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none focus:border-purple-400"
+                  >
+                    {STAGE_STEPS.map((st) => (
+                      <option key={st} value={st}>
+                        Estágio {st}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-[11px] text-zinc-400">
+                  Sobreviventes não possuem NEX nem Nível (travados em{' '}
+                  <strong className="text-zinc-200">0</strong>) e evoluem por{' '}
+                  <strong className="text-zinc-200">Estágios (1 a 4)</strong>.
+                </div>
+              </div>
+            ) : separateLevelAndNex ? (
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    Nível (1–20)
+                  </label>
+                  <select
+                    value={level}
+                    onChange={(e) => setLevel(e.target.value)}
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none focus:border-purple-500"
+                  >
+                    {LEVEL_STEPS.map((lv) => (
+                      <option key={lv} value={lv}>
+                        Nível {lv}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    NEX (%) — Livre
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="99"
+                    value={nex}
+                    onChange={(e) => setNex(e.target.value)}
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+            ) : (
               <div>
                 <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   NEX (%)
                 </label>
-                <input
-                  type="number"
-                  min="0"
-                  max="99"
-                  value={nex}
+                <select
+                  value={String(snapNexToStep(nexNum))}
                   onChange={(e) => setNex(e.target.value)}
-                  className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
-                />
+                  className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none focus:border-purple-500"
+                >
+                  {NEX_STEPS.map((step) => (
+                    <option key={step} value={step}>
+                      {step}%
+                    </option>
+                  ))}
+                </select>
               </div>
-
-              {separateLevelAndNex && (
-                <div>
-                  <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                    Nível
-                  </label>
-                  <input
-                    type="number"
-                    min="1"
-                    max="20"
-                    value={level}
-                    onChange={(e) => setLevel(e.target.value)}
-                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-2 border-t border-zinc-800 pt-3">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
-                Regras Opcionais
-              </div>
-
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-zinc-800 bg-zinc-900/70 p-2.5 transition hover:border-purple-500/40">
-                <input
-                  type="checkbox"
-                  checked={useDetermination}
-                  onChange={(e) => setUseDetermination(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-purple-500"
-                />
-                <div>
-                  <div className="text-xs font-bold text-white">
-                    Usar PD no lugar de Sanidade + PE
-                  </div>
-                  <div className="text-[11px] text-zinc-400">
-                    Pontos de Determinação (SaHp105)
-                  </div>
-                </div>
-              </label>
-
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-zinc-800 bg-zinc-900/70 p-2.5 transition hover:border-purple-500/40">
-                <input
-                  type="checkbox"
-                  checked={separateLevelAndNex}
-                  onChange={(e) => setSeparateLevelAndNex(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-purple-500"
-                />
-                <div>
-                  <div className="text-xs font-bold text-white">
-                    Usar Nível e NEX separados
-                  </div>
-                  <div className="text-[11px] text-zinc-400">
-                    Nível de Experiência + NEX (SaHp98)
-                  </div>
-                </div>
-              </label>
-            </div>
+            )}
           </div>
         </section>
 
@@ -615,7 +702,12 @@ export function CreateAgentPage({
               <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                 Trilha de {selectedClassObj.name} (opcional — geralmente
                 escolhida{' '}
-                {separateLevelAndNex ? 'no Nível 2' : 'em NEX 10%'})
+                {isSurvivor
+                  ? 'no Estágio 2'
+                  : separateLevelAndNex
+                    ? 'no Nível 2'
+                    : 'em NEX 10%'}
+                )
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <button
@@ -691,34 +783,66 @@ export function CreateAgentPage({
               </button>
             </div>
             <p className="mb-3 text-[11px] leading-relaxed text-zinc-400">
-              Você pode distribuir agora ou ajustar depois direto na ficha. Regra
-              inicial: todos começam em 1 e você tem{' '}
-              <strong className="text-zinc-200">4 pontos</strong> (pode reduzir
-              um para 0 para ganhar +1; máx. inicial 3).
+              {isSurvivor ? (
+                <>
+                  <strong className="text-zinc-200">Sobrevivente:</strong>{' '}
+                  começa com 1 em cada atributo e{' '}
+                  <strong className="text-zinc-200">3 pontos</strong> iniciais
+                  (+1 no Estágio 3). Pode reduzir 1 atributo para 0 para ganhar
+                  +1 ponto.
+                </>
+              ) : (
+                <>
+                  Todos começam em 1 com{' '}
+                  <strong className="text-zinc-200">4 pontos</strong> iniciais
+                  (+1 em{' '}
+                  {separateLevelAndNex
+                    ? 'Nível 4, 10, 16 e 19'
+                    : 'NEX 20%, 50%, 80% e 95%'}
+                  ). Pode reduzir 1 atributo para 0 para ganhar +1 ponto.
+                </>
+              )}
             </p>
 
-            <div className="mb-3 flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-xs">
-              <span className="text-zinc-400">Pontos restantes (inicial):</span>
-              <span
-                className={`font-mono-code font-extrabold ${
-                  remainingPoints === 0
-                    ? 'text-emerald-400'
-                    : remainingPoints < 0
-                      ? 'text-amber-400'
-                      : 'text-purple-300'
-                }`}
-              >
-                {remainingPoints > 0 ? `+${remainingPoints}` : remainingPoints}
-              </span>
+            <div className="mb-3 space-y-1 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-zinc-400">Pontos disponíveis:</span>
+                <span
+                  className={`font-mono-code font-extrabold ${
+                    remainingPoints === 0
+                      ? 'text-emerald-400'
+                      : remainingPoints < 0
+                        ? 'text-rose-400'
+                        : 'text-purple-300'
+                  }`}
+                >
+                  {remainingPoints > 0 ? `+${remainingPoints}` : remainingPoints}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-[10px] text-zinc-500">
+                <span>
+                  Base: {baseAttrPoints}
+                  {progressionBonusPoints > 0
+                    ? ` + Progressão: +${progressionBonusPoints}`
+                    : ''}
+                </span>
+                <span>Máx./atributo: {maxAttrCap}</span>
+              </div>
+              {zeroCount > 1 && (
+                <div className="pt-0.5 text-[10px] text-amber-400">
+                  Atenção: pela regra, apenas 1 atributo pode ser reduzido para 0.
+                </div>
+              )}
             </div>
 
             <AttributePentagram
               attributes={attributes}
+              readOnly
               onChange={setAttributes}
               onRollAttribute={() => {}}
             />
 
-            {/* Controles rápidos - / + */}
+            {/* Controles - / + (única forma de edição na criação) */}
             <div className="mt-3 space-y-1.5">
               {ATTR_LABELS.map(({ key, short, full }) => (
                 <div
@@ -734,13 +858,14 @@ export function CreateAgentPage({
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
+                      disabled={attributes[key] <= 0}
                       onClick={() =>
                         setAttributes((p) => ({
                           ...p,
                           [key]: Math.max(0, p[key] - 1),
                         }))
                       }
-                      className="flex h-6 w-6 items-center justify-center rounded border border-zinc-700 bg-zinc-900 font-bold text-zinc-200 hover:border-purple-500"
+                      className="flex h-6 w-6 items-center justify-center rounded border border-zinc-700 bg-zinc-900 font-bold text-zinc-200 hover:border-purple-500 disabled:opacity-35"
                     >
                       -
                     </button>
@@ -749,13 +874,14 @@ export function CreateAgentPage({
                     </span>
                     <button
                       type="button"
+                      disabled={attributes[key] >= maxAttrCap}
                       onClick={() =>
                         setAttributes((p) => ({
                           ...p,
-                          [key]: Math.min(10, p[key] + 1),
+                          [key]: Math.min(maxAttrCap, p[key] + 1),
                         }))
                       }
-                      className="flex h-6 w-6 items-center justify-center rounded border border-zinc-700 bg-zinc-900 font-bold text-zinc-200 hover:border-purple-500"
+                      className="flex h-6 w-6 items-center justify-center rounded border border-zinc-700 bg-zinc-900 font-bold text-zinc-200 hover:border-purple-500 disabled:opacity-35"
                     >
                       +
                     </button>

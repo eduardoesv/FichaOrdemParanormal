@@ -119,6 +119,7 @@ export interface AgentSheet {
   separateLevelAndNex?: boolean; // true = Nível e NEX separados (SaH)
   useHorrorRules?: boolean; // legado (fallback para fichas antigas)
   level: number;
+  stage?: number; // 1..4 para a classe Sobrevivente
   nex: number;
   pePerTurn: number;
   movementMeters: number;

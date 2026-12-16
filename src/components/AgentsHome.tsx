@@ -254,14 +254,22 @@ export function AgentsHome({
                             {sheet.origin}
                           </p>
                           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
-                            {(sheet.separateLevelAndNex ?? sheet.useHorrorRules) && (
-                              <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-300">
-                                Nív {sheet.level}
+                            {sheet.className === 'Sobrevivente' ? (
+                              <span className="rounded bg-purple-500/20 px-1.5 py-0.5 text-purple-200">
+                                Estágio {sheet.stage ?? 1}
                               </span>
+                            ) : (
+                              <>
+                                {(sheet.separateLevelAndNex ?? sheet.useHorrorRules) && (
+                                  <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-300">
+                                    Nív {sheet.level}
+                                  </span>
+                                )}
+                                <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-purple-300">
+                                  NEX {sheet.nex}%
+                                </span>
+                              </>
                             )}
-                            <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-purple-300">
-                              NEX {sheet.nex}%
-                            </span>
                             <span className="rounded bg-red-500/15 px-1.5 py-0.5 text-red-300">
                               PV {sheet.hp.current}/{sheet.hp.max}
                             </span>

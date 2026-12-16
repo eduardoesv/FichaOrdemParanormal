@@ -643,57 +643,87 @@ export function SheetPage({
             </div>
           )}
 
-          {/* NÍVEL / NEX / PE ou PD por turno / DESLOCAMENTO */}
+          {/* NÍVEL / NEX / ESTÁGIO / PE ou PD por turno / DESLOCAMENTO */}
           {(() => {
+            const isSurvivor = localSheet.className === 'Sobrevivente';
             const usePD = Boolean(
               localSheet.useDetermination ?? localSheet.useHorrorRules
             );
-            const useSepLevel = Boolean(
-              localSheet.separateLevelAndNex ?? localSheet.useHorrorRules
-            );
+            const useSepLevel =
+              !isSurvivor &&
+              Boolean(
+                localSheet.separateLevelAndNex ?? localSheet.useHorrorRules
+              );
             return (
               <>
                 <div className="grid grid-cols-4 gap-2 text-center">
-                  {useSepLevel && (
+                  {isSurvivor ? (
                     <div>
-                      <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
-                        Nível
+                      <div className="mb-1 text-[10px] font-bold uppercase text-purple-300">
+                        Estágio
                       </div>
-                      <input
-                        type="number"
-                        readOnly={readOnly}
-                        value={localSheet.level}
+                      <select
+                        disabled={readOnly}
+                        value={localSheet.stage ?? 1}
                         onChange={(e) =>
                           updateSheet((p) => ({
                             ...p,
-                            level: Math.max(1, Number(e.target.value) || 1),
+                            stage: Math.max(1, Math.min(4, Number(e.target.value) || 1)),
                           }))
                         }
-                        className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
-                      />
+                        className="font-mono-code w-full rounded border border-purple-500/60 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-400"
+                      >
+                        {[1, 2, 3, 4].map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
                     </div>
-                  )}
+                  ) : (
+                    <>
+                      {useSepLevel && (
+                        <div>
+                          <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
+                            Nível
+                          </div>
+                          <input
+                            type="number"
+                            readOnly={readOnly}
+                            value={localSheet.level}
+                            onChange={(e) =>
+                              updateSheet((p) => ({
+                                ...p,
+                                level: Math.max(1, Math.min(20, Number(e.target.value) || 1)),
+                              }))
+                            }
+                            className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                          />
+                        </div>
+                      )}
 
-                  <div>
-                    <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
-                      NEX (%)
-                    </div>
-                    <input
-                      type="number"
-                      readOnly={readOnly}
-                      value={localSheet.nex}
-                      onChange={(e) =>
-                        updateSheet((p) => ({
-                          ...p,
-                          nex: Math.max(
-                            0,
-                            Math.min(99, Number(e.target.value) || 0)
-                          ),
-                        }))
-                      }
-                      className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
-                    />
-                  </div>
+                      <div>
+                        <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
+                          NEX (%)
+                        </div>
+                        <input
+                          type="number"
+                          readOnly={readOnly}
+                          value={localSheet.nex}
+                          onChange={(e) =>
+                            updateSheet((p) => ({
+                              ...p,
+                              nex: Math.max(
+                                0,
+                                Math.min(99, Number(e.target.value) || 0)
+                              ),
+                            }))
+                          }
+                          className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                        />
+                      </div>
+                    </>
+                  )}
 
                   <div>
                     <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">

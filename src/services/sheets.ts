@@ -118,6 +118,7 @@ export interface CreateAgentParams {
   separateLevelAndNex: boolean;
   nex: number;
   level: number;
+  stage?: number;
   attributes?: {
     agi: number;
     for: number;
@@ -136,15 +137,25 @@ export async function createAgentSheet(
   const cls = CLASSES.find((c) => c.name === params.className) ?? CLASSES[0];
   const orig = ORIGENS.find((o) => o.name === params.origin);
   const attrs = params.attributes ?? { agi: 1, for: 1, int: 1, pre: 1, vig: 1 };
+  const isSurvivor = params.className === 'Sobrevivente';
+  const stage = isSurvivor ? Math.max(1, Math.min(4, params.stage ?? 1)) : 1;
 
-  const steps = params.separateLevelAndNex
-    ? Math.max(0, params.level - 1)
-    : Math.max(0, Math.floor(params.nex / 5) - 1);
+  const steps = isSurvivor
+    ? Math.max(0, stage - 1)
+    : params.separateLevelAndNex
+      ? Math.max(0, params.level - 1)
+      : Math.max(0, Math.floor(params.nex / 5) - 1);
 
-  const maxHp = Math.max(1, cls.pvInitial + attrs.vig + steps * (cls.pvPerLevel + attrs.vig));
-  const maxPe = Math.max(1, cls.peInitial + attrs.pre + steps * (cls.pePerLevel + attrs.pre));
+  const maxHp = isSurvivor
+    ? Math.max(1, cls.pvInitial + attrs.vig + steps * cls.pvPerLevel)
+    : Math.max(1, cls.pvInitial + attrs.vig + steps * (cls.pvPerLevel + attrs.vig));
+  const maxPe = isSurvivor
+    ? Math.max(1, cls.peInitial + attrs.pre + steps * cls.pePerLevel)
+    : Math.max(1, cls.peInitial + attrs.pre + steps * (cls.pePerLevel + attrs.pre));
   const maxSan = Math.max(1, cls.sanInitial + steps * cls.sanPerLevel);
-  const maxPd = Math.max(1, cls.pdInitial + attrs.pre + steps * (cls.pdPerLevel + attrs.pre));
+  const maxPd = isSurvivor
+    ? Math.max(1, cls.pdInitial + attrs.pre + steps * cls.pdPerLevel)
+    : Math.max(1, cls.pdInitial + attrs.pre + steps * (cls.pdPerLevel + attrs.pre));
 
   const abilities = [];
   if (orig?.powerName) {
@@ -186,12 +197,15 @@ export async function createAgentSheet(
     useDetermination: params.useDetermination,
     separateLevelAndNex: params.separateLevelAndNex,
     useHorrorRules: params.useDetermination || params.separateLevelAndNex,
-    level: params.level,
-    nex: params.nex,
-    pePerTurn: Math.max(
-      1,
-      params.separateLevelAndNex ? params.level : Math.floor(params.nex / 5)
-    ),
+    level: isSurvivor ? 0 : params.level,
+    stage: isSurvivor ? stage : undefined,
+    nex: isSurvivor ? 0 : params.nex,
+    pePerTurn: isSurvivor
+      ? 1
+      : Math.max(
+          1,
+          params.separateLevelAndNex ? params.level : Math.floor(params.nex / 5)
+        ),
     movementMeters: 9,
     attributes: attrs,
     hp: { current: maxHp, max: maxHp },
