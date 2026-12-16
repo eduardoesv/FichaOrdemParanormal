@@ -42,6 +42,7 @@ import {
   AbilityCatalogModal,
   EquipmentCatalogModal,
   RitualCatalogModal,
+  SourceBadge,
 } from './CatalogModals';
 
 type RightTab = 'combate' | 'habilidades' | 'rituais' | 'inventario' | 'descricao';
@@ -225,6 +226,7 @@ export function SheetPage({
       discenteRoll: r.discenteRoll ?? '',
       verdadeiroRoll: r.verdadeiroRoll ?? '',
       symbolUrl: r.symbolUrl,
+      source: r.source,
     };
     updateSheet((prev) => ({
       ...prev,
@@ -263,6 +265,7 @@ export function SheetPage({
       damageType: eq.damageType,
       defenseBonus: eq.defenseBonus,
       description: eq.description,
+      source: eq.source,
     };
 
     updateSheet((prev) => {
@@ -533,7 +536,7 @@ export function SheetPage({
                 >
                   {ORIGENS.map((o) => (
                     <option key={o.id} value={o.name}>
-                      {o.name}
+                      {o.name} ({o.source})
                     </option>
                   ))}
                 </select>
@@ -574,7 +577,7 @@ export function SheetPage({
                     <option value="">Sem trilha</option>
                     {selectedClassObj.trails.map((t) => (
                       <option key={t.id} value={t.name}>
-                        {t.name}
+                        {t.name} ({t.source})
                       </option>
                     ))}
                   </select>
@@ -1364,6 +1367,7 @@ export function SheetPage({
                             <span className="truncate text-sm font-bold text-white">
                               {ab.name}
                             </span>
+                            <SourceBadge source={ab.source} />
                           </div>
                         </button>
 
@@ -1507,6 +1511,7 @@ export function SheetPage({
                             <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-300">
                               {rit.element} {rit.circle}
                             </span>
+                            <SourceBadge source={rit.source} />
                           </button>
 
                           {/* Rolagens rápidas Normal / Discente / Verdadeiro (igual ao print!) */}
@@ -1869,8 +1874,11 @@ export function SheetPage({
                               <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
                             )}
                             <div className="min-w-0">
-                              <div className="truncate text-sm font-bold text-white">
-                                {it.name}
+                              <div className="flex items-center gap-2">
+                                <span className="truncate text-sm font-bold text-white">
+                                  {it.name}
+                                </span>
+                                <SourceBadge source={it.source} />
                               </div>
                               <div className="mt-0.5 flex flex-wrap gap-3 text-xs text-zinc-400">
                                 <span>

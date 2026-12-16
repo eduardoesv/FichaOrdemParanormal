@@ -20,6 +20,24 @@ const ELEMENT_COLORS: Record<string, string> = {
   Varia: 'bg-indigo-500/25 text-indigo-300 border-indigo-400/40',
 };
 
+export function SourceBadge({ source }: { source?: string }) {
+  if (!source) return null;
+  let style = 'border-zinc-700/80 bg-zinc-800/80 text-zinc-300';
+  if (source.startsWith('SaH')) {
+    style = 'border-rose-500/35 bg-rose-500/15 text-rose-300';
+  } else if (source.startsWith('AS')) {
+    style = 'border-amber-500/35 bg-amber-500/15 text-amber-300';
+  }
+  return (
+    <span
+      title={`Origem no PDF: ${source}`}
+      className={`font-mono-code shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold tracking-tight ${style}`}
+    >
+      {source}
+    </span>
+  );
+}
+
 // ============================================================
 // 1. MODAL ADICIONAR RITUAIS (fiel ao print do CRIS!)
 // ============================================================
@@ -57,7 +75,8 @@ export function RitualCatalogModal({
       if (
         q &&
         !r.name.toLowerCase().includes(q) &&
-        !r.description.toLowerCase().includes(q)
+        !r.description.toLowerCase().includes(q) &&
+        !r.source.toLowerCase().includes(q)
       ) {
         return false;
       }
@@ -159,6 +178,7 @@ export function RitualCatalogModal({
                     >
                       {r.element} {r.circle}
                     </span>
+                    <SourceBadge source={r.source} />
                   </button>
 
                   <button
@@ -285,7 +305,8 @@ export function AbilityCatalogModal({
       if (
         q &&
         !h.name.toLowerCase().includes(q) &&
-        !h.description.toLowerCase().includes(q)
+        !h.description.toLowerCase().includes(q) &&
+        !h.source.toLowerCase().includes(q)
       ) {
         return false;
       }
@@ -364,6 +385,7 @@ export function AbilityCatalogModal({
                     <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
                       {h.category}
                     </span>
+                    <SourceBadge source={h.source} />
                   </button>
 
                   <button
@@ -433,7 +455,8 @@ export function EquipmentCatalogModal({
       if (
         q &&
         !e.name.toLowerCase().includes(q) &&
-        !e.description.toLowerCase().includes(q)
+        !e.description.toLowerCase().includes(q) &&
+        !e.source.toLowerCase().includes(q)
       ) {
         return false;
       }
@@ -448,7 +471,8 @@ export function EquipmentCatalogModal({
       (m) =>
         !q ||
         m.name.toLowerCase().includes(q) ||
-        m.description.toLowerCase().includes(q)
+        m.description.toLowerCase().includes(q) ||
+        m.source.toLowerCase().includes(q)
     );
   }, [tab, search]);
 
@@ -524,6 +548,7 @@ export function EquipmentCatalogModal({
                         <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
                           {m.category}
                         </span>
+                        <SourceBadge source={m.source} />
                       </div>
                     </button>
                     {open && (
@@ -560,6 +585,7 @@ export function EquipmentCatalogModal({
                             <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
                               {eq.type}
                             </span>
+                            <SourceBadge source={eq.source} />
                           </div>
                           <div className="mt-0.5 flex flex-wrap gap-2 text-[11px] text-zinc-400">
                             <span>

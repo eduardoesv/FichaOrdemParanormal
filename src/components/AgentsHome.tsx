@@ -381,7 +381,7 @@ export function AgentsHome({
                   >
                     {ORIGENS.map((o) => (
                       <option key={o.id} value={o.name}>
-                        {o.name} ({o.source === 'Ordem 1.3' ? '1.3' : 'SaH'})
+                        {o.name} ({o.source})
                       </option>
                     ))}
                   </select>
@@ -421,7 +421,7 @@ export function AgentsHome({
                     <option value="">Sem trilha ainda</option>
                     {selectedClassObj.trails.map((t) => (
                       <option key={t.id} value={t.name}>
-                        {t.name}
+                        {t.name} ({t.source})
                       </option>
                     ))}
                   </select>

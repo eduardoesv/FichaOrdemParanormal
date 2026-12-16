@@ -37,6 +37,7 @@ export interface CatalogClass {
   pdInitial: number;
   pdPerLevel: number;
   proficiencies: string;
+  source?: string;
   trails: CatalogTrail[];
 }
 

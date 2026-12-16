@@ -1,1028 +1,1280 @@
 [
   {
-    "id": "modificacao-de-arma-descricao-das-modificacoes-alongada-ordem-1-3",
+    "id": "modificacao-de-arma-descricao-das-modificacoes-alongada-op",
     "name": "Descrição das Modificações Alongada",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Com um cano mais longo, que aumenta a precisão dos disparos, a arma fornece +2 nos testes de ataque.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-calibre-grosso-ordem-1-3",
+    "id": "modificacao-de-arma-calibre-grosso-op",
     "name": "Calibre Grosso",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma é modificada para disparar munição de maior calibre, aumentando seu dano em mais um dado do mesmo tipo. Por exemplo, um revolver de calibre grosso causa 3d6 pontos de dano, enquanto um fuzil de precisão causa 3d10. Armas com esta modificação precisam usar munição específica de calibre grosso. Munição de calibre grosso possui o mesmo custo em categoria de munição normal, mas não pode ser usada em armas normais.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-certeira-ordem-1-3",
+    "id": "modificacao-de-arma-certeira-op",
     "name": "Certeira",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Fabricada para ser mais precisa e balanceada, a arma fornece +2 nos testes de ataque.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-compensador-ordem-1-3",
+    "id": "modificacao-de-arma-compensador-op",
     "name": "Compensador",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Apenas para armas automáticas. Um sistema de amortecimento reduz o coice da arma, anulando a penalidade em testes de ataque por disparar rajadas.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-cruel-ordem-1-3",
+    "id": "modificacao-de-arma-cruel-op",
     "name": "Cruel",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma possui a lâmina especialmente afiada ou foi fabricada com materiais mais densos. Fornece +2 nas rolagens de dano.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-discreta-ordem-1-3",
+    "id": "modificacao-de-arma-discreta-op",
     "name": "Discreta",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma possui modificações para chamar menos atenção e ocupar menos espaço. Se for uma arma de fogo, pode ser desmontável, se for um bastão pode ser retrátil e assim por diante. Fornece +5 em testes de Crime para ser ocultada (e permite que você faça esse teste mesmo que não seja treinado na perícia) e reduz o número de espaços ocupados em 1.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-dum-dum-ordem-1-3",
+    "id": "modificacao-de-arma-dum-dum-op",
     "name": "Dum Dum",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
-    "description": "Estas balas são feitas para se expandir durante o impacto, produzindo ferimentos terríveis. Esta modificação só pode ser aplicada em balas curtas e longas e aumenta o multiplicador de crítico em +1. david lucas paiva freire davidgalaxy217@gmail.com",
-    "source": "Ordem 1.3"
+    "description": "Estas balas são feitas para se expandir durante o impacto, produzindo ferimentos terríveis. Esta modificação só pode ser aplicada em balas curtas e longas e aumenta o multiplicador de crítico em +1.",
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-explosiva-ordem-1-3",
+    "id": "modificacao-de-arma-explosiva-op",
     "name": "Explosiva",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Estas munições possuem uma gota de mercúrio ou glicerina, que fazem a bala explodir ao atingir o alvo. Esta modificação só pode ser aplicada em balas curtas e longas e aumenta o dano causado em +2d6.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-ferrolho-automatico-ordem-1-3",
+    "id": "modificacao-de-arma-ferrolho-automatico-op",
     "name": "Ferrolho Automático",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "O mecanismo de ação da arma é modificado para disparar várias vezes em sequência. A arma se torna automática (veja a página 59).",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-mira-laser-ordem-1-3",
+    "id": "modificacao-de-arma-mira-laser-op",
     "name": "Mira Laser",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Um laser interno cria um reflexo vermelho num retículo luminoso, que é visto pelo atirador e ajuda-o a realizar disparos mais letais. Aumenta a margem de ameaça em +2.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-mira-telescopica-ordem-1-3",
+    "id": "modificacao-de-arma-mira-telescopica-op",
     "name": "Mira Telescópica",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma possui uma luneta com marcações de medidas, ideal para disparos precisos de longa distância. Aumenta o alcance da arma em uma categoria (de curto para médio, de médio para longo, de longo para extremo) e permite que a habilidade",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-ataque-furtivo-seja-usada-em-qualquer-alcance-ordem-1-3",
+    "id": "modificacao-de-arma-ataque-furtivo-seja-usada-em-qualquer-alcance-op",
     "name": "Ataque Furtivo seja usada em qualquer alcance",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Perigosa. A arma possui a lâmina afiada como uma navalha ou foi fabricada com materiais maciços. Seja como for, seus golpes possuem impacto terrível. Aumenta a margem de ameaça em +2.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-silenciador-ordem-1-3",
+    "id": "modificacao-de-arma-silenciador-op",
     "name": "Silenciador",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Um silenciador reduz em –OO a penalidade em Furtividade para se esconder no mesmo turno em que atacou com a arma de fogo.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-tatica-ordem-1-3",
+    "id": "modificacao-de-arma-tatica-op",
     "name": "Tática",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma possui cabo texturizado, bandoleira e outros acessórios que facilitam seu manuseio. Você pode sacar a arma como uma ação livre.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-visao-de-calor-ordem-1-3",
+    "id": "modificacao-de-arma-visao-de-calor-op",
     "name": "Visão de Calor",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A mira tem um sistema eletrônico que sobrepõe imagens visíveis e imagens em infravermelho, criando um contraste entre zonas frias e quentes. Ao disparar com a arma, você ignora qualquer camuflagem do alvo. TABELA 3.5: MODIFICAÇÕES PARA ARMAS Modificação Efeito Modificações para Armas Corpo a Corpo e de Disparo Certeira +2 em testes de ataque. Cruel +2 em rolagens de dano. Discreta +5 em testes para ser ocultada e reduz o espaço em –1. Perigosa +2 em margem de ameaça.",
-    "source": "Ordem 1.3"
+    "source": "OPpg70"
   },
   {
-    "id": "modificacao-de-arma-tatica-pode-sacar-como-acao-livre-ordem-1-3",
+    "id": "modificacao-de-arma-tatica-pode-sacar-como-acao-livre-op",
     "name": "Tática Pode sacar como ação livre",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Modificações para Armas de Fogo Alongada +2 em testes de ataque. Calibre Grosso",
-    "source": "Ordem 1.3"
+    "source": "OPpg71"
   },
   {
-    "id": "modificacao-de-arma-anula-penalidade-por-rajadas-ordem-1-3",
+    "id": "modificacao-de-arma-anula-penalidade-por-rajadas-op",
     "name": "Anula penalidade por rajadas",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Discreta +5 em testes para ser ocultada e reduz o espaço em –1.",
-    "source": "Ordem 1.3"
+    "source": "OPpg71"
   },
   {
-    "id": "modificacao-de-arma-ferrolho-automatico-a-arma-se-torna-automatica-ordem-1-3",
+    "id": "modificacao-de-arma-ferrolho-automatico-a-arma-se-torna-automatica-op",
     "name": "Ferrolho Automático A arma se torna automática",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
-    "description": "Mira Laser +2 em margem de ameaça Mira Telescópica Aumenta alcance da arma e da habilidade Ataque Furtivo. Silenciador Reduz em –OO a penalidade em Furtividade para se esconder após atacar.",
-    "source": "Ordem 1.3"
+    "description": "Mira Laser +2 em margem de ameaça Mira Telescópica",
+    "source": "OPpg71"
   },
   {
-    "id": "modificacao-de-arma-ignora-camuflagem-ordem-1-3",
+    "id": "modificacao-de-arma-aumenta-alcance-da-arma-e-da-habilidade-ataque-furtivo-op",
+    "name": "Aumenta alcance da arma e da habilidade Ataque Furtivo",
+    "category": "Modificação de Arma",
+    "element": "",
+    "prerequisite": "",
+    "description": "Silenciador Reduz em –OO a penalidade em Furtividade para se esconder após atacar.",
+    "source": "OPpg71"
+  },
+  {
+    "id": "modificacao-de-arma-ignora-camuflagem-op",
     "name": "Ignora camuflagem",
     "category": "Modificação de Arma",
     "element": "",
     "prerequisite": "",
-    "description": "Modificações para Munições Dum dum +1 em multiplicador de crítico Explosiva Aumenta o dano em +2d6. ARMAS DE FOGO E A LEI Em muitos países, incluindo o Brasil, a posse, porte e venda de armas de fogo e munição é bastante restrita e controlada, chegando a ser ilegal na maioria das cinscunstâncias. Isso significa que personagens portando armas de forma ostensiva geralmente serão confrontados pela polícia e causarão certo estranhamento para a população. Também dificulta bastante o acesso a armas de fogo e munição durante uma missão, pois não é possível simplesmente “comprá-las em uma loja”. Muitos agentes inclusive usam documentos falsificados para justificar o porte de suas armas e evitar problemas com os órgãos de segurança e com a lei. david lucas paiva freire davidgalaxy217@gmail.com",
-    "source": "Ordem 1.3"
+    "description": "Modificações para Munições Dum dum +1 em multiplicador de crítico Explosiva Aumenta o dano em +2d6. ARMAS DE FOGO E A LEI Em muitos países, incluindo o Brasil, a posse, porte e venda de armas de fogo e munição é bastante restrita e controlada, chegando a ser ilegal na maioria das cinscunstâncias. Isso significa que personagens portando armas de forma ostensiva geralmente serão confrontados pela polícia e causarão certo estranhamento para a população. Também dificulta bastante o acesso a armas de fogo e munição durante uma missão, pois não é possível simplesmente “comprá-las em uma loja”. Muitos agentes inclusive usam documentos falsificados para justificar o porte de suas armas e evitar problemas com os órgãos de segurança e com a lei.",
+    "source": "OPpg71"
   },
   {
-    "id": "modificacao-de-protecao-caracteristicas-das-protecoes-defesa-ordem-1-3",
+    "id": "modificacao-de-protecao-caracteristicas-das-protecoes-defesa-op",
     "name": "CARACTERÍSTICAS DAS PROTEÇÕES Defesa",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "O valor de Defesa fornecido pela proteção.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-categoria-ordem-1-3",
+    "id": "modificacao-de-protecao-categoria-op",
     "name": "Categoria",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A categoria do item, para efeitos de quais equipamentos você pode requisitar.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-espaco-ordem-1-3",
+    "id": "modificacao-de-protecao-espaco-op",
     "name": "Espaço",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "O total de espaços ocupados pela proteção em seu inventário.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-penalidade-por-nao-proficiencia-ordem-1-3",
+    "id": "modificacao-de-protecao-penalidade-por-nao-proficiencia-op",
     "name": "Penalidade por Não Proficiência",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Se você usar uma proteção com a qual não seja proficiente, sofre –OO em testes baseados em Força e Agilidade.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-descricao-protecao-leve-ordem-1-3",
+    "id": "modificacao-de-protecao-descricao-protecao-leve-op",
     "name": "DESCRIÇÃO Proteção Leve",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Jaqueta de couro pesada ou um colete de kevlar. Essa proteção é tipicamente usada por seguranças e policiais.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-protecao-pesada-ordem-1-3",
+    "id": "modificacao-de-protecao-protecao-pesada-op",
     "name": "Proteção Pesada",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Equipamento usado por forças especiais da polícia e pelo exército. Consiste de capacete, ombreiras, joelheiras e caneleiras, além de um colete com várias camadas de kevlar. Fornece resistência a balístico, corte, impacto e perfuração 2. No entanto, por ser desconfortável e volumosa, impõe –5 em testes de perícias que sofrem penalidade de carga.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-escudo-ordem-1-3",
+    "id": "modificacao-de-protecao-escudo-op",
     "name": "Escudo",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Um escudo medieval ou moderno, como aqueles usados por tropas de choque. Precisa ser empunhado em uma mão e fornece Defesa +2. Bônus na Defesa fornecido por um escudo acumula com o de uma proteção. Para efeitos de proficiência e penalidade por não proficiência, escudos contam como proteção pesada. MODIFICAÇÕES",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-assim-como-armas-protecoes-podem-ser-modificadas-ordem-1-3",
+    "id": "modificacao-de-protecao-assim-como-armas-protecoes-podem-ser-modificadas-op",
     "name": "Assim como armas, proteções podem ser modificadas",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
-    "description": "Cada modificação aumenta a categoria do item em I e fornece certos benefícios. Modificações iguais não se acumulam. david lucas paiva freire davidgalaxy217@gmail.com",
-    "source": "Ordem 1.3"
+    "description": "Cada modificação aumenta a categoria do item em I e fornece certos benefícios. Modificações iguais não se acumulam.",
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-descricao-das-modificacoes-antibombas-ordem-1-3",
+    "id": "modificacao-de-protecao-descricao-das-modificacoes-antibombas-op",
     "name": "Descrição das Modificações Antibombas",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Quimicamente tratada para resistir ao calor e revestida de preenchimentos para amortecer estilhaços. Acompanha um capacete com viseira para proteger da luz e barulho de explosões. Fornece +5 em testes de resistência contra efeitos de área. Só pode ser aplicada em proteções pesadas.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-blindada-ordem-1-3",
+    "id": "modificacao-de-protecao-blindada-op",
     "name": "Blindada",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Reforçada com placas de aço e cerâmica costuradas dentro das camadas de kevlar. Aumenta a resistência a dano para 5 e o espaço ocupado em +1.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-so-pode-ser-aplicada-em-protecoes-pesadas-ordem-1-3",
+    "id": "modificacao-de-protecao-so-pode-ser-aplicada-em-protecoes-pesadas-op",
     "name": "Só pode ser aplicada em proteções pesadas",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Discreta. Colete compacto feito com kevlar denso para reduzir o volume. Reduz o número de espaços ocupados em 1, fornece +5 em testes de Crime para ser ocultada e permite que você faça esse teste mesmo que não seja treinado na perícia. Só pode ser aplicada em proteções leves.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "modificacao-de-protecao-reforcada-ordem-1-3",
+    "id": "modificacao-de-protecao-reforcada-op",
     "name": "Reforçada",
     "category": "Modificação de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Aumenta a Defesa fornecida em +2 e o espaço ocupado em +1. Uma proteção não pode ser reforçada e discreta ao mesmo tempo. TABELA 3.6: PROTEÇÕES Proteção Defesa Categoria Espaços Leve +5 I 2 Pesada +10 II 5 Escudo +2 I 2 TABELA 3.7: MODIFICAÇÕES PARA PROTEÇÕES Modificação Efeito Antibombas +5 em testes de resistência contra efeitos de área. Blindada Aumenta RD para 5 e o espaço em +1. Discreta +5 em testes de ocultar e reduz o espaço em –1. Reforçada Aumenta a Defesa em +2 e o espaço em +1.",
-    "source": "Ordem 1.3"
+    "source": "OPpg72"
   },
   {
-    "id": "maldicao-de-arma-bonus-de-itens-amaldicoados-nao-se-acumulam-ordem-1-3",
+    "id": "maldicao-de-arma-bonus-de-itens-amaldicoados-nao-se-acumulam-op",
     "name": "Bônus de itens amaldiçoados não se acumulam",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Usar um utensílio do Carisma e um vestuário do Carisma concederá +1 em Presença, não +2. O PREÇO DA MALDIÇÃO",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-itens-amaldicoados-oferecem-grande-poder-por-um-preco-ordem-1-3",
+    "id": "maldicao-de-arma-itens-amaldicoados-oferecem-grande-poder-por-um-preco-op",
     "name": "Itens amaldiçoados oferecem grande poder por um preço",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "As forças que alimentam estes itens são impregnadas com um elemento específico, e impõem ao usuário uma penalidade cumulativa, conforme este elemento. Uma vez que um agente aceite um item amaldiçoado, ou seja, escolha usá-lo de qualquer forma, a distância física não é impeditivo para o preço da maldição. A influência negativa de um item amaldiçoado só pode ser encerrada após algum tempo afastado do item (ou seja, apenas entre missões).",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-conhecimento-ordem-1-3",
+    "id": "maldicao-de-arma-conhecimento-op",
     "name": "CONHECIMENTO",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Sempre que falha em um teste baseado em Intelecto, para cada maldição de Conhecimento em seus itens, você perde 2 pontos de Sanidade.",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-energia-ordem-1-3",
+    "id": "maldicao-de-arma-energia-op",
     "name": "ENERGIA",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Sempre que falha em um teste baseado em Agilidade, para cada maldição de Energia em seus itens, você perde 2 pontos de Sanidade.",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-morte-ordem-1-3",
+    "id": "maldicao-de-arma-morte-op",
     "name": "MORTE",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Sempre que falha em um teste baseado em Presença, para cada maldição de Morte em seus itens, você perde 2 pontos de Sanidade.",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-sangue-ordem-1-3",
+    "id": "maldicao-de-arma-sangue-op",
     "name": "SANGUE",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Sempre que falha em um teste baseado em Força ou Vigor, para cada maldição de Sangue em seus itens, você perde 2 pontos de Sanidade.",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-medo-ordem-1-3",
+    "id": "maldicao-de-arma-medo-op",
     "name": "MEDO",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
-    "description": "Cada item de Medo possui um preço específico, determinado pelo mestre, e que pode mudar de portador a portador. david lucas paiva freire davidgalaxy217@gmail.com DESTRUINDO ITENS AMALDIÇOADOS Para determinar as características de um item amaldiçoado, veja a seção “Quebrando Objetos”, na página 90, para as características de um item normal do mesmo tipo. Itens amaldiçoados recebem +10 PV e +10 em sua RD para cada maldição que possuem. Por exemplo, um revólver (que normalmente tem PV 5 e RD 10) com duas maldições tem PV 25 e RD 30. Um item amaldiçoado que não esteja sendo usado faz seus próprios testes de resistência, com um modificador de +10 para cada maldição que possuir. Se estiver sendo usado, pode escolher entre seu modificador ou o do portador. MALDIÇÕES PARA ARMAS Estas maldições podem ser aplicadas em armas de qualquer tipo.",
-    "source": "Ordem 1.3"
+    "description": "Cada item de Medo possui um preço específico, determinado pelo mestre, e que pode mudar de portador a portador. DESTRUINDO ITENS AMALDIÇOADOS Para determinar as características de um item amaldiçoado, veja a seção “Quebrando Objetos”, na página 90, para as características de um item normal do mesmo tipo. Itens amaldiçoados recebem +10 PV e +10 em sua RD para cada maldição que possuem. Por exemplo, um revólver (que normalmente tem PV 5 e RD 10) com duas maldições tem PV 25 e RD 30. Um item amaldiçoado que não esteja sendo usado faz seus próprios testes de resistência, com um modificador de +10 para cada maldição que possuir. Se estiver sendo usado, pode escolher entre seu modificador ou o do portador. MALDIÇÕES PARA ARMAS Estas maldições podem ser aplicadas em armas de qualquer tipo.",
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-conhecimento-antielemento-ordem-1-3",
+    "id": "maldicao-de-arma-conhecimento-antielemento-op",
     "name": "CONHECIMENTO Antielemento",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma é letal contra criaturas de um elemento. Quando ataca uma criatura desse elemento, você pode gastar 2 PE. Se fizer isso e acertar o ataque, causa +4d8 pontos de dano. Para determinar o elemento aleatoriamente, role 1d4: 1) Conhecimento; 2) Energia; 3) Morte; 4) Sangue.",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-ritualistica-ordem-1-3",
+    "id": "maldicao-de-arma-ritualistica-op",
     "name": "Ritualística",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Você pode armazenar na arma um ritual que tenha como alvo um ser ou que afete uma área, gastando os PE como se tivesse conjurado o ritual normalmente. O ritual não gera efeito na hora; em vez disso, fica guardado no item. Quando acerta um ataque com a arma, você pode descarregar o ritual armazenado como uma ação livre. O alvo do ritual, ou o centro da área dele, é o ser atingido. Uma vez que o ritual seja descarregado, outro pode ser armazenado.",
-    "source": "Ordem 1.3"
+    "source": "OPpg155"
   },
   {
-    "id": "maldicao-de-arma-senciente-ordem-1-3",
+    "id": "maldicao-de-arma-senciente-op",
     "name": "Senciente",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Você pode gastar uma ação de movimento e 2 PE para imbuir a arma com uma fagulha de sua consciência. A arma flutua ao seu lado e, uma vez por rodada, ataca um ser em alcance curto (ou no alcance da arma, o que for maior) a sua escolha, com as mesmas estatísticas que teria se você a estivesse empunhando. Você pode gastar 1 PE no início de cada um de seus turnos para manter esse efeito. Se não o fizer, a arma cai no chão. Você pode usar uma ação de movimento para apanhar a arma no ar caso precise. Soltar a arma para que volte a flutuar para ativar a maldição é uma ação livre.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-energia-empuxo-ordem-1-3",
+    "id": "maldicao-de-arma-energia-empuxo-op",
     "name": "ENERGIA Empuxo",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Com a capacidade de gerar uma descarga momentânea de Energia, a arma ganha a capacidade de ser arremessada em alcance curto (se já podia ser arremessada, seu alcance aumenta em uma categoria) e causa mais um dado de dano do mesmo tipo quando usada dessa forma. Após efetuar um ataque à distância com a arma, ela volta voando para você no mesmo turno. Pegar a arma é uma reação. Somente armas corpo a corpo podem receber essa maldição.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-energetica-ordem-1-3",
+    "id": "maldicao-de-arma-energetica-op",
     "name": "Energética",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Você pode gastar 2 PE por ataque para transformar a arma (exceto seu cabo ou empunhadura) ou a munição disparada pela arma em",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-energia-pura-ordem-1-3",
+    "id": "maldicao-de-arma-energia-pura-op",
     "name": "Energia pura",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Durante este ataque, a arma fornece +5 em testes de ataque, ignora resistência a dano e converte todo o dano causado para Energia. Armas corpo a corpo emanam luz como uma lâmpada; munição toma uma forma plasmática iluminada como feixes de luz.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-vibrante-ordem-1-3",
+    "id": "maldicao-de-arma-vibrante-op",
     "name": "Vibrante",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma vibra constantemente com um fluxo de Energia. Você recebe a habilidade Ataque",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-extra-da-trilha-operacoes-especiais-do-combatente-ordem-1-3",
+    "id": "maldicao-de-arma-extra-da-trilha-operacoes-especiais-do-combatente-op",
     "name": "Extra da trilha operações especiais do combatente",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Se já a possui, em vez disso o custo para usá-la diminui em –1 PE.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-morte-consumidora-ordem-1-3",
+    "id": "maldicao-de-arma-morte-consumidora-op",
     "name": "MORTE Consumidora",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma drena a entropia de seres, deixando alvos atingidos lentos até o final da cena. Quando ataca, você pode gastar 2 PE. Se fizer isso e acertar o ataque, o alvo fica imóvel por uma rodada.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-erosiva-ordem-1-3",
+    "id": "maldicao-de-arma-erosiva-op",
     "name": "Erosiva",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma acelera o envelhecimento dos alvos, causando +1d8 pontos de dano de Morte.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-quando-ataca-voce-pode-gastar-2-pe-ordem-1-3",
+    "id": "maldicao-de-arma-quando-ataca-voce-pode-gastar-2-pe-op",
     "name": "Quando ataca, você pode gastar 2 PE",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
-    "description": "Se fizer isso e acertar o ataque, a vítima sofre 2d4 pontos de dano de Morte no início de seus turnos pelas próximas duas rodadas. david lucas paiva freire davidgalaxy217@gmail.com",
-    "source": "Ordem 1.3"
+    "description": "Se fizer isso e acertar o ataque, a vítima sofre 2d4 pontos de dano de Morte no início de seus turnos pelas próximas duas rodadas.",
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-repulsora-ordem-1-3",
+    "id": "maldicao-de-arma-repulsora-op",
     "name": "Repulsora",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma gera uma aura similar a uma fumaça espiralada que desacelera ataques vindos em sua direção, fornecendo +2 de Defesa enquanto estiver empunhada. Quando você faz um bloqueio, pode gastar 2 PE. Se fizer isso, recebe um bônus adicional de +5 na Defesa.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-sangue-lancinante-ordem-1-3",
+    "id": "maldicao-de-arma-sangue-lancinante-op",
     "name": "SANGUE Lancinante",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma inflige ferimentos terríveis, causando +1d8 de dano de Sangue. Este dado é multiplicado em acertos críticos. Por exemplo, se a arma possuir crítico x3, em um acerto crítico o dano adicional de lancinante vira +3d8.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-predadora-ordem-1-3",
+    "id": "maldicao-de-arma-predadora-op",
     "name": "Predadora",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A arma tem sede de sangue e persegue seus alvos, anulando penalidades por camuflagem e cobertura leves. Caso a arma seja de ataque à distância, seu alcance também aumenta em uma categoria.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-alem-disso-a-margem-de-ameaca-da-arma-duplica-ordem-1-3",
+    "id": "maldicao-de-arma-alem-disso-a-margem-de-ameaca-da-arma-duplica-op",
     "name": "Além disso, a margem de ameaça da arma duplica",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Por exemplo, um fuzil de caça predador tem margem de ameaça 17. Efeitos que duplicam a margem de ameaça são aplicados antes de quaisquer efeitos que a aumentem.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-sanguinaria-ordem-1-3",
+    "id": "maldicao-de-arma-sanguinaria-op",
     "name": "Sanguinária",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Os ferimentos causados pela arma se rasgam além da área acertada. Um ser atingido fica sangrando. Sangramento causado pela arma é cumulativo — um ser atingido duas vezes perde 2d6 pontos de dano de sangramento por rodada. Além disso, quando você faz um acerto crítico com a arma ela drena o sangue derramado, o que deixa o alvo fraco e concede a você 2d10 pontos de vida temporários.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-maldicoes-para-protecoes-conhecimento-abascanta-ordem-1-3",
+    "id": "maldicao-de-arma-maldicoes-para-protecoes-conhecimento-abascanta-op",
     "name": "MALDIÇÕES PARA PROTEÇÕES CONHECIMENTO Abascanta",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe +5 em testes de resistência contra rituais. Uma vez por cena, quando você é alvo de um ritual, pode gastar uma reação e PE igual ao custo dele para refleti-lo de volta ao conjurador. As características do ritual (efeitos, DT…) se mantêm, mas você toma quaisquer decisões exigidas por ele.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-arma-profetica-ordem-1-3",
+    "id": "maldicao-de-arma-profetica-op",
     "name": "Profética",
     "category": "Maldição de Arma",
     "element": "",
     "prerequisite": "",
     "description": "A proteção concede vislumbres de um possível futuro imediato. Você recebe resistência a Conhecimento 10 e, quando faz um teste de resistência, pode gastar 2 PE para rolá-lo novamente.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-senciente-ordem-1-3",
+    "id": "maldicao-de-protecao-senciente-op",
     "name": "Senciente",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Você pode gastar uma ação de movimento e 2 PE para imbuir a arma com uma fagulha de sua consciência. A arma flutua ao seu lado e, uma vez por rodada, ataca um ser em alcance curto (ou no alcance da arma, o que for maior) a sua escolha, com as mesmas estatísticas que teria se você a estivesse empunhando. Você pode gastar 1 PE no início de cada um de seus turnos para manter esse efeito. Se não o fizer, a arma cai no chão. Você pode usar uma ação de movimento para apanhar a arma no ar caso precise. Soltar a arma para que volte a flutuar para ativar a maldição é uma ação livre.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-energia-empuxo-ordem-1-3",
+    "id": "maldicao-de-protecao-energia-empuxo-op",
     "name": "ENERGIA Empuxo",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Com a capacidade de gerar uma descarga momentânea de Energia, a arma ganha a capacidade de ser arremessada em alcance curto (se já podia ser arremessada, seu alcance aumenta em uma categoria) e causa mais um dado de dano do mesmo tipo quando usada dessa forma. Após efetuar um ataque à distância com a arma, ela volta voando para você no mesmo turno. Pegar a arma é uma reação. Somente armas corpo a corpo podem receber essa maldição.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-energetica-ordem-1-3",
+    "id": "maldicao-de-protecao-energetica-op",
     "name": "Energética",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Você pode gastar 2 PE por ataque para transformar a arma (exceto seu cabo ou empunhadura) ou a munição disparada pela arma em",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-energia-pura-ordem-1-3",
+    "id": "maldicao-de-protecao-energia-pura-op",
     "name": "Energia pura",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Durante este ataque, a arma fornece +5 em testes de ataque, ignora resistência a dano e converte todo o dano causado para Energia. Armas corpo a corpo emanam luz como uma lâmpada; munição toma uma forma plasmática iluminada como feixes de luz.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-vibrante-ordem-1-3",
+    "id": "maldicao-de-protecao-vibrante-op",
     "name": "Vibrante",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A arma vibra constantemente com um fluxo de Energia. Você recebe a habilidade Ataque",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-extra-da-trilha-operacoes-especiais-do-combatente-ordem-1-3",
+    "id": "maldicao-de-protecao-extra-da-trilha-operacoes-especiais-do-combatente-op",
     "name": "Extra da trilha operações especiais do combatente",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Se já a possui, em vez disso o custo para usá-la diminui em –1 PE.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-morte-consumidora-ordem-1-3",
+    "id": "maldicao-de-protecao-morte-consumidora-op",
     "name": "MORTE Consumidora",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A arma drena a entropia de seres, deixando alvos atingidos lentos até o final da cena. Quando ataca, você pode gastar 2 PE. Se fizer isso e acertar o ataque, o alvo fica imóvel por uma rodada.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-erosiva-ordem-1-3",
+    "id": "maldicao-de-protecao-erosiva-op",
     "name": "Erosiva",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A arma acelera o envelhecimento dos alvos, causando +1d8 pontos de dano de Morte.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-quando-ataca-voce-pode-gastar-2-pe-ordem-1-3",
+    "id": "maldicao-de-protecao-quando-ataca-voce-pode-gastar-2-pe-op",
     "name": "Quando ataca, você pode gastar 2 PE",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
-    "description": "Se fizer isso e acertar o ataque, a vítima sofre 2d4 pontos de dano de Morte no início de seus turnos pelas próximas duas rodadas. david lucas paiva freire davidgalaxy217@gmail.com",
-    "source": "Ordem 1.3"
+    "description": "Se fizer isso e acertar o ataque, a vítima sofre 2d4 pontos de dano de Morte no início de seus turnos pelas próximas duas rodadas.",
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-repulsora-ordem-1-3",
+    "id": "maldicao-de-protecao-repulsora-op",
     "name": "Repulsora",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A arma gera uma aura similar a uma fumaça espiralada que desacelera ataques vindos em sua direção, fornecendo +2 de Defesa enquanto estiver empunhada. Quando você faz um bloqueio, pode gastar 2 PE. Se fizer isso, recebe um bônus adicional de +5 na Defesa.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-sangue-lancinante-ordem-1-3",
+    "id": "maldicao-de-protecao-sangue-lancinante-op",
     "name": "SANGUE Lancinante",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A arma inflige ferimentos terríveis, causando +1d8 de dano de Sangue. Este dado é multiplicado em acertos críticos. Por exemplo, se a arma possuir crítico x3, em um acerto crítico o dano adicional de lancinante vira +3d8.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-predadora-ordem-1-3",
+    "id": "maldicao-de-protecao-predadora-op",
     "name": "Predadora",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A arma tem sede de sangue e persegue seus alvos, anulando penalidades por camuflagem e cobertura leves. Caso a arma seja de ataque à distância, seu alcance também aumenta em uma categoria.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-alem-disso-a-margem-de-ameaca-da-arma-duplica-ordem-1-3",
+    "id": "maldicao-de-protecao-alem-disso-a-margem-de-ameaca-da-arma-duplica-op",
     "name": "Além disso, a margem de ameaça da arma duplica",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Por exemplo, um fuzil de caça predador tem margem de ameaça 17. Efeitos que duplicam a margem de ameaça são aplicados antes de quaisquer efeitos que a aumentem.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-sanguinaria-ordem-1-3",
+    "id": "maldicao-de-protecao-sanguinaria-op",
     "name": "Sanguinária",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Os ferimentos causados pela arma se rasgam além da área acertada. Um ser atingido fica sangrando. Sangramento causado pela arma é cumulativo — um ser atingido duas vezes perde 2d6 pontos de dano de sangramento por rodada. Além disso, quando você faz um acerto crítico com a arma ela drena o sangue derramado, o que deixa o alvo fraco e concede a você 2d10 pontos de vida temporários.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-maldicoes-para-protecoes-conhecimento-abascanta-ordem-1-3",
+    "id": "maldicao-de-protecao-maldicoes-para-protecoes-conhecimento-abascanta-op",
     "name": "MALDIÇÕES PARA PROTEÇÕES CONHECIMENTO Abascanta",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe +5 em testes de resistência contra rituais. Uma vez por cena, quando você é alvo de um ritual, pode gastar uma reação e PE igual ao custo dele para refleti-lo de volta ao conjurador. As características do ritual (efeitos, DT…) se mantêm, mas você toma quaisquer decisões exigidas por ele.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-profetica-ordem-1-3",
+    "id": "maldicao-de-protecao-profetica-op",
     "name": "Profética",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A proteção concede vislumbres de um possível futuro imediato. Você recebe resistência a Conhecimento 10 e, quando faz um teste de resistência, pode gastar 2 PE para rolá-lo novamente.",
-    "source": "Ordem 1.3"
+    "source": "OPpg156"
   },
   {
-    "id": "maldicao-de-protecao-sombria-ordem-1-3",
+    "id": "maldicao-de-protecao-sombria-op",
     "name": "Sombria",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A proteção confunde os sentidos. Você recebe +5 em Furtividade e ignora a penalidade de carga em testes dessa perícia. Além disso, você pode gastar uma ação de movimento e 1 PE para fazer o item adquirir a aparência de uma roupa comum, mas mantendo suas propriedades (bônus na Defesa, espaço ocupado, penalidade em perícias…).",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-energia-cinetica-ordem-1-3",
+    "id": "maldicao-de-protecao-energia-cinetica-op",
     "name": "ENERGIA Cinética",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A proteção produz uma barreira invisível que desvia ataques, concedendo +2 em Defesa e resistência a dano 2 (para proteção leve ou escudo) ou 5 (para proteção pesada).",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-lepida-ordem-1-3",
+    "id": "maldicao-de-protecao-lepida-op",
     "name": "Lépida",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A proteção amplifica sua mobilidade, concedendo +10 em testes de Atletismo e +3m de deslocamento. Você pode gastar 2 PE para se mover de forma sobrenatural. Até o final do turno, você ignora terreno difícil, recebe deslocamento de escalada igual a seu deslocamento terrestre e fica imune a dano por queda de até 9m.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-voltaica-ordem-1-3",
+    "id": "maldicao-de-protecao-voltaica-op",
     "name": "Voltaica",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe resistência a Energia 10 e pode gastar uma ação de movimento e 2 PE para fazer a proteção emitir arcos de Energia até o fim da cena. Se fizer isso, no fim de cada um de seus turnos você causa 2d6 pontos de dano de Energia em todos os seres adjacentes.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-morte-letargica-ordem-1-3",
+    "id": "maldicao-de-protecao-morte-letargica-op",
     "name": "MORTE Letárgica",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A proteção desacelera ataques perigosos, concedendo +2 em Defesa. Além disso, você recebe 25% de chance (para proteção leve ou escudo) e 50% de chance (para pesada) de ignorar o dano extra de acertos críticos e ataques furtivos.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-repulsiva-ordem-1-3",
+    "id": "maldicao-de-protecao-repulsiva-op",
     "name": "Repulsiva",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe resistência a Morte 10 e pode gastar uma ação de movimento e 2 PE para cobrir seu corpo com uma camada de Lodo preto até o final da cena. Se fizer isso, qualquer ser que o ataque em corpo a corpo sofre 2d8 pontos de dano de Morte.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-sangue-regenerativa-ordem-1-3",
+    "id": "maldicao-de-protecao-sangue-regenerativa-op",
     "name": "SANGUE Regenerativa",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "A proteção melhora sua capacidade de resistência e regeneração. Você recebe resistência a Sangue 10 e pode gastar uma ação de movimento e 1 PE para recuperar 1d12 pontos de vida.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-sadica-ordem-1-3",
+    "id": "maldicao-de-protecao-sadica-op",
     "name": "Sádica",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
-    "description": "No início de seu turno, você recebe +1 em testes de ataque e rolagens de dano para cada 10 pontos de dano que sofreu desde o fim de seu último turno. Por exemplo, se tiver sofrido 45 pontos de dano, recebe +4 em testes de ataque e rolagens de dano. david lucas paiva freire davidgalaxy217@gmail.com MALDIÇÕES PARA ACESSÓRIOS As maldições a seguir podem ser aplicadas a utensílios e vestimentas.",
-    "source": "Ordem 1.3"
+    "description": "No início de seu turno, você recebe +1 em testes de ataque e rolagens de dano para cada 10 pontos de dano que sofreu desde o fim de seu último turno. Por exemplo, se tiver sofrido 45 pontos de dano, recebe +4 em testes de ataque e rolagens de dano. MALDIÇÕES PARA ACESSÓRIOS As maldições a seguir podem ser aplicadas a utensílios e vestimentas.",
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-conhecimento-carisma-ordem-1-3",
+    "id": "maldicao-de-protecao-conhecimento-carisma-op",
     "name": "CONHECIMENTO Carisma",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "O acessório gera uma aura que torna você mais carismático e autoconfiante. Você recebe +1 em",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-presenca-este-aumento-nao-fornece-pe-adicionais-ordem-1-3",
+    "id": "maldicao-de-protecao-presenca-este-aumento-nao-fornece-pe-adicionais-op",
     "name": "Presença (este aumento não fornece PE adicionais)",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Conjuração. O acessório tem um ritual de 1º círculo. Se estiver empunhando o item, você pode conjurar o ritual como se o conhecesse. Caso conheça o ritual, seu custo diminui em –1 PE.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-escudo-mental-ordem-1-3",
+    "id": "maldicao-de-protecao-escudo-mental-op",
     "name": "Escudo Mental",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "O acessório gera uma barreira psíquica. Você recebe resistência mental 10.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-reflexao-ordem-1-3",
+    "id": "maldicao-de-protecao-reflexao-op",
     "name": "Reflexão",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Uma vez por rodada, quando você é alvo de um ritual, pode gastar PE igual ao custo dele para refleti-lo de volta ao seu conjurador. As características do ritual (efeitos, DT…) se mantêm, mas você toma quaisquer decisões exigidas por ele.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-sagacidade-ordem-1-3",
+    "id": "maldicao-de-protecao-sagacidade-op",
     "name": "Sagacidade",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Sua mente é acelerada pelo Conhecimento, fornecendo a você +1 em Intelecto (este aumento não fornece perícias e graus de treinamento).",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-energia-defesa-ordem-1-3",
+    "id": "maldicao-de-protecao-energia-defesa-op",
     "name": "ENERGIA Defesa",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Uma barreira de energia invisível gerada por este acessório fornece +5 de Defesa.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-destreza-ordem-1-3",
+    "id": "maldicao-de-protecao-destreza-op",
     "name": "Destreza",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório aprimora sua coordenação e velocidade, fornecendo +1 em Agilidade.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-potencia-ordem-1-3",
+    "id": "maldicao-de-protecao-potencia-op",
     "name": "Potência",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório aumenta a DT contra suas habilidades, poderes e rituais em +1.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-morte-esforco-adicional-ordem-1-3",
+    "id": "maldicao-de-protecao-morte-esforco-adicional-op",
     "name": "MORTE Esforço Adicional",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório fornece +5 PE.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-disposicao-ordem-1-3",
+    "id": "maldicao-de-protecao-disposicao-op",
     "name": "Disposição",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Valendo-se do poder do Sangue, você recebe +1 em Vigor.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-pujanca-ordem-1-3",
+    "id": "maldicao-de-protecao-pujanca-op",
     "name": "Pujança",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "O acessório aumenta sua potência muscular, fornecendo +1 em Força.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-vitalidade-ordem-1-3",
+    "id": "maldicao-de-protecao-vitalidade-op",
     "name": "Vitalidade",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório fornece +15 PV. Este efeito só se ativa após um dia de uso. [VARIA]",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-protecao-protecao-elemental-ordem-1-3",
+    "id": "maldicao-de-protecao-protecao-elemental-op",
     "name": "Proteção Elemental",
     "category": "Maldição de Proteção",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe resistência 10 contra um elemento. Este acessório conta como um item do elemento contra o qual fornece resistência.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-sombria-ordem-1-3",
+    "id": "maldicao-de-acessorio-sombria-op",
     "name": "Sombria",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "A proteção confunde os sentidos. Você recebe +5 em Furtividade e ignora a penalidade de carga em testes dessa perícia. Além disso, você pode gastar uma ação de movimento e 1 PE para fazer o item adquirir a aparência de uma roupa comum, mas mantendo suas propriedades (bônus na Defesa, espaço ocupado, penalidade em perícias…).",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-energia-cinetica-ordem-1-3",
+    "id": "maldicao-de-acessorio-energia-cinetica-op",
     "name": "ENERGIA Cinética",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "A proteção produz uma barreira invisível que desvia ataques, concedendo +2 em Defesa e resistência a dano 2 (para proteção leve ou escudo) ou 5 (para proteção pesada).",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-lepida-ordem-1-3",
+    "id": "maldicao-de-acessorio-lepida-op",
     "name": "Lépida",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "A proteção amplifica sua mobilidade, concedendo +10 em testes de Atletismo e +3m de deslocamento. Você pode gastar 2 PE para se mover de forma sobrenatural. Até o final do turno, você ignora terreno difícil, recebe deslocamento de escalada igual a seu deslocamento terrestre e fica imune a dano por queda de até 9m.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-voltaica-ordem-1-3",
+    "id": "maldicao-de-acessorio-voltaica-op",
     "name": "Voltaica",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe resistência a Energia 10 e pode gastar uma ação de movimento e 2 PE para fazer a proteção emitir arcos de Energia até o fim da cena. Se fizer isso, no fim de cada um de seus turnos você causa 2d6 pontos de dano de Energia em todos os seres adjacentes.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-morte-letargica-ordem-1-3",
+    "id": "maldicao-de-acessorio-morte-letargica-op",
     "name": "MORTE Letárgica",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "A proteção desacelera ataques perigosos, concedendo +2 em Defesa. Além disso, você recebe 25% de chance (para proteção leve ou escudo) e 50% de chance (para pesada) de ignorar o dano extra de acertos críticos e ataques furtivos.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-repulsiva-ordem-1-3",
+    "id": "maldicao-de-acessorio-repulsiva-op",
     "name": "Repulsiva",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe resistência a Morte 10 e pode gastar uma ação de movimento e 2 PE para cobrir seu corpo com uma camada de Lodo preto até o final da cena. Se fizer isso, qualquer ser que o ataque em corpo a corpo sofre 2d8 pontos de dano de Morte.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-sangue-regenerativa-ordem-1-3",
+    "id": "maldicao-de-acessorio-sangue-regenerativa-op",
     "name": "SANGUE Regenerativa",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "A proteção melhora sua capacidade de resistência e regeneração. Você recebe resistência a Sangue 10 e pode gastar uma ação de movimento e 1 PE para recuperar 1d12 pontos de vida.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-sadica-ordem-1-3",
+    "id": "maldicao-de-acessorio-sadica-op",
     "name": "Sádica",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
-    "description": "No início de seu turno, você recebe +1 em testes de ataque e rolagens de dano para cada 10 pontos de dano que sofreu desde o fim de seu último turno. Por exemplo, se tiver sofrido 45 pontos de dano, recebe +4 em testes de ataque e rolagens de dano. david lucas paiva freire davidgalaxy217@gmail.com MALDIÇÕES PARA ACESSÓRIOS As maldições a seguir podem ser aplicadas a utensílios e vestimentas.",
-    "source": "Ordem 1.3"
+    "description": "No início de seu turno, você recebe +1 em testes de ataque e rolagens de dano para cada 10 pontos de dano que sofreu desde o fim de seu último turno. Por exemplo, se tiver sofrido 45 pontos de dano, recebe +4 em testes de ataque e rolagens de dano. MALDIÇÕES PARA ACESSÓRIOS As maldições a seguir podem ser aplicadas a utensílios e vestimentas.",
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-conhecimento-carisma-ordem-1-3",
+    "id": "maldicao-de-acessorio-conhecimento-carisma-op",
     "name": "CONHECIMENTO Carisma",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "O acessório gera uma aura que torna você mais carismático e autoconfiante. Você recebe +1 em",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-presenca-este-aumento-nao-fornece-pe-adicionais-ordem-1-3",
+    "id": "maldicao-de-acessorio-presenca-este-aumento-nao-fornece-pe-adicionais-op",
     "name": "Presença (este aumento não fornece PE adicionais)",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Conjuração. O acessório tem um ritual de 1º círculo. Se estiver empunhando o item, você pode conjurar o ritual como se o conhecesse. Caso conheça o ritual, seu custo diminui em –1 PE.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-escudo-mental-ordem-1-3",
+    "id": "maldicao-de-acessorio-escudo-mental-op",
     "name": "Escudo Mental",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "O acessório gera uma barreira psíquica. Você recebe resistência mental 10.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-reflexao-ordem-1-3",
+    "id": "maldicao-de-acessorio-reflexao-op",
     "name": "Reflexão",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Uma vez por rodada, quando você é alvo de um ritual, pode gastar PE igual ao custo dele para refleti-lo de volta ao seu conjurador. As características do ritual (efeitos, DT…) se mantêm, mas você toma quaisquer decisões exigidas por ele.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-sagacidade-ordem-1-3",
+    "id": "maldicao-de-acessorio-sagacidade-op",
     "name": "Sagacidade",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Sua mente é acelerada pelo Conhecimento, fornecendo a você +1 em Intelecto (este aumento não fornece perícias e graus de treinamento).",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-energia-defesa-ordem-1-3",
+    "id": "maldicao-de-acessorio-energia-defesa-op",
     "name": "ENERGIA Defesa",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Uma barreira de energia invisível gerada por este acessório fornece +5 de Defesa.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-destreza-ordem-1-3",
+    "id": "maldicao-de-acessorio-destreza-op",
     "name": "Destreza",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório aprimora sua coordenação e velocidade, fornecendo +1 em Agilidade.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-potencia-ordem-1-3",
+    "id": "maldicao-de-acessorio-potencia-op",
     "name": "Potência",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório aumenta a DT contra suas habilidades, poderes e rituais em +1.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-morte-esforco-adicional-ordem-1-3",
+    "id": "maldicao-de-acessorio-morte-esforco-adicional-op",
     "name": "MORTE Esforço Adicional",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório fornece +5 PE.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-disposicao-ordem-1-3",
+    "id": "maldicao-de-acessorio-disposicao-op",
     "name": "Disposição",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Valendo-se do poder do Sangue, você recebe +1 em Vigor.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-pujanca-ordem-1-3",
+    "id": "maldicao-de-acessorio-pujanca-op",
     "name": "Pujança",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "O acessório aumenta sua potência muscular, fornecendo +1 em Força.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-vitalidade-ordem-1-3",
+    "id": "maldicao-de-acessorio-vitalidade-op",
     "name": "Vitalidade",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Este acessório fornece +15 PV. Este efeito só se ativa após um dia de uso. [VARIA]",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
   },
   {
-    "id": "maldicao-de-acessorio-protecao-elemental-ordem-1-3",
+    "id": "maldicao-de-acessorio-protecao-elemental-op",
     "name": "Proteção Elemental",
     "category": "Maldição de Acessório",
     "element": "",
     "prerequisite": "",
     "description": "Você recebe resistência 10 contra um elemento. Este acessório conta como um item do elemento contra o qual fornece resistência.",
-    "source": "Ordem 1.3"
+    "source": "OPpg157"
+  },
+  {
+    "id": "modificacao-de-granada-recarrega-lo-com-1-granada-gasta-uma-acao-de-movimento-as04",
+    "name": "Recarregá-lo com 1 granada gasta uma ação de movimento",
+    "category": "Modificação de Granada",
+    "element": "",
+    "prerequisite": "",
+    "description": "O lançador de granadas não dispara granadas de modelo arremessável.",
+    "source": "AS04pg71"
+  },
+  {
+    "id": "modificacao-de-granada-adesiva-as04",
+    "name": "Adesiva",
+    "category": "Modificação de Granada",
+    "element": "",
+    "prerequisite": "",
+    "description": "A granada gruda no alvo. Se o alvo for um ser, você precisa fazer um teste de ataque à distância contra a Defesa dele. Se errar, a granada gruda no espaço onde o ser está. Se acertar, ela gruda no ser (ele falha automaticamente em qualquer teste de resistência contra a granada). Caso o seu efeito não seja instantâneo, a granada se move junto com o alvo até que ele gaste uma ação padrão para removê-la do seu corpo.",
+    "source": "AS04pg71"
+  },
+  {
+    "id": "modificacao-de-granada-dupla-as04",
+    "name": "Dupla",
+    "category": "Modificação de Granada",
+    "element": "",
+    "prerequisite": "",
+    "description": "A granada tem um efeito adicional. Ao aplicar essa modificação, você escolhe um efeito de outra granada de categoria igual ou menor que a desta granada (exceto itens amaldiçoados) que se ativará junto com o efeito principal. O efeito adicional deve ser diferente do efeito principal. O lançador de granadas causa o efeito da granada no alvo atingido (teste de ataque à distância contra Defesa resolvido normalmente) e em todos os seres num raio descrito pela granada usada. Todos os seres têm direito a fazer o teste de resistência oferecido pela granada, mas o alvo atingido diretamente só pode fazer o teste de resistência contra efeitos que não sejam dano. Você pode disparar a granada num ponto qualquer em alcance longo, em vez de num ser específico; nesse caso, não precisa rolar ataque e não tem chance de errar (mas também não acerta nenhum ser diretamente, todos na área podem fazer o teste de resistência).",
+    "source": "AS04pg71"
+  },
+  {
+    "id": "modificacao-de-granada-programada-as04",
+    "name": "Programada",
+    "category": "Modificação de Granada",
+    "element": "",
+    "prerequisite": "",
+    "description": "A granada tem um temporizador programado por você. Após arremessá-la, ou posicioná-la onde desejar, você define em quantos turnos ela deverá se ativar.",
+    "source": "AS04pg71"
+  },
+  {
+    "id": "modificacao-de-granada-nova-municao-granada-40mm-as04",
+    "name": "NOVA MUNIÇÃO Granada 40mm",
+    "category": "Modificação de Granada",
+    "element": "",
+    "prerequisite": "",
+    "description": "Disparada por lançador de granadas. Ao contrário de outras munições, cada granada 40mm dura um único disparo, não uma cena. Para fazer vários ataques, você precisará carregar várias granadas. As granadas 40mm são modelos específicos de granada que funcionam com as regras descritas em OPRPG (pp. 63-64), com a exceção de que elas não funcionam se arremessadas, apenas se atiradas por um lançador de granadas. É impossível tornar um lançador de granadas uma arma automática.",
+    "source": "AS04pg71"
+  },
+  {
+    "id": "maldicao-de-medicamento-emulsificante-quimico-as06",
+    "name": "Emulsificante Químico",
+    "category": "Maldição de Medicamento",
+    "element": "",
+    "prerequisite": "",
+    "description": "Um emulsificante é uma substância que permite a mistura estável entre ingredientes que naturalmente não se misturam. O medicamento tem um efeito adicional. Ao aplicar essa modificação, você escolhe um efeito de outro medicamento de categoria igual ou menor que a deste medicamento (exceto itens amaldiçoados) que se ativará junto com o efeito principal. O efeito adicional deve ser diferente do efeito principal.",
+    "source": "AS06pg74"
+  },
+  {
+    "id": "maldicao-de-medicamento-potencializador-quimico-as06",
+    "name": "Potencializador Químico",
+    "category": "Maldição de Medicamento",
+    "element": "",
+    "prerequisite": "",
+    "description": "Um potencializador é uma substância administrada em conjunto com um medicamento primário para aumentar a sua eficácia. Escolha uma das opções a seguir para melhorar o efeito do medicamento: o Se o medicamento fornecer bônus em testes, esse bônus aumenta em +5. o Se o medicamento fornecer pontos de vida temporários, o efeito aumenta em +2d8 PV temporários. o Se o medicamento recupera pontos de vida, o efeito aumenta em +2d8 PV. o Se o medicamento só funciona uma vez por cena, passa a funcionar duas vezes por cena. MALDIÇÕES PARA MEDICAMENTOS As maldições a seguir podem ser aplicadas a medicamentos (SaH, p. 43), seguindo a regra padrão de maldições (OPRPG, p. 144). Considere o cicatrizante e similares como medicamentos.",
+    "source": "AS06pg74"
+  },
+  {
+    "id": "maldicao-de-medicamento-morte-aceleracao-espiral-as06",
+    "name": "MORTE Aceleração Espiral",
+    "category": "Maldição de Medicamento",
+    "element": "",
+    "prerequisite": "",
+    "description": "Além dos efeitos normais do medicamento, você pode gastar 3 PE para fazer uma única ação padrão adicional. Esta ação não pode ser usada para conjurar rituais. O efeito termina quando você fizer a ação padrão adicional ou quando a cena acabar, o que acontecer primeiro. Contudo, se usar um item com esta maldição, deve fazer um teste de Fortitude (DT 20). Se falhar, um de seus órgãos envelhece mais do que deveria (você perde 2d8",
+    "source": "AS06pg74"
+  },
+  {
+    "id": "maldicao-de-medicamento-pv-as06",
+    "name": "PV)",
+    "category": "Maldição de Medicamento",
+    "element": "",
+    "prerequisite": "",
+    "description": "Esforço Espiral. Além dos efeitos normais do medicamento, você também recupera 1d8+1 PE. Entretanto, se usar um item com esta maldição, deve fazer um teste de Fortitude (DT 20). Se falhar, envelhece 1 ano e fica frustrado até o fim da cena.",
+    "source": "AS06pg74"
+  },
+  {
+    "id": "modificacao-de-drone-assim-como-armas-drones-podem-ser-modificados-as09",
+    "name": "Assim como armas, drones podem ser modificados",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Cada modificação a seguir aumenta a categoria do item em I e fornece certos benefícios. Cada modificação só pode ser aplicada ao mesmo drone uma única vez, salvo descrição contrária.",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-descricao-das-modificacoes-drone-cirurgiao-as09",
+    "name": "DESCRIÇÃO DAS MODIFICAÇÕES Drone Cirurgião",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Modificação apenas para o bônus e a habilidade do drone médico. O bônus muda para veterano (em vez de treinado) e a habilidade, além do normal, recebe o efeito adicional: Você pode gastar 4 PE para curar 4d10 PV ou para remover uma condição negativa (exceto morrendo) de si mesmo ou de um aliado adjacente.",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-drone-codificador-as09",
+    "name": "Drone Codificador",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Modificação apenas para o bônus e a habilidade do drone hacker. O bônus muda para veterano (em vez de treinado) e a habilidade recebe o seguinte efeito: Quando falha em um teste de",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-tecnologia-voce-pode-gastar-2-pe-para-rola-lo-novamente-as09",
+    "name": "Tecnologia, você pode gastar 2 PE para rolá-lo novamente",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Drone Eficiente. Modificação apenas para o bônus e a habilidade do drone utilitário. O bônus muda para veterano (em vez de treinado) e o custo da habilidade diminui para 1 PE (em vez de 2 PE).",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-drone-fuzilador-as09",
+    "name": "Drone Fuzilador",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Modificação apenas para o bônus e a habilidade do drone atirador. O bônus muda para veterano (em vez de treinado) e o dano da habilidade muda para +5d8 pontos de dano balístico extra.",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-drone-genial-as09",
+    "name": "Drone Genial",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Modificação apenas para o bônus e a habilidade do drone inteligente. O bônus sofre as seguintes mudanças: o comando por voz muda para tecnologia neural de ponta (o controle remoto tem a forma de um receptor neural colocado em um dos ouvidos que responde apenas aos seus estímulos elétricos cerebrais; você controla o drone com pensamentos), o alcance do controle aumenta para 20km e a capacidade de carga aumenta para 10 espaços. Além disso, a habilidade passa a durar até o fim da missão (como descrito na ação de interlúdio ler).",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-drone-guardiao-as09",
+    "name": "Drone Guardião",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Modificação apenas para o bônus e a habilidade do drone protetor. O bônus aumenta para +10 na Defesa e a habilidade recebe o seguinte efeito adicional: Quando sofre dano, você pode gastar 2 PE para receber RD 5 contra esse dano.",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-drone-observador-as09",
+    "name": "Drone Observador",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Modificação apenas para o bônus e a habilidade do drone espião. O bônus muda para veterano (em vez de treinado) e também afeta a perícia",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-percepcao-as09",
+    "name": "Percepção",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Além disso, o custo da habilidade diminui para 1 PE (em vez de 2 PE).",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-drone-versatil-as09",
+    "name": "Drone Versátil",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "O drone recebe o bônus e a habilidade de um tipo de aliado drone diferente do dele. Escolha entre as opções da p. 44 em diante. Essa modificação pode ser aplicada várias vezes. ACUMULANDO EFEITOS DE DRONES",
+    "source": "AS09pg47"
+  },
+  {
+    "id": "modificacao-de-drone-por-padrao-bonus-de-fontes-diferentes-acumulam-as09",
+    "name": "Por padrão, bônus de fontes diferentes acumulam",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Bônus de fontes iguais, não. Logo, efeitos iguais de aliados diferentes não acumulam entre si. Entretanto, a regra de aliados (OPRPG, p. 170) não determina um limite de quantos aliados podem ajudar o mesmo personagem simultaneamente. Para tal, a regra específica desta caixa de texto pretende esclarecer como isso funciona com drones: Ì Se o drone te ajudando fornece vários bônus, você recebe todos eles, desde que não sejam iguais. Ì Se há vários drones te ajudando, você recebe os bônus de todos eles, desde que não sejam iguais. Ì Se o drone te ajudando fornece várias habilidades, você tem acesso a todas elas, mas só pode usar uma delas por rodada (como ação livre, seguindo a regra geral). Ì Se há vários drones te ajudando, você tem acesso a todas as habilidades deles, mas só pode usar uma delas por rodada (como ação livre, seguindo a regra geral). REGRA OPCIONAL DE LIMITE DE ALIADOS Esta regra opcional existe para suprir o fato de que a regra de aliados (OPRPG, p. 170) não determina um limite de quantos aliados podem ajudar o mesmo personagem ao mesmo tempo. Ì Personagens de NEX 0% a 20% podem ser ajudados por um aliado. Ì Personagens de NEX 25% a 80% podem ser ajudados por até dois aliados. Ì Personagens de NEX 80% a 99% podem ser ajudados por até três aliados. Ì Se um efeito fornecer um aliado além do seu limite, você não se beneficiará dele — mas pode passá-lo para outro personagem como na regra padrão. Esta regra se aplica tanto a drones (substituindo o que é dito em Acumulando Efeitos de Drones) quanto a qualquer outro tipo de aliado e funciona da seguinte forma: Ì Se o aliado te ajudando fornece vários bônus, você recebe todos eles, desde que não sejam iguais. Ì Se há vários aliados te ajudando, você recebe os bônus de todos eles, desde que não sejam iguais. Ì Se o aliado te ajudando fornece várias habilidades, você tem acesso a todas elas, mas só pode usar uma delas por rodada (como ação livre, seguindo a regra padrão). Ì Se há vários aliados te ajudando, você tem acesso a todas as habilidades deles, mas só pode usar uma delas por rodada (como ação livre, seguindo a regra padrão). REGRA OPCIONAL: DRONES COMPLEXOS Com esta regra opcional, drones se tornam itens com fichas simplificadas. Se estiver sendo ajudado por um drone, use as seguintes regras. y O drone continua sendo um aliado, fornecendo seus bônus e habilidades, como na regra padrão, mas pode ser um alvo como qualquer ser ou objeto na cena. y Para usar um drone, primeiro você deve posicioná-lo no início da cena. Para isso, você gasta uma ação livre e posiciona cada drone do grupo em um espaço desocupado em alcance curto. y Drones só podem ajudar personagens que estejam em alcance curto deles. y Uma vez por rodada, no seu valor de iniciativa, cada drone ajudando-o pode fazer uma ação de movimento. y Você pode, como uma ação de movimento, comandar o drone para que ele se mova o dobro do seu deslocamento neste turno. y Drones estatísticas de objetos (veja a seguir). Um drone que sofra dano fica danificado, mas ainda pode ser usado normalmente. Se ele ficar com 0 PV, é destruído e inutilizado. A categoria do drone determina as estatísticas. y Drones falham automaticamente em testes opostos e testes de resistência. y Se o tamanho de um drone não for indicado em sua descrição, ele é Pequeno. y Cada drone ainda conta como um aliado para o limite de aliados drones que você pode ter. y Quando um drone é alvo de um ataque, o controlador dele pode escolher entre permitir que o ataque seja contra a Defesa do drone, ou fazer um teste de Pilotagem ou Tecnologia (o que for melhor), como reação, contra o teste de ataque do atacante. Se o controlador vencer o teste oposto, o drone não é atingido. y Usos criativos para drones fora de combate ficam a critério do mestre. y Drones são itens com fichas simplificadas e não são afetados por alguns efeitos (por exemplo, não recebem bônus em testes de ataque, pois não fazem esses testes; não são afetados por efeitos que têm como tipo de alvo “seres”, uma vez que são itens; e assim por diante), mas podem ser alvos de efeitos que afetam itens. Na dúvida, gerenciar o que afeta ou não um item fica a critério do mestre.",
+    "source": "AS09pg48"
+  },
+  {
+    "id": "modificacao-de-drone-drone-de-combate-tatico-as09",
+    "name": "Drone de Combate Tático",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Além do que está descrito no item da p. 44 e em todas as regras de drones (Aliado Drone e Modificações para Drones), o drone tem as seguintes estatísticas conforme sua categoria (lembre-se de que é um drone militar leve e ultrarresistente, não um brinquedo):",
+    "source": "AS09pg49"
+  },
+  {
+    "id": "modificacao-de-drone-categoria-iii-as09",
+    "name": "Categoria III",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Deslocamento padrão com rodinhas de 6m, deslocamento de voo 9m,",
+    "source": "AS09pg49"
+  },
+  {
+    "id": "modificacao-de-drone-defesa-15-rd-10-e-pv-50-as09",
+    "name": "Defesa 15, RD 10 e PV 50",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Categoria IV. Deslocamento padrão com rodinhas de 9m, deslocamento de voo 12m, Defesa 20, RD 15 e PV 80.",
+    "source": "AS09pg49"
+  },
+  {
+    "id": "modificacao-de-drone-piloto-de-drones-complexos-a-trilha-piloto-de-drone-p-as09",
+    "name": "PILOTO DE DRONES COMPLEXOS A trilha piloto de drone (p",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "41) também precisa de alguns esclarecimentos com essa regra opcional. MODIFICAÇÕES DE DRONES COMPLEXOS Como a trilha pode acumular até 7 modificações nas estatísticas do drone, isso significa que ela pode ter um drone Além dos efeitos propostos nas modificações para drones (p. 47), cada modificação também interfere nas estatísticas do drone. Os valores a seguir acumulam-se uns com os outros. com muito deslocamento, Defesa, RD e PV. Isso é intencional, uma vez que a trilha é completamente pautada no uso de drone e, sem ele, ela sofre um bocado.",
+    "source": "AS09pg50"
+  },
+  {
+    "id": "modificacao-de-drone-entretanto-existem-alguns-limites-as09",
+    "name": "Entretanto, existem alguns limites",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "O drone dessa trilha nunca pode ter mais do que: y 15m de deslocamento padrão com rodinhas. Drone Cirurgião: +3m em todos os tipos de deslocamentos, +5 na Defesa e +20 PV. Drone Codificador: +5 na Defesa e +30 PV. Drone Eficiente: +5 na Defesa e +30 PV. Drone Fuzilador: +5 na Defesa, +5 na RD e +30 PV. Drone Genial: +5 na Defesa e +30 PV. Drone Guardião: +10 na Defesa, +5 na RD e +30 PV. Drone Observador: +3m em todos os tipos de deslocamentos, +5 na Defesa e +20 PV. Drone Versátil: +3m em todos os tipos de deslocamentos, +5 na Defesa e +20 PV. Escudo Balístico LED PROTEÇÃO CATEGORIA II | 2 ESPAÇOS Escudos largos e reforçados, feitos para cobrir a maior parte do corpo do operador contra projéteis, além de ter uma lanterna frontal.",
+    "source": "AS09pg50"
+  },
+  {
+    "id": "modificacao-de-drone-esse-escudo-especial-conta-como-protecao-pesada-as09",
+    "name": "Esse escudo especial conta como proteção pesada",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Precisa ser empunhado em uma mão e fornece +2 na Defesa e resistência a balístico 10. Além disso, você pode gastar uma ação de movimento para fornecer cobertura leve para si e qualquer ser Médio ou menor atrás de você, mas você anula esse efeito quando se deslocar. Finalmente, o escudo conta com uma lanterna tática ativada por um gatilho na empunhadura. Ela ilumina um cone de 9m e você pode gastar uma ação de movimento para mirar a luz nos olhos de um ser em alcance curto. Ele fica ofuscado por 1 rodada, mas imune à lanterna pelo resto da cena. y 18m de deslocamento de voo. y Defesa 40. y Resistência a dano 20. y 200 pontos de vida. y Finalmente, o piloto de drone também recebe benefícios adicionais: NEX 40% - Drone em Combate. Além do normal, seu drone dessa trilha pode ajudar personagens que estejam em alcance médio dele (em vez de alcance curto). NEX 65% - Drone em Interlúdio. Além do normal, o drone dessa trilha pode ajudar personagens que estejam em alcance longo dele (em vez de alcance médio). Espingarda Serrada ARMA CATEGORIA I | 1 ESPAÇO Um modelo portátil de escopeta, muito usado em arrombamentos. Seu nome vem de uma prática antiga de serrar o cano de uma espingarda. Apesar de mais leve e compacta, ela não tem muito alcance e faz menos estrago. A espingarda serrada é uma arma de fogo tática, de uma mão, com alcance curto, que causa 3d6 pontos de dano balístico e tem crítico 20/x3. Ela causa apenas metade do dano em alcance médio ou maior. A espingarda serrada usa cartuchos como munição (OPRPG, p. 59). Machado Tático ARMA CATEGORIA II | 1 ESPAÇO",
+    "source": "AS09pg50"
+  },
+  {
+    "id": "modificacao-de-drone-essa-arma-alem-de-ferramenta-e-feita-para-combate-as09",
+    "name": "Essa arma, além de ferramenta, é feita para combate",
+    "category": "Modificação de Drone",
+    "element": "",
+    "prerequisite": "",
+    "description": "Sua estrutura interna é feita completamente de aço, o que o torna mais resistente e pesado. O machado tático é uma arma corpo a corpo tática, de uma mão, que causa 1d8 pontos de dano de corte e tem crítico 20/x3. É balanceado para contra-ataques rápidos e bloqueios. Se usado na ação especial contra-ataque, fornece +2 no teste de ataque para contra-atacar. Se usado na ação especial bloqueio, você pode gastar 2 PE e sacrificar o machado tático para aumentar a RD do bloqueio em +20. O machado tático é uma arma ágil e pode ser arremessado em alcance curto. Lançador de Granadas Portátil ARMA CATEGORIA II | 1 ESPAÇO Uma versão compacta, popular em forças militares que precisam marchar longas distâncias. Essa granadeira portátil é uma arma tática que funciona como um lançador de granadas (AS #04, p. 71), mas só comporta uma única granada por vez.",
+    "source": "AS09pg51"
   }
 ]

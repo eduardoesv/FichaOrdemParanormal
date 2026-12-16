@@ -77,6 +77,7 @@ export interface AgentRitual {
   discenteRoll: string;
   verdadeiroRoll: string;
   symbolUrl?: string | null;
+  source?: string;
 }
 
 export interface AgentInventoryItem {
@@ -93,6 +94,7 @@ export interface AgentInventoryItem {
   defenseBonus?: number;
   modifications?: string[];
   description: string;
+  source?: string;
 }
 
 export interface AgentDescription {
