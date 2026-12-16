@@ -12,9 +12,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { isFirebaseConfigured } from '../services/firebase';
-import type { CreateAgentParams } from '../services/sheets';
 import type { AgentSheet, UserProfile } from '../types';
-import { CreateAgentPage } from './CreateAgentPage';
 
 interface AgentsHomeProps {
   user: UserProfile | null;
@@ -24,7 +22,7 @@ interface AgentsHomeProps {
   sheetsError: string;
   onSignIn: () => Promise<void>;
   onSignOut: () => Promise<void>;
-  onCreateSheet: (params: CreateAgentParams) => Promise<void>;
+  onOpenCreate: () => void;
   onDuplicateSheet: (sheet: AgentSheet) => Promise<void>;
   onDeleteSheet: (sheet: AgentSheet) => Promise<void>;
   onSelectSheet: (sheetId: string) => void;
@@ -38,14 +36,13 @@ export function AgentsHome({
   sheetsError,
   onSignIn,
   onSignOut,
-  onCreateSheet,
+  onOpenCreate,
   onDuplicateSheet,
   onDeleteSheet,
   onSelectSheet,
 }: AgentsHomeProps) {
   const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState('');
-  const [showCreatePage, setShowCreatePage] = useState(false);
 
   const handleLogin = async () => {
     setAuthError('');
@@ -58,20 +55,6 @@ export function AgentsHome({
       setSigningIn(false);
     }
   };
-
-  // Tela cheia dedicada para criação de personagem
-  if (user && showCreatePage) {
-    return (
-      <CreateAgentPage
-        defaultPlayerName={user.displayName}
-        onCancel={() => setShowCreatePage(false)}
-        onCreate={async (params) => {
-          await onCreateSheet(params);
-          setShowCreatePage(false);
-        }}
-      />
-    );
-  }
 
   return (
     <div className="min-h-screen bg-[#111114] pb-20 text-zinc-100">
@@ -207,7 +190,7 @@ export function AgentsHome({
               </div>
               <button
                 type="button"
-                onClick={() => setShowCreatePage(true)}
+                onClick={onOpenCreate}
                 className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-500"
               >
                 <Plus className="h-4 w-4" />

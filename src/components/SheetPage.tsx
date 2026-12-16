@@ -536,6 +536,7 @@ export function SheetPage({
                   }
                   className="w-full bg-[#141418] text-xs font-medium text-zinc-200 outline-none"
                 >
+                  <option value="">Sem origem</option>
                   {ORIGENS.map((o) => (
                     <option key={o.id} value={o.name}>
                       {o.name} ({o.source})

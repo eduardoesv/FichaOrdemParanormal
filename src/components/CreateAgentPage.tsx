@@ -55,14 +55,12 @@ export function CreateAgentPage({
   const [imgError, setImgError] = useState('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [origin, setOrigin] = useState(ORIGENS[0]?.name ?? 'Acadêmico');
+  const [origin, setOrigin] = useState('');
   const [originSearch, setOriginSearch] = useState('');
   const [originSourceFilter, setOriginSourceFilter] = useState<
     'Todos' | 'OP' | 'SaH' | 'AS'
   >('Todos');
-  const [expandedOriginId, setExpandedOriginId] = useState<string | null>(
-    ORIGENS[0]?.id ?? null
-  );
+  const [expandedOriginId, setExpandedOriginId] = useState<string | null>(null);
 
   const [className, setClassName] = useState(CLASSES[0]?.name ?? 'Combatente');
   const [trailName, setTrailName] = useState('');
@@ -84,8 +82,9 @@ export function CreateAgentPage({
 
   const selectedClassObj =
     CLASSES.find((c) => c.name === className) ?? CLASSES[0];
-  const selectedOriginObj =
-    ORIGENS.find((o) => o.name === origin) ?? ORIGENS[0];
+  const selectedOriginObj = origin
+    ? ORIGENS.find((o) => o.name === origin) ?? null
+    : null;
 
   const totalAttrPoints =
     attributes.agi +
@@ -193,7 +192,7 @@ export function CreateAgentPage({
                   {name.trim() || 'Sem nome'}
                 </strong>
                 {' • '}
-                {selectedOriginObj?.name}
+                {selectedOriginObj?.name ?? 'Sem origem'}
                 {' • '}
                 <span className="text-purple-300">
                   {className}

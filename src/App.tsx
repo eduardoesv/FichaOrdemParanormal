@@ -1,6 +1,7 @@
 import { Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AgentsHome } from './components/AgentsHome';
+import { CreateAgentPage } from './components/CreateAgentPage';
 import { SheetPage } from './components/SheetPage';
 import {
   signInWithGoogle,
@@ -17,33 +18,33 @@ import {
 } from './services/sheets';
 import type { AgentSheet, UserProfile } from './types';
 
-const LAST_SHEET_KEY = 'ficha_ordem_active_sheet_id';
+type RouteState =
+  | { view: 'home' }
+  | { view: 'create' }
+  | { view: 'sheet'; sheetId: string };
 
-function readInitialSheetId(): string | null {
+function readRouteFromUrl(): RouteState {
   try {
     const params = new URLSearchParams(window.location.search);
-    const fromUrl = params.get('agente')?.trim();
-    if (fromUrl) return fromUrl;
-    return sessionStorage.getItem(LAST_SHEET_KEY)?.trim() || null;
+    const agente = params.get('agente')?.trim();
+    if (agente) return { view: 'sheet', sheetId: agente };
+    if (params.get('novo') === '1') return { view: 'create' };
+    return { view: 'home' };
   } catch {
-    return null;
+    return { view: 'home' };
   }
 }
 
-function syncSheetIdToUrl(sheetId: string | null): void {
-  try {
-    const url = new URL(window.location.href);
-    if (sheetId) {
-      url.searchParams.set('agente', sheetId);
-      sessionStorage.setItem(LAST_SHEET_KEY, sheetId);
-    } else {
-      url.searchParams.delete('agente');
-      sessionStorage.removeItem(LAST_SHEET_KEY);
-    }
-    window.history.replaceState({}, '', url.pathname + url.search);
-  } catch {
-    // ignore
+function buildUrlForRoute(route: RouteState): string {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('agente');
+  url.searchParams.delete('novo');
+  if (route.view === 'sheet') {
+    url.searchParams.set('agente', route.sheetId);
+  } else if (route.view === 'create') {
+    url.searchParams.set('novo', '1');
   }
+  return url.pathname + url.search;
 }
 
 export function App() {
@@ -54,16 +55,35 @@ export function App() {
   const [sheetsLoading, setSheetsLoading] = useState(false);
   const [sheetsError, setSheetsError] = useState('');
 
-  const [selectedSheetId, setSelectedSheetIdState] = useState<string | null>(
-    readInitialSheetId
-  );
+  const [route, setRoute] = useState<RouteState>(readRouteFromUrl);
   const [activeSheet, setActiveSheet] = useState<AgentSheet | null>(null);
   const [activeSheetLoading, setActiveSheetLoading] = useState(false);
 
-  const selectSheet = (id: string | null) => {
-    setSelectedSheetIdState(id);
-    syncSheetIdToUrl(id);
+  const navigate = (next: RouteState, replace = false) => {
+    setRoute(next);
+    try {
+      const targetUrl = buildUrlForRoute(next);
+      const currentUrl = window.location.pathname + window.location.search;
+      if (targetUrl !== currentUrl) {
+        if (replace) {
+          window.history.replaceState(next, '', targetUrl);
+        } else {
+          window.history.pushState(next, '', targetUrl);
+        }
+      }
+    } catch {
+      // ignore
+    }
   };
+
+  // Sincroniza botões Voltar / Avançar do navegador e atalhos (Alt+← / Alt+→ / botão do mouse)
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(readRouteFromUrl());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     return subscribeAuth((u) => {
@@ -95,6 +115,8 @@ export function App() {
     );
   }, [user]);
 
+  const selectedSheetId = route.view === 'sheet' ? route.sheetId : null;
+
   useEffect(() => {
     if (!selectedSheetId) {
       setActiveSheet(null);
@@ -109,7 +131,7 @@ export function App() {
         setActiveSheet(doc);
         setActiveSheetLoading(false);
         if (!doc) {
-          selectSheet(null);
+          navigate({ view: 'home' }, true);
         }
       },
       () => {
@@ -121,7 +143,8 @@ export function App() {
   const handleCreateSheet = async (params: CreateAgentParams) => {
     if (!user) return;
     const created = await createAgentSheet(user, params);
-    selectSheet(created.id);
+    // Substitui a tela de criação pela ficha criada (assim "Voltar" vai direto pra lista de agentes!)
+    navigate({ view: 'sheet', sheetId: created.id }, true);
   };
 
   const handleDuplicateSheet = async (sheet: AgentSheet) => {
@@ -145,11 +168,11 @@ export function App() {
     if (!confirmed) return;
     await deleteAgentSheet(sheet.id);
     if (selectedSheetId === sheet.id) {
-      selectSheet(null);
+      navigate({ view: 'home' }, true);
     }
   };
 
-  if (selectedSheetId) {
+  if (route.view === 'sheet') {
     if (activeSheetLoading || !activeSheet) {
       return (
         <div className="flex min-h-screen items-center justify-center bg-[#111114] text-zinc-300">
@@ -167,7 +190,17 @@ export function App() {
         sheet={activeSheet}
         readOnly={!isOwner}
         onSave={saveAgentSheet}
-        onBack={() => selectSheet(null)}
+        onBack={() => navigate({ view: 'home' })}
+      />
+    );
+  }
+
+  if (route.view === 'create' && user) {
+    return (
+      <CreateAgentPage
+        defaultPlayerName={user.displayName}
+        onCancel={() => navigate({ view: 'home' })}
+        onCreate={handleCreateSheet}
       />
     );
   }
@@ -183,13 +216,13 @@ export function App() {
         await signInWithGoogle();
       }}
       onSignOut={async () => {
-        selectSheet(null);
+        navigate({ view: 'home' }, true);
         await signOutUser();
       }}
-      onCreateSheet={handleCreateSheet}
+      onOpenCreate={() => navigate({ view: 'create' })}
       onDuplicateSheet={handleDuplicateSheet}
       onDeleteSheet={handleDeleteSheet}
-      onSelectSheet={(id) => selectSheet(id)}
+      onSelectSheet={(id) => navigate({ view: 'sheet', sheetId: id })}
     />
   );
 }
