@@ -8,6 +8,7 @@ import {
   ChevronsRight,
   ChevronUp,
   Dices,
+  ImagePlus,
   Settings,
   Share2,
   Shield,
@@ -37,6 +38,7 @@ import type {
   TrainingDegree,
 } from '../types';
 import { rollDiceFormula, rollOrdemTest } from '../utils/dice';
+import { compressImageToDataUrl } from '../utils/image';
 import { AttributePentagram } from './AttributePentagram';
 import {
   AbilityCatalogModal,
@@ -2211,17 +2213,43 @@ export function SheetPage({
             <div className="mt-4 space-y-4 text-xs">
               <div>
                 <label className="mb-1 block font-bold uppercase text-zinc-400">
-                  URL da Foto do Personagem
+                  Foto do Personagem (Upload ou URL)
                 </label>
-                <input
-                  type="url"
-                  value={localSheet.avatarUrl}
-                  onChange={(e) =>
-                    updateSheet((p) => ({ ...p, avatarUrl: e.target.value }))
-                  }
-                  placeholder="https://..."
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
-                />
+                <div className="space-y-2">
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-purple-500/60 bg-purple-600/15 px-3 py-2 font-bold text-purple-200 transition hover:bg-purple-600/25">
+                    <ImagePlus className="h-4 w-4" />
+                    Subir imagem do computador
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        try {
+                          const dataUrl = await compressImageToDataUrl(file);
+                          updateSheet((p) => ({ ...p, avatarUrl: dataUrl }));
+                        } catch {
+                          // ignora erro de leitura
+                        }
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <input
+                    type="url"
+                    value={
+                      localSheet.avatarUrl.startsWith('data:')
+                        ? ''
+                        : localSheet.avatarUrl
+                    }
+                    onChange={(e) =>
+                      updateSheet((p) => ({ ...p, avatarUrl: e.target.value }))
+                    }
+                    placeholder="Ou cole a URL (https://...)"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2">
