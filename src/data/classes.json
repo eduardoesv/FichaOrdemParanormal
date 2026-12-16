@@ -118,6 +118,11 @@
         "source": "SaHp26"
       },
       {
+        "id": "especialista-performatico-especialista-as03",
+        "name": "Especialista Performático",
+        "source": "AS03p119"
+      },
+      {
         "id": "granadeiro-blaster-especialista-as04",
         "name": "Granadeiro Blaster",
         "source": "AS04p69"
@@ -191,6 +196,11 @@
         "id": "maledictologo-ocultista-as01",
         "name": "Maledictólogo",
         "source": "AS01p45"
+      },
+      {
+        "id": "ocultista-performatico-ocultista-as03",
+        "name": "Ocultista Performático",
+        "source": "AS03p119"
       },
       {
         "id": "criptologista-do-oculto-ocultista-as05",

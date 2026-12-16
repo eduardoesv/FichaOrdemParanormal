@@ -171,15 +171,11 @@ export async function createAgentSheet(
   }
 
   const defaultSkills = createDefaultSkills();
-  if (orig?.trainedSkills) {
-    const norm = (s: string) =>
-      s
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    const trainedText = norm(orig.trainedSkills);
+  if (orig?.fixedSkills?.length) {
+    // Só marca as perícias fixas; as "à escolha" (Amnésico, Profetizado,
+    // Ferido por Ritual, Treinado pela Hell Hunters) ficam para o jogador.
     for (const sk of defaultSkills) {
-      if (trainedText.includes(norm(sk.name))) {
+      if (orig.fixedSkills.includes(sk.name)) {
         sk.training = 5;
       }
     }

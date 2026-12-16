@@ -40,7 +40,7 @@ export function rollOrdemTest(
 }
 
 /**
- * Rola fórmulas livres de dano/rituais/dados: ex "1d10", "3d8+3", "2d6+1d4+5"
+ * Rola fórmulas livres de dano/rituais/dados: ex "1d10", "3d8+3", "2d6+1d4+5", "3d10x10"
  */
 export function rollDiceFormula(
   label: string,
@@ -61,15 +61,16 @@ export function rollDiceFormula(
     const sign = tok.startsWith('-') ? -1 : 1;
     const body = tok.replace(/^[+-]/, '');
 
-    const diceMatch = body.match(/^(\d*)d(\d+)$/);
+    const diceMatch = body.match(/^(\d*)d(\d+)(?:[*x](\d+))?$/);
     if (diceMatch) {
       const count = Math.min(50, Math.max(1, Number(diceMatch[1] || '1')));
       const sides = Math.min(1000, Math.max(2, Number(diceMatch[2])));
+      const mult = diceMatch[3] ? Math.min(100, Math.max(1, Number(diceMatch[3]))) : 1;
       valid = true;
       for (let i = 0; i < count; i += 1) {
         const r = randInt(1, sides);
         allRolls.push(sign * r);
-        diceSum += sign * r;
+        diceSum += sign * r * mult;
       }
     } else if (/^\d+$/.test(body)) {
       valid = true;

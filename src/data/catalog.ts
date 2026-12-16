@@ -15,6 +15,8 @@ export interface CatalogOrigin {
   name: string;
   description: string;
   trainedSkills: string;
+  /** Perícias treinadas fixas (sem escolha) — usadas para marcar treinamento automaticamente. */
+  fixedSkills: string[];
   powerName: string;
   powerDescription: string;
   source: string;
@@ -78,6 +80,7 @@ export interface CatalogEquipment {
   type: 'Arma' | 'Munição' | 'Proteção' | 'Geral' | 'Item Amaldiçoado';
   proficiency?: string;
   grip?: string;
+  element?: string;
   category: '0' | 'I' | 'II' | 'III' | 'IV';
   damage?: string;
   critical?: string;

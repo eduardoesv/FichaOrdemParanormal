@@ -271,23 +271,27 @@ export function SheetPage({
     };
 
     updateSheet((prev) => {
-      const nextAttacks =
-        eq.type === 'Arma' && eq.damage
-          ? [
-              ...prev.attacks,
-              {
-                id: crypto.randomUUID(),
-                name: eq.name,
-                skillId: eq.range ? 'pontaria' : 'luta',
-                attackBonus: 0,
-                damage: eq.damage,
-                critical: eq.critical || '20/x2',
-                range: eq.range || 'Corpo a corpo',
-                damageType: eq.damageType || '',
-                notes: eq.description,
-              },
-            ]
-          : prev.attacks;
+      const isWeaponLike =
+        (eq.type === 'Arma' || eq.type === 'Item Amaldiçoado') &&
+        Boolean(eq.damage) &&
+        eq.damage !== 'Conforme granada';
+      const isMelee = Boolean(eq.grip?.includes('Corpo a Corpo'));
+      const nextAttacks = isWeaponLike
+        ? [
+            ...prev.attacks,
+            {
+              id: crypto.randomUUID(),
+              name: eq.name,
+              skillId: isMelee ? 'luta' : eq.range ? 'pontaria' : 'luta',
+              attackBonus: 0,
+              damage: eq.damage!,
+              critical: eq.critical || '20/x2',
+              range: eq.range || 'Corpo a corpo',
+              damageType: eq.damageType || '',
+              notes: eq.description,
+            },
+          ]
+        : prev.attacks;
 
       return {
         ...prev,
@@ -1486,7 +1490,7 @@ export function SheetPage({
                                 </div>
                               </>
                             ) : (
-                              <p className="leading-relaxed">{ab.description}</p>
+                              <p className="whitespace-pre-line leading-relaxed">{ab.description}</p>
                             )}
                           </div>
                         )}
@@ -1693,16 +1697,16 @@ export function SheetPage({
                                 />
                               )}
                             </div>
-                            <p className="leading-relaxed text-zinc-200">
+                            <p className="whitespace-pre-line leading-relaxed text-zinc-200">
                               {rit.description}
                             </p>
                             {rit.discente && (
-                              <p className="leading-relaxed text-purple-200/90">
+                              <p className="whitespace-pre-line leading-relaxed text-purple-200/90">
                                 {rit.discente}
                               </p>
                             )}
                             {rit.verdadeiro && (
-                              <p className="leading-relaxed text-purple-300">
+                              <p className="whitespace-pre-line leading-relaxed text-purple-300">
                                 {rit.verdadeiro}
                               </p>
                             )}

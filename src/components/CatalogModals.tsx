@@ -70,7 +70,12 @@ export function RitualCatalogModal({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return RITUAIS.filter((r) => {
-      if (element !== 'Todos' && r.element !== element) return false;
+      if (element !== 'Todos') {
+        const matchesEl =
+          r.element === element ||
+          (element !== 'Varia' && r.elements?.includes(element));
+        if (!matchesEl) return false;
+      }
       if (circle !== 0 && r.circle !== circle) return false;
       if (
         q &&
@@ -238,16 +243,16 @@ export function RitualCatalogModal({
                       )}
                     </div>
 
-                    <p className="mt-3 leading-relaxed text-zinc-200">
+                    <p className="mt-3 whitespace-pre-line leading-relaxed text-zinc-200">
                       {r.description}
                     </p>
                     {r.discente && (
-                      <p className="mt-2 leading-relaxed text-purple-200/90">
+                      <p className="mt-2 whitespace-pre-line leading-relaxed text-purple-200/90">
                         {r.discente}
                       </p>
                     )}
                     {r.verdadeiro && (
-                      <p className="mt-2 leading-relaxed text-purple-300">
+                      <p className="mt-2 whitespace-pre-line leading-relaxed text-purple-300">
                         {r.verdadeiro}
                       </p>
                     )}
@@ -289,6 +294,7 @@ export function AbilityCatalogModal({
     'Combatente',
     'Especialista',
     'Ocultista',
+    'Sobrevivente',
     'Trilhas',
     'Geral',
     'Paranormal',
@@ -306,6 +312,8 @@ export function AbilityCatalogModal({
         q &&
         !h.name.toLowerCase().includes(q) &&
         !h.description.toLowerCase().includes(q) &&
+        !h.element.toLowerCase().includes(q) &&
+        !h.prerequisite.toLowerCase().includes(q) &&
         !h.source.toLowerCase().includes(q)
       ) {
         return false;
@@ -385,6 +393,11 @@ export function AbilityCatalogModal({
                     <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
                       {h.category}
                     </span>
+                    {h.element && (
+                      <span className="shrink-0 rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                        {h.element}
+                      </span>
+                    )}
                     <SourceBadge source={h.source} />
                   </button>
 
@@ -405,7 +418,7 @@ export function AbilityCatalogModal({
                         Pré-requisito: {h.prerequisite}
                       </p>
                     )}
-                    <p>{h.description}</p>
+                    <p className="whitespace-pre-line">{h.description}</p>
                     <p className="mt-2 text-[10px] text-zinc-500">
                       Fonte: {h.source}
                     </p>
@@ -456,6 +469,8 @@ export function EquipmentCatalogModal({
         q &&
         !e.name.toLowerCase().includes(q) &&
         !e.description.toLowerCase().includes(q) &&
+        !(e.element ?? '').toLowerCase().includes(q) &&
+        !(e.proficiency ?? '').toLowerCase().includes(q) &&
         !e.source.toLowerCase().includes(q)
       ) {
         return false;
@@ -471,6 +486,9 @@ export function EquipmentCatalogModal({
       (m) =>
         !q ||
         m.name.toLowerCase().includes(q) ||
+        m.category.toLowerCase().includes(q) ||
+        m.element.toLowerCase().includes(q) ||
+        m.prerequisite.toLowerCase().includes(q) ||
         m.description.toLowerCase().includes(q) ||
         m.source.toLowerCase().includes(q)
     );
@@ -548,12 +566,26 @@ export function EquipmentCatalogModal({
                         <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
                           {m.category}
                         </span>
+                        {m.element && (
+                          <span
+                            className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                              ELEMENT_COLORS[m.element] ?? ELEMENT_COLORS.Varia
+                            }`}
+                          >
+                            {m.element}
+                          </span>
+                        )}
                         <SourceBadge source={m.source} />
                       </div>
                     </button>
                     {open && (
                       <div className="border-t border-purple-500/30 px-4 py-3 text-xs leading-relaxed text-zinc-300">
-                        {m.description}
+                        {m.prerequisite && (
+                          <p className="mb-1.5 font-semibold text-amber-300">
+                            Aplicação / Pré-requisito: {m.prerequisite}
+                          </p>
+                        )}
+                        <p className="whitespace-pre-line">{m.description}</p>
                       </div>
                     )}
                   </div>
@@ -585,6 +617,15 @@ export function EquipmentCatalogModal({
                             <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
                               {eq.type}
                             </span>
+                            {eq.element && (
+                              <span
+                                className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                                  ELEMENT_COLORS[eq.element] ?? ELEMENT_COLORS.Varia
+                                }`}
+                              >
+                                {eq.element}
+                              </span>
+                            )}
                             <SourceBadge source={eq.source} />
                           </div>
                           <div className="mt-0.5 flex flex-wrap gap-2 text-[11px] text-zinc-400">
@@ -596,16 +637,35 @@ export function EquipmentCatalogModal({
                               <strong className="text-purple-400">Espaços:</strong>{' '}
                               {eq.spaces}
                             </span>
+                            {eq.proficiency && (
+                              <span>
+                                <strong className="text-purple-400">Prof:</strong>{' '}
+                                {eq.proficiency}
+                              </span>
+                            )}
                             {eq.damage && (
                               <span>
                                 <strong className="text-purple-400">Dano:</strong>{' '}
                                 {eq.damage}
+                                {eq.damageType ? ` (${eq.damageType})` : ''}
                               </span>
                             )}
                             {eq.critical && (
                               <span>
                                 <strong className="text-purple-400">Crít:</strong>{' '}
                                 {eq.critical}
+                              </span>
+                            )}
+                            {eq.range && (
+                              <span>
+                                <strong className="text-purple-400">Alc:</strong>{' '}
+                                {eq.range}
+                              </span>
+                            )}
+                            {eq.defenseBonus !== undefined && (
+                              <span>
+                                <strong className="text-purple-400">Def:</strong> +
+                                {eq.defenseBonus}
                               </span>
                             )}
                           </div>
@@ -624,7 +684,14 @@ export function EquipmentCatalogModal({
 
                     {open && (
                       <div className="border-t border-purple-500/30 px-4 py-3 text-xs leading-relaxed text-zinc-300">
-                        {eq.description || 'Equipamento padrão do catálogo.'}
+                        {eq.grip && (
+                          <p className="mb-1.5 text-[11px] font-semibold text-zinc-400">
+                            Empunhadura: {eq.grip}
+                          </p>
+                        )}
+                        <p className="whitespace-pre-line">
+                          {eq.description || 'Equipamento padrão do catálogo.'}
+                        </p>
                       </div>
                     )}
                   </div>

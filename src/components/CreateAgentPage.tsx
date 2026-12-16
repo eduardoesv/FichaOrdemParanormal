@@ -609,9 +609,10 @@ export function CreateAgentPage({
                           </p>
                         )}
                         {o.powerName && (
-                          <p>
+                          <p className="whitespace-pre-line">
                             <strong className="text-purple-400">
-                              {o.powerName}.{' '}
+                              {o.powerName}
+                              {/[.!?]$/.test(o.powerName) ? '' : '.'}{' '}
                             </strong>
                             {o.powerDescription}
                           </p>
@@ -784,7 +785,7 @@ export function CreateAgentPage({
                       {selectedTrailAbilities.map((ab) => (
                         <div
                           key={ab.id}
-                          className="leading-relaxed text-zinc-300"
+                          className="whitespace-pre-line leading-relaxed text-zinc-300"
                         >
                           <span className="font-bold text-purple-300">
                             {ab.name}:{' '}
