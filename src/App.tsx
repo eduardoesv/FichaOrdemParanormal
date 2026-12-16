@@ -76,7 +76,8 @@ export function App() {
       const url = new URL(window.location.href);
       url.searchParams.delete('importar');
       url.searchParams.delete('importarData');
-      window.history.replaceState(route, '', url.pathname + url.search);
+      const cleanHash = url.hash.startsWith('#importarData=') ? '' : url.hash;
+      window.history.replaceState(route, '', url.pathname + url.search + cleanHash);
     } catch {
       // ignore
     }
@@ -84,8 +85,13 @@ export function App() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(
+      window.location.hash.startsWith('#') ? window.location.hash.slice(1) : ''
+    );
     const importId = params.get('importar')?.trim();
-    const importData = params.get('importarData')?.trim();
+    const importData = (
+      hashParams.get('importarData') || params.get('importarData')
+    )?.trim();
 
     if (importData) {
       try {
@@ -215,13 +221,25 @@ export function App() {
     navigate({ view: 'sheet', sheetId: normalized.id });
   };
 
-  const handleAcceptIncomingShare = async () => {
+  const handleAcceptIncomingShare = async (updateExisting = false) => {
     if (!user || !incomingShare) return;
+    const existing =
+      updateExisting && incomingShare.id
+        ? sheets.find((s) => s.id === incomingShare.id)
+        : undefined;
     const normalized = normalizeImportedSheet(incomingShare, user);
-    await saveAgentSheet(normalized);
+    const finalSheet: AgentSheet = existing
+      ? {
+          ...normalized,
+          id: existing.id,
+          createdAt: existing.createdAt,
+          avatarUrl: normalized.avatarUrl || existing.avatarUrl,
+        }
+      : normalized;
+    await saveAgentSheet(finalSheet);
     setIncomingShare(null);
     clearImportParamsFromUrl();
-    navigate({ view: 'sheet', sheetId: normalized.id });
+    navigate({ view: 'sheet', sheetId: finalSheet.id });
   };
 
   const handleDismissIncomingShare = () => {

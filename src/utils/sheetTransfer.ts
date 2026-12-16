@@ -43,7 +43,17 @@ export function normalizeImportedSheet(
   const candidate = (
     container.sheet && typeof container.sheet === 'object'
       ? container.sheet
-      : container
+      : container.kind === 'ordem' &&
+          container.ordemData &&
+          typeof container.ordemData === 'object'
+        ? {
+            ...(container.ordemData as Record<string, unknown>),
+            name:
+              typeof container.name === 'string'
+                ? container.name
+                : (container.ordemData as Record<string, unknown>).name,
+          }
+        : container
   ) as Partial<AgentSheet>;
 
   if (!candidate.name || typeof candidate.name !== 'string') {

@@ -33,7 +33,7 @@ interface AgentsHomeProps {
   incomingShare: Partial<AgentSheet> | null;
   incomingShareLoading: boolean;
   incomingShareError: string;
-  onAcceptIncomingShare: () => Promise<void>;
+  onAcceptIncomingShare: (updateExisting?: boolean) => Promise<void>;
   onDismissIncomingShare: () => void;
   onSignIn: () => Promise<void>;
   onSignOut: () => Promise<void>;
@@ -229,26 +229,50 @@ export function AgentsHome({
 
             <div className="flex items-center gap-2">
               {user ? (
-                <button
-                  type="button"
-                  disabled={acceptingShare}
-                  onClick={async () => {
-                    setAcceptingShare(true);
-                    try {
-                      await onAcceptIncomingShare();
-                    } finally {
-                      setAcceptingShare(false);
-                    }
-                  }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-purple-500 disabled:opacity-50"
-                >
-                  {acceptingShare ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Plus className="h-4 w-4" />
+                <div className="flex flex-wrap items-center gap-2">
+                  {incomingShare.id && sheets.some((s) => s.id === incomingShare.id) && (
+                    <button
+                      type="button"
+                      disabled={acceptingShare}
+                      onClick={async () => {
+                        setAcceptingShare(true);
+                        try {
+                          await onAcceptIncomingShare(true);
+                        } finally {
+                          setAcceptingShare(false);
+                        }
+                      }}
+                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+                    >
+                      {acceptingShare ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Plus className="h-4 w-4" />
+                      )}
+                      Atualizar Ficha Existente
+                    </button>
                   )}
-                  Adicionar aos Meus Agentes
-                </button>
+                  <button
+                    type="button"
+                    disabled={acceptingShare}
+                    onClick={async () => {
+                      setAcceptingShare(true);
+                      try {
+                        await onAcceptIncomingShare(false);
+                      } finally {
+                        setAcceptingShare(false);
+                      }
+                    }}
+                    className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-purple-500 disabled:opacity-50"
+                  >
+                    {acceptingShare ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Plus className="h-4 w-4" />
+                    )}
+                    Adicionar aos Meus Agentes
+                  </button>
+                </div>
               ) : (
                 <span className="text-xs font-semibold text-purple-200">
                   Entre abaixo para salvar esta ficha na sua conta
