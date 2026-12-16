@@ -84,6 +84,7 @@ export function CreateAgentPage({
 
   const [className, setClassName] = useState(CLASSES[0]?.name ?? 'Combatente');
   const [trailName, setTrailName] = useState('');
+  const [trailAbilitiesOpen, setTrailAbilitiesOpen] = useState(false);
 
   const [useDetermination, setUseDetermination] = useState(false);
   const [separateLevelAndNex, setSeparateLevelAndNex] = useState(false);
@@ -644,6 +645,7 @@ export function CreateAgentPage({
                     onClick={() => {
                       setClassName(c.name);
                       setTrailName('');
+                      setTrailAbilitiesOpen(false);
                     }}
                     className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition ${
                       isSelected
@@ -712,7 +714,10 @@ export function CreateAgentPage({
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setTrailName('')}
+                  onClick={() => {
+                    setTrailName('');
+                    setTrailAbilitiesOpen(false);
+                  }}
                   className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
                     trailName === ''
                       ? 'border-purple-500 bg-purple-600 text-white'
@@ -727,7 +732,10 @@ export function CreateAgentPage({
                     <button
                       key={t.id}
                       type="button"
-                      onClick={() => setTrailName(t.name)}
+                      onClick={() => {
+                        setTrailName(t.name);
+                        setTrailAbilitiesOpen(false);
+                      }}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
                         active
                           ? 'border-purple-500 bg-purple-600 text-white'
@@ -744,19 +752,48 @@ export function CreateAgentPage({
               </div>
 
               {selectedTrailAbilities.length > 0 && (
-                <div className="mt-2 space-y-1.5 rounded-lg border border-purple-500/25 bg-[#121216] p-3 text-xs">
-                  <div className="font-bold text-purple-300">
-                    Habilidades da trilha {trailName}:
-                  </div>
-                  {selectedTrailAbilities.map((ab) => (
-                    <div
-                      key={ab.id}
-                      className="leading-relaxed text-zinc-300"
-                    >
-                      <span className="font-bold text-white">{ab.name}: </span>
-                      {ab.description}
+                <div className="mt-2 overflow-hidden rounded-lg border border-zinc-800 bg-[#121216]">
+                  <button
+                    type="button"
+                    onClick={() => setTrailAbilitiesOpen((v) => !v)}
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-zinc-900/70"
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      {trailAbilitiesOpen ? (
+                        <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                      )}
+                      <span className="shrink-0 whitespace-nowrap text-sm font-bold text-white">
+                        Habilidades
+                      </span>
+                      <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">
+                        {trailName} ({selectedTrailAbilities.length})
+                      </span>
                     </div>
-                  ))}
+                    <SourceBadge
+                      source={
+                        selectedClassObj.trails.find((t) => t.name === trailName)
+                          ?.source
+                      }
+                    />
+                  </button>
+
+                  {trailAbilitiesOpen && (
+                    <div className="max-h-72 space-y-2.5 overflow-y-auto border-t border-purple-500/30 px-4 py-3 text-xs">
+                      {selectedTrailAbilities.map((ab) => (
+                        <div
+                          key={ab.id}
+                          className="leading-relaxed text-zinc-300"
+                        >
+                          <span className="font-bold text-purple-300">
+                            {ab.name}:{' '}
+                          </span>
+                          {ab.description}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

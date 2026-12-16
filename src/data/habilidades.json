@@ -2196,6 +2196,42 @@
     "source": "OPp37"
   },
   {
+    "id": "trilha-combatente-performatico-nex-10-ensaio-as03",
+    "name": "Combatente Performático (NEX 10%) - Ensaio",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Combatente Performático • NEX 10%",
+    "description": "Você sabe que a prática leva à perfeição em qualquer contexto. Você recebe uma nova opção de ação de interlúdio: ensaiar combate. Quando fizer ela, você recebe +1 na margem de ameaça de seus ataques até o início da próxima cena de interlúdio. Esse bônus aumenta para +2 em NEX 40%, para +3 em NEX 65% e +4 em NEX 99%. Você só pode ensaiar uma vez por cena. Outros personagens podem gastar uma ação de interlúdio para ensaiar com você, recebendo o mesmo bônus pela mesma duração.",
+    "source": "AS03p119"
+  },
+  {
+    "id": "trilha-combatente-performatico-nex-40-frase-de-efeito-as03",
+    "name": "Combatente Performático (NEX 40%) - Frase de Efeito",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Combatente Performático • NEX 40%",
+    "description": "Você tem uma frase de efeito que ilustra perfeitamente os momentos de maior performance. Quando você ou um aliado em alcance curto obter um acerto crítico, você pode gastar 2 PE para exclamar sua grande frase e mudar o multiplicador de crítico do ataque. Se o multiplicador for menor que sua Presença, ele aumenta em +2. Se for maior ou igual a sua Presença, ele aumenta em +1.",
+    "source": "AS03p119"
+  },
+  {
+    "id": "trilha-combatente-performatico-nex-65-mosh-pit-as03",
+    "name": "Combatente Performático (NEX 65%) - Mosh Pit",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Combatente Performático • NEX 65%",
+    "description": "Conforme a música fica mais pesada, o clima fica cada vez mais violento. Quando está flanqueando um alvo, você e todos os seus aliados flanqueando ou adjacentes ao mesmo alvo recebem +1d6 nas rolagens de dano contra ele para cada aliado cercando-o (até o limite de +5d6).",
+    "source": "AS03p119"
+  },
+  {
+    "id": "trilha-combatente-performatico-nex-99-ritmo-contagiante-as03",
+    "name": "Combatente Performático (NEX 99%) - Ritmo Contagiante",
+    "category": "Trilha (Combatente)",
+    "element": "",
+    "prerequisite": "Combatente • Combatente Performático • NEX 99%",
+    "description": "Você e todos os membros da sua equipe já sabem de cor as suas coreografias icônicas, seu ritmo se torna contagiante e inevitável. No início de uma cena de combate, você e todos os aliados em alcance médio recebem +5 na Defesa até o fim do combate. Sempre que você obter um acerto crítico, esse bônus aumenta em +1 (até o limite total de +10 na Defesa).",
+    "source": "AS03p119"
+  },
+  {
     "id": "trilha-combatente-guerreiro-nex-10-tecnica-letal-op",
     "name": "Guerreiro (NEX 10%) - Técnica Letal",
     "category": "Trilha (Combatente)",
@@ -2428,6 +2464,42 @@
     "prerequisite": "Especialista • Bibliotecário • NEX 99%",
     "description": "Tanto tempo passado entre livros e textos fortaleceu sua mente. Seu Intelecto aumenta em +1 e você soma o valor desse atributo em seu total de PE. Além disso, escolha uma perícia qualquer. Você troca o atributo-base dessa perícia para Intelecto.",
     "source": "SaHp24"
+  },
+  {
+    "id": "trilha-granadeiro-blaster-nex-10-meus-bebes-as04",
+    "name": "Granadeiro Blaster (NEX 10%) - Meus Bebês",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Granadeiro Blaster • NEX 10%",
+    "description": "Se quer um trabalho bem feito, faça você mesmo. Você recebe treinamento em Profissão (químico); se já for treinado nessa perícia, recebe +5 nela. Além disso, começa a missão com 1 explosivo autoral (não conta para o seu limite de itens). O número de explosivos autorais no começo da missão aumenta em +1 para cada outra habilidade desta trilha que adquirir. Explosivos autorais são fabricados por você (regras de Fabricação em Campo, SaHp94) e considerados 1 categoria menor (mínimo 0).",
+    "source": "AS04p69"
+  },
+  {
+    "id": "trilha-granadeiro-blaster-nex-40-o-calor-do-momento-as04",
+    "name": "Granadeiro Blaster (NEX 40%) - O Calor do Momento",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Granadeiro Blaster • NEX 40%",
+    "description": "Uma vez por cena, você pode gastar uma ação padrão e 2 PE, mais 2 PE por categoria do explosivo escolhido, para criar um explosivo autoral. Se não usá-lo, ele explode no fim da cena. Além disso, você consegue usar granadas 40mm como se fossem granadas arremessáveis.",
+    "source": "AS04p69"
+  },
+  {
+    "id": "trilha-granadeiro-blaster-nex-65-fogo-amigo-as04",
+    "name": "Granadeiro Blaster (NEX 65%) - Fogo Amigo",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Granadeiro Blaster • NEX 65%",
+    "description": "Você recebe o poder Perito em Explosivos (OPp30). Se já o tiver, ou o adquirir novamente (permitido uma única vez), aumenta em +2 o valor adicionado para resistir aos seus explosivos e a quantidade de alvos que pode excluir dos seus efeitos. Além disso, a medida da área afetada pelos seus explosivos aumenta em +6m.",
+    "source": "AS04p69"
+  },
+  {
+    "id": "trilha-granadeiro-blaster-nex-99-memoria-muscular-as04",
+    "name": "Granadeiro Blaster (NEX 99%) - Memória Muscular",
+    "category": "Trilha (Especialista)",
+    "element": "",
+    "prerequisite": "Especialista • Granadeiro Blaster • NEX 99%",
+    "description": "Você e qualquer aliado adjacente podem sacar qualquer explosivo autoral em seu inventário como uma ação livre, e você pode gastar 4 PE para usar um explosivo autoral como uma ação de movimento (mesmo em um lança-granadas). Além disso, seus explosivos autorais causam o dobro dos dados de dano.",
+    "source": "AS04p69"
   },
   {
     "id": "trilha-especialista-infiltrador-nex-10-ataque-furtivo-op",
@@ -2734,6 +2806,42 @@
     "prerequisite": "Ocultista • Conduíte • NEX 99%",
     "description": "Você aprende o ritual Canalizar o Medo.",
     "source": "OPp44"
+  },
+  {
+    "id": "trilha-criptologista-do-oculto-nex-10-metodo-intuitivo-as05",
+    "name": "Criptologista do Oculto (NEX 10%) - Método Intuitivo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Criptologista do Oculto • NEX 10%",
+    "description": "Você recebe o poder Criar Selo (OPp33). Se recebê-lo novamente, dobra a quantidade máxima de selos criados ao mesmo tempo. Você pode criar 2 selos com uma ação de interlúdio, em vez de apenas 1. O número de selos criados em uma ação de interlúdio aumenta em +1 para cada outra habilidade desta trilha que adquirir.",
+    "source": "AS05p58"
+  },
+  {
+    "id": "trilha-criptologista-do-oculto-nex-40-caligrafia-eficiente-as05",
+    "name": "Criptologista do Oculto (NEX 40%) - Caligrafia Eficiente",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Criptologista do Oculto • NEX 40%",
+    "description": "O teste para usar o Selo de um ritual que o usuário não conhece muda para Ocultismo (DT 10 + custo em PE do ritual). Além disso, você recebe +5 em testes para identificar rituais.",
+    "source": "AS05p58"
+  },
+  {
+    "id": "trilha-criptologista-do-oculto-nex-65-decifrar-a-distancia-as05",
+    "name": "Criptologista do Oculto (NEX 65%) - Decifrar à Distância",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Criptologista do Oculto • NEX 65%",
+    "description": "Quando usa um Selo Paranormal, você não precisa estar empunhando-o nem lê-lo em voz alta — basta poder lê-lo, mesmo mentalmente, desde que o Selo esteja em alcance curto. Além disso, recebe +5 em testes para compreender linguagens do Outro Lado como Sigilos ou Sinais.",
+    "source": "AS05p58"
+  },
+  {
+    "id": "trilha-criptologista-do-oculto-nex-99-selo-supremo-as05",
+    "name": "Criptologista do Oculto (NEX 99%) - Selo Supremo",
+    "category": "Trilha (Ocultista)",
+    "element": "",
+    "prerequisite": "Ocultista • Criptologista do Oculto • NEX 99%",
+    "description": "Selos feitos por você dispensam testes de Ocultismo para serem usados. Além disso, os rituais dos seus Selos têm: DT aumentada em +5; rolagem de dano aumentada em +3 dados extras do mesmo tipo; e formas avançadas (discente/verdadeira) sem pagar o custo adicional em PE.",
+    "source": "AS05p58"
   },
   {
     "id": "trilha-ocultista-exorcista-nex-10-revelacao-do-mal-sah",
