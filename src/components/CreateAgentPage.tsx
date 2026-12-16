@@ -17,6 +17,7 @@ import type { AgentAttributes, AttributeKey } from '../types';
 import { compressImageToDataUrl } from '../utils/image';
 import { AttributePentagram } from './AttributePentagram';
 import { SourceBadge } from './CatalogModals';
+import { CompactSelect } from './CompactSelect';
 
 const CLASS_DESCRIPTIONS: Record<string, string> = {
   Combatente:
@@ -185,7 +186,7 @@ export function CreateAgentPage({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || creating) return;
+    if (!name.trim() || creating || remainingPoints < 0) return;
     setCreating(true);
     try {
       await onCreate({
@@ -253,7 +254,12 @@ export function CreateAgentPage({
             </button>
             <button
               type="submit"
-              disabled={creating || !name.trim()}
+              disabled={creating || !name.trim() || remainingPoints < 0}
+              title={
+                remainingPoints < 0
+                  ? 'Reduza os atributos até não ter pontos negativos'
+                  : undefined
+              }
               className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-purple-500 disabled:opacity-50"
             >
               {creating && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -450,17 +456,14 @@ export function CreateAgentPage({
                   <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                     Nível (1–20)
                   </label>
-                  <select
+                  <CompactSelect
                     value={level}
-                    onChange={(e) => setLevel(e.target.value)}
-                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none focus:border-purple-500"
-                  >
-                    {LEVEL_STEPS.map((lv) => (
-                      <option key={lv} value={lv}>
-                        Nível {lv}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={setLevel}
+                    options={LEVEL_STEPS.map((lv) => ({
+                      value: String(lv),
+                      label: `Nível ${lv}`,
+                    }))}
+                  />
                 </div>
 
                 <div>
@@ -482,17 +485,14 @@ export function CreateAgentPage({
                 <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   NEX (%)
                 </label>
-                <select
+                <CompactSelect
                   value={String(snapNexToStep(nexNum))}
-                  onChange={(e) => setNex(e.target.value)}
-                  className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm font-bold text-white outline-none focus:border-purple-500"
-                >
-                  {NEX_STEPS.map((step) => (
-                    <option key={step} value={step}>
-                      {step}%
-                    </option>
-                  ))}
-                </select>
+                  onChange={setNex}
+                  options={NEX_STEPS.map((step) => ({
+                    value: String(step),
+                    label: `${step}%`,
+                  }))}
+                />
               </div>
             )}
           </div>
@@ -828,6 +828,11 @@ export function CreateAgentPage({
                 </span>
                 <span>Máx./atributo: {maxAttrCap}</span>
               </div>
+              {remainingPoints < 0 && (
+                <div className="pt-0.5 text-[10px] font-semibold text-rose-400">
+                  Pontos de atributo excedidos. Reduza antes de criar a ficha.
+                </div>
+              )}
               {zeroCount > 1 && (
                 <div className="pt-0.5 text-[10px] text-amber-400">
                   Atenção: pela regra, apenas 1 atributo pode ser reduzido para 0.
@@ -874,7 +879,9 @@ export function CreateAgentPage({
                     </span>
                     <button
                       type="button"
-                      disabled={attributes[key] >= maxAttrCap}
+                      disabled={
+                        attributes[key] >= maxAttrCap || remainingPoints <= 0
+                      }
                       onClick={() =>
                         setAttributes((p) => ({
                           ...p,
