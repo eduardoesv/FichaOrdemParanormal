@@ -1,21 +1,37 @@
 import {
   BookOpen,
+  Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   FileText,
   Loader2,
   LogOut,
   Plus,
+  Search,
   Shield,
   Sparkles,
   Trash2,
   User,
   X,
 } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
-import { CLASSES, ORIGENS } from '../data/catalog';
+import { useMemo, useState, type FormEvent } from 'react';
+import { CLASSES, HABILIDADES, ORIGENS } from '../data/catalog';
 import { isFirebaseConfigured } from '../services/firebase';
 import type { CreateAgentParams } from '../services/sheets';
 import type { AgentSheet, UserProfile } from '../types';
+import { SourceBadge } from './CatalogModals';
+
+const CLASS_DESCRIPTIONS: Record<string, string> = {
+  Combatente:
+    'Treinado para lutar com todo tipo de armas e encarar o perigo de frente. Especialista em combate direto, resistência física e táticas de linha de frente.',
+  Especialista:
+    'Confia em esperteza, conhecimento técnico, raciocínio rápido e versatilidade para investigar mistérios, infiltrar-se e apoiar a equipe.',
+  Ocultista:
+    'Estudioso do Outro Lado que domina rituais e entidades paranormais para combater o próprio paranormal, mesmo arriscando sua sanidade.',
+  Sobrevivente:
+    'Uma pessoa comum sem treinamento formal da Ordem, que depende de improviso, instinto e coragem para sobreviver ao horror (regra de Sobrevivendo ao Horror).',
+};
 
 interface AgentsHomeProps {
   user: UserProfile | null;
@@ -51,14 +67,51 @@ export function AgentsHome({
   // Create form state
   const [name, setName] = useState('');
   const [origin, setOrigin] = useState(ORIGENS[0]?.name ?? 'Acadêmico');
+  const [originSearch, setOriginSearch] = useState('');
+  const [originSourceFilter, setOriginSourceFilter] = useState<'Todos' | 'OP' | 'SaH' | 'AS'>('Todos');
+  const [expandedOriginId, setExpandedOriginId] = useState<string | null>(
+    ORIGENS[0]?.id ?? null
+  );
   const [className, setClassName] = useState(CLASSES[0]?.name ?? 'Combatente');
   const [trailName, setTrailName] = useState('');
-  const [useHorrorRules, setUseHorrorRules] = useState(false);
+  const [useDetermination, setUseDetermination] = useState(false);
+  const [separateLevelAndNex, setSeparateLevelAndNex] = useState(false);
   const [nex, setNex] = useState('5');
   const [level, setLevel] = useState('1');
   const [creating, setCreating] = useState(false);
 
   const selectedClassObj = CLASSES.find((c) => c.name === className) ?? CLASSES[0];
+  const selectedOriginObj = ORIGENS.find((o) => o.name === origin) ?? ORIGENS[0];
+
+  const filteredOrigins = useMemo(() => {
+    const q = originSearch.trim().toLowerCase();
+    return ORIGENS.filter((o) => {
+      if (originSourceFilter === 'OP' && !o.source.startsWith('OP')) return false;
+      if (originSourceFilter === 'SaH' && !o.source.startsWith('SaH')) return false;
+      if (originSourceFilter === 'AS' && !o.source.startsWith('AS')) return false;
+      if (
+        q &&
+        !o.name.toLowerCase().includes(q) &&
+        !o.trainedSkills.toLowerCase().includes(q) &&
+        !o.powerName.toLowerCase().includes(q) &&
+        !o.description.toLowerCase().includes(q) &&
+        !o.source.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [originSearch, originSourceFilter]);
+
+  const selectedTrailAbilities = useMemo(() => {
+    if (!trailName) return [];
+    const targetPrefix = `${trailName.toLowerCase()} (`;
+    return HABILIDADES.filter(
+      (h) =>
+        h.category === `Trilha (${className})` &&
+        h.name.toLowerCase().startsWith(targetPrefix)
+    );
+  }, [className, trailName]);
 
   const handleLogin = async () => {
     setAuthError('');
@@ -82,7 +135,8 @@ export function AgentsHome({
         origin,
         className,
         trailName,
-        useHorrorRules,
+        useDetermination,
+        separateLevelAndNex,
         nex: Math.max(0, Math.min(99, Number(nex) || 5)),
         level: Math.max(1, Math.min(20, Number(level) || 1)),
       });
@@ -338,142 +392,383 @@ export function AgentsHome({
         )}
       </main>
 
-      {/* Modal Criar Agente */}
+      {/* Modal Criar Agente — Tela única completa com detalhes de Origem, Classe e Trilha */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-purple-500/30 bg-[#18181c] p-6 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-white">Criar Novo Agente</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-5">
+          <form
+            onSubmit={handleCreateSubmit}
+            className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-purple-500/35 bg-[#151519] shadow-2xl"
+          >
+            {/* Header fixo */}
+            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
+              <div>
+                <h3 className="text-lg font-extrabold text-white">
+                  Criar Novo Agente
+                </h3>
+                <p className="text-xs text-zinc-400">
+                  Consulte e escolha tudo em uma única tela — os atributos podem ser distribuídos depois direto na ficha.
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white"
+                className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateSubmit} className="mt-4 space-y-4">
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Nome do Personagem
-                </label>
-                <input
-                  type="text"
-                  autoFocus
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Ex: Yuta, Arthur, Joui..."
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm text-white outline-none focus:border-purple-500"
-                />
-              </div>
+            {/* Corpo rolável único */}
+            <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5">
+              {/* 1. IDENTIFICAÇÃO & REGRAS OPCIONAIS */}
+              <section className="space-y-3 rounded-xl border border-zinc-800 bg-[#1a1a1f] p-4">
+                <h4 className="text-xs font-extrabold uppercase tracking-widest text-purple-400">
+                  1. Identificação e Regras Opcionais
+                </h4>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    Origem ({ORIGENS.length})
-                  </label>
-                  <select
-                    value={origin}
-                    onChange={(e) => setOrigin(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white outline-none focus:border-purple-500"
-                  >
-                    {ORIGENS.map((o) => (
-                      <option key={o.id} value={o.name}>
-                        {o.name} ({o.source})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <div className="grid gap-3 sm:grid-cols-12">
+                  <div className={separateLevelAndNex ? 'sm:col-span-6' : 'sm:col-span-9'}>
+                    <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                      Nome do Personagem
+                    </label>
+                    <input
+                      type="text"
+                      autoFocus
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Ex: Yuta, Arthur, Joui..."
+                      className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-sm text-white outline-none focus:border-purple-500"
+                    />
+                  </div>
 
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    Classe
-                  </label>
-                  <select
-                    value={className}
-                    onChange={(e) => {
-                      setClassName(e.target.value);
-                      setTrailName('');
-                    }}
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white outline-none focus:border-purple-500"
-                  >
-                    {CLASSES.map((c) => (
-                      <option key={c.name} value={c.name}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    Trilha (opcional)
-                  </label>
-                  <select
-                    value={trailName}
-                    onChange={(e) => setTrailName(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white outline-none focus:border-purple-500"
-                  >
-                    <option value="">Sem trilha ainda</option>
-                    {selectedClassObj.trails.map((t) => (
-                      <option key={t.id} value={t.name}>
-                        {t.name} ({t.source})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    Regra de Recursos
-                  </label>
-                  <select
-                    value={useHorrorRules ? 'sah' : 'base'}
-                    onChange={(e) => setUseHorrorRules(e.target.value === 'sah')}
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white outline-none focus:border-purple-500"
-                  >
-                    <option value="base">Ordem 1.3 (PV / PE / SAN)</option>
-                    <option value="sah">Sobrevivendo ao Horror (PV / PD)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    NEX (%)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="99"
-                    value={nex}
-                    onChange={(e) => setNex(e.target.value)}
-                    className="font-mono-code w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-sm text-white outline-none focus:border-purple-500"
-                  />
-                </div>
-                {useHorrorRules && (
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                      Nível
+                  <div className="sm:col-span-3">
+                    <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                      NEX (%)
                     </label>
                     <input
                       type="number"
-                      min="1"
-                      max="20"
-                      value={level}
-                      onChange={(e) => setLevel(e.target.value)}
-                      className="font-mono-code w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-sm text-white outline-none focus:border-purple-500"
+                      min="0"
+                      max="99"
+                      value={nex}
+                      onChange={(e) => setNex(e.target.value)}
+                      className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
                     />
                   </div>
-                )}
-              </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+                  {separateLevelAndNex && (
+                    <div className="sm:col-span-3">
+                      <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                        Nível
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="20"
+                        value={level}
+                        onChange={(e) => setLevel(e.target.value)}
+                        className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid gap-2.5 pt-1 sm:grid-cols-2">
+                  <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900/80 p-3 transition hover:border-purple-500/40">
+                    <input
+                      type="checkbox"
+                      checked={useDetermination}
+                      onChange={(e) => setUseDetermination(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-purple-500"
+                    />
+                    <div>
+                      <div className="text-xs font-bold text-white">
+                        Usar PD no lugar de Sanidade + PE
+                      </div>
+                      <div className="text-[11px] text-zinc-400">
+                        Substitui PE e Sanidade por Pontos de Determinação (SaHp105).
+                      </div>
+                    </div>
+                  </label>
+
+                  <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900/80 p-3 transition hover:border-purple-500/40">
+                    <input
+                      type="checkbox"
+                      checked={separateLevelAndNex}
+                      onChange={(e) => setSeparateLevelAndNex(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-purple-500"
+                    />
+                    <div>
+                      <div className="text-xs font-bold text-white">
+                        Usar Nível e NEX separados
+                      </div>
+                      <div className="text-[11px] text-zinc-400">
+                        Desvincula progressão de Nível da exposição paranormal (SaHp98).
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </section>
+
+              {/* 2. ORIGEM (lista expansível estilo CRIS com busca e detalhes) */}
+              <section className="space-y-3 rounded-xl border border-zinc-800 bg-[#1a1a1f] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-xs font-extrabold uppercase tracking-widest text-purple-400">
+                      2. Origem ({ORIGENS.length})
+                    </h4>
+                    <p className="text-[11px] text-zinc-400">
+                      Perícias treinadas e poder da origem são adicionados automaticamente à ficha.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {(['Todos', 'OP', 'SaH', 'AS'] as const).map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setOriginSourceFilter(f)}
+                        className={`rounded px-2 py-1 text-[11px] font-bold transition ${
+                          originSourceFilter === f
+                            ? 'bg-purple-600 text-white'
+                            : 'bg-zinc-900 text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        {f}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <input
+                    type="text"
+                    value={originSearch}
+                    onChange={(e) => setOriginSearch(e.target.value)}
+                    placeholder="Buscar origem por nome, perícia, poder ou livro (ex: Acadêmico, Ocultismo, SaH)..."
+                    className="w-full rounded-lg border border-zinc-800 bg-zinc-900 py-2 pl-9 pr-3 text-xs text-white placeholder-zinc-500 outline-none focus:border-purple-500"
+                  />
+                </div>
+
+                {/* Lista rolável de Origens expansíveis */}
+                <div className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
+                  {filteredOrigins.map((o) => {
+                    const isSelected = o.name === origin;
+                    const isOpen = expandedOriginId === o.id;
+                    return (
+                      <div
+                        key={o.id}
+                        className={`overflow-hidden rounded-lg border transition ${
+                          isSelected
+                            ? 'border-purple-500 bg-purple-950/20'
+                            : 'border-zinc-800 bg-[#141418]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 px-3 py-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedOriginId(isOpen ? null : o.id)
+                            }
+                            className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                          >
+                            {isOpen ? (
+                              <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                            )}
+                            <span className="truncate text-sm font-bold text-white">
+                              {o.name}
+                            </span>
+                            <SourceBadge source={o.source} />
+                            {o.trainedSkills && !isOpen && (
+                              <span className="hidden truncate text-[11px] text-zinc-500 md:inline">
+                                • {o.trainedSkills}
+                              </span>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setOrigin(o.name);
+                              setExpandedOriginId(o.id);
+                            }}
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-md px-3 py-1 text-xs font-bold transition ${
+                              isSelected
+                                ? 'bg-purple-600 text-white'
+                                : 'border border-purple-500/60 text-purple-300 hover:bg-purple-600 hover:text-white'
+                            }`}
+                          >
+                            {isSelected && <Check className="h-3.5 w-3.5" />}
+                            {isSelected ? 'Escolhida' : 'Escolher'}
+                          </button>
+                        </div>
+
+                        {isOpen && (
+                          <div className="space-y-2 border-t border-purple-500/30 px-4 py-3 text-xs leading-relaxed text-zinc-300">
+                            {o.description && <p>{o.description}</p>}
+                            {o.trainedSkills && (
+                              <p>
+                                <strong className="text-purple-400">
+                                  Perícias treinadas:{' '}
+                                </strong>
+                                {o.trainedSkills}
+                              </p>
+                            )}
+                            {o.powerName && (
+                              <p>
+                                <strong className="text-purple-400">
+                                  {o.powerName}.{' '}
+                                </strong>
+                                {o.powerDescription}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {filteredOrigins.length === 0 && (
+                    <p className="py-6 text-center text-xs text-zinc-500">
+                      Nenhuma origem encontrada para &ldquo;{originSearch}&rdquo;.
+                    </p>
+                  )}
+                </div>
+              </section>
+
+              {/* 3. CLASSE & TRILHA (cards lado a lado com todas as infos) */}
+              <section className="space-y-3 rounded-xl border border-zinc-800 bg-[#1a1a1f] p-4">
+                <h4 className="text-xs font-extrabold uppercase tracking-widest text-purple-400">
+                  3. Classe e Trilha (opcional)
+                </h4>
+
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {CLASSES.map((c) => {
+                    const isSelected = c.name === className;
+                    return (
+                      <button
+                        key={c.name}
+                        type="button"
+                        onClick={() => {
+                          setClassName(c.name);
+                          setTrailName('');
+                        }}
+                        className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition ${
+                          isSelected
+                            ? 'border-purple-500 bg-purple-950/25 ring-1 ring-purple-500/40'
+                            : 'border-zinc-800 bg-[#141418] hover:border-zinc-700'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-extrabold text-white">
+                              {c.name}
+                            </span>
+                            <SourceBadge source={c.source} />
+                          </div>
+                          <p className="mt-2 text-[11px] leading-relaxed text-zinc-400">
+                            {CLASS_DESCRIPTIONS[c.name] ?? ''}
+                          </p>
+                        </div>
+
+                        <div className="mt-3 space-y-1 border-t border-zinc-800/80 pt-2.5 text-[11px]">
+                          <div className="font-mono-code text-zinc-200">
+                            <span className="text-red-400">PV:</span> {c.pvInitial} (+{c.pvPerLevel}/nív)
+                          </div>
+                          {useDetermination ? (
+                            <div className="font-mono-code text-zinc-200">
+                              <span className="text-cyan-400">PD:</span> {c.pdInitial} (+{c.pdPerLevel}/nív)
+                            </div>
+                          ) : (
+                            <>
+                              <div className="font-mono-code text-zinc-200">
+                                <span className="text-amber-400">PE:</span> {c.peInitial} (+{c.pePerLevel}/nív)
+                              </div>
+                              <div className="font-mono-code text-zinc-200">
+                                <span className="text-indigo-400">SAN:</span> {c.sanInitial} (+{c.sanPerLevel}/nív)
+                              </div>
+                            </>
+                          )}
+                          <div className="pt-1 text-[10px] text-zinc-400">
+                            <strong className="text-zinc-300">Prof.:</strong>{' '}
+                            {c.proficiencies}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Trilha opcional da classe selecionada */}
+                <div className="space-y-2 pt-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    Trilha de {selectedClassObj.name} (opcional — geralmente escolhida em NEX 10%)
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setTrailName('')}
+                      className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                        trailName === ''
+                          ? 'border-purple-500 bg-purple-600 text-white'
+                          : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700'
+                      }`}
+                    >
+                      Sem trilha ainda
+                    </button>
+                    {selectedClassObj.trails.map((t) => {
+                      const active = trailName === t.name;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setTrailName(t.name)}
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                            active
+                              ? 'border-purple-500 bg-purple-600 text-white'
+                              : 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-700'
+                          }`}
+                        >
+                          <span>{t.name}</span>
+                          <span className="font-mono-code text-[10px] opacity-80">
+                            {t.source}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {selectedTrailAbilities.length > 0 && (
+                    <div className="mt-2 space-y-1.5 rounded-lg border border-purple-500/25 bg-[#141418] p-3 text-xs">
+                      <div className="font-bold text-purple-300">
+                        Habilidades da trilha {trailName}:
+                      </div>
+                      {selectedTrailAbilities.map((ab) => (
+                        <div key={ab.id} className="leading-relaxed text-zinc-300">
+                          <span className="font-bold text-white">{ab.name}: </span>
+                          {ab.description}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </section>
+            </div>
+
+            {/* Rodapé fixo com resumo + botão Criar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 bg-[#121216] px-5 py-3.5">
+              <div className="text-xs text-zinc-400">
+                <strong className="text-white">{name.trim() || 'Novo Agente'}</strong>
+                {' • '}
+                <span>{selectedOriginObj?.name}</span>
+                {' • '}
+                <span className="text-purple-300">
+                  {className}
+                  {trailName ? ` (${trailName})` : ''}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
@@ -490,8 +785,8 @@ export function AgentsHome({
                   Criar Ficha
                 </button>
               </div>
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
       )}
     </div>

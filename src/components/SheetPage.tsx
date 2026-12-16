@@ -633,119 +633,145 @@ export function SheetPage({
             }
           />
 
-          {localSheet.useHorrorRules && (
+          {((localSheet.useDetermination ?? localSheet.useHorrorRules) ||
+            (localSheet.separateLevelAndNex ?? localSheet.useHorrorRules)) && (
             <div className="rounded-lg border border-cyan-500/30 bg-gradient-to-r from-cyan-950/60 via-slate-900 to-purple-950/60 px-3 py-1.5 text-center text-[11px] font-extrabold uppercase tracking-[0.2em] text-cyan-200">
               Sobrevivendo ao Horror
             </div>
           )}
 
           {/* NÍVEL / NEX / PE ou PD por turno / DESLOCAMENTO */}
-          <div className="grid grid-cols-4 gap-2 text-center">
-            {localSheet.useHorrorRules && (
-              <div>
-                <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
-                  Nível
-                </div>
-                <input
-                  type="number"
-                  readOnly={readOnly}
-                  value={localSheet.level}
-                  onChange={(e) =>
-                    updateSheet((p) => ({
-                      ...p,
-                      level: Math.max(1, Number(e.target.value) || 1),
-                    }))
-                  }
-                  className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
-                />
-              </div>
-            )}
-
-            <div>
-              <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
-                NEX (%)
-              </div>
-              <input
-                type="number"
-                readOnly={readOnly}
-                value={localSheet.nex}
-                onChange={(e) =>
-                  updateSheet((p) => ({
-                    ...p,
-                    nex: Math.max(0, Math.min(99, Number(e.target.value) || 0)),
-                  }))
-                }
-                className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
-              />
-            </div>
-
-            <div>
-              <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
-                {localSheet.useHorrorRules ? 'PD/Turno' : 'PE/Rod'}
-              </div>
-              <input
-                type="number"
-                readOnly={readOnly}
-                value={localSheet.pePerTurn}
-                onChange={(e) =>
-                  updateSheet((p) => ({
-                    ...p,
-                    pePerTurn: Math.max(1, Number(e.target.value) || 1),
-                  }))
-                }
-                className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
-              />
-            </div>
-
-            <div className={localSheet.useHorrorRules ? '' : 'col-span-2'}>
-              <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
-                Desloc.
-              </div>
-              <div className="font-mono-code flex items-center justify-center gap-1 rounded border border-zinc-600 bg-zinc-900 py-1.5 text-xs font-bold text-white">
-                <input
-                  type="number"
-                  readOnly={readOnly}
-                  value={localSheet.movementMeters}
-                  onChange={(e) =>
-                    updateSheet((p) => ({
-                      ...p,
-                      movementMeters: Math.max(0, Number(e.target.value) || 0),
-                    }))
-                  }
-                  className="w-7 bg-transparent text-right outline-none"
-                />
-                <span>m / {Math.floor(localSheet.movementMeters / 1.5)}q</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Barras de Recursos */}
-          <div className="space-y-3">
-            {renderResourceBar('Vida', 'hp', 'bg-red-950/70', 'bg-red-700')}
-            {localSheet.useHorrorRules ? (
-              renderResourceBar(
-                'Determinação',
-                'pd',
-                'bg-cyan-950/70',
-                'bg-cyan-600'
-              )
-            ) : (
+          {(() => {
+            const usePD = Boolean(
+              localSheet.useDetermination ?? localSheet.useHorrorRules
+            );
+            const useSepLevel = Boolean(
+              localSheet.separateLevelAndNex ?? localSheet.useHorrorRules
+            );
+            return (
               <>
-                {renderResourceBar(
-                  'Pontos de Esforço',
+                <div className="grid grid-cols-4 gap-2 text-center">
+                  {useSepLevel && (
+                    <div>
+                      <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
+                        Nível
+                      </div>
+                      <input
+                        type="number"
+                        readOnly={readOnly}
+                        value={localSheet.level}
+                        onChange={(e) =>
+                          updateSheet((p) => ({
+                            ...p,
+                            level: Math.max(1, Number(e.target.value) || 1),
+                          }))
+                        }
+                        className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
+                      NEX (%)
+                    </div>
+                    <input
+                      type="number"
+                      readOnly={readOnly}
+                      value={localSheet.nex}
+                      onChange={(e) =>
+                        updateSheet((p) => ({
+                          ...p,
+                          nex: Math.max(
+                            0,
+                            Math.min(99, Number(e.target.value) || 0)
+                          ),
+                        }))
+                      }
+                      className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
+                      {usePD ? 'PD/Turno' : 'PE/Rod'}
+                    </div>
+                    <input
+                      type="number"
+                      readOnly={readOnly}
+                      value={localSheet.pePerTurn}
+                      onChange={(e) =>
+                        updateSheet((p) => ({
+                          ...p,
+                          pePerTurn: Math.max(1, Number(e.target.value) || 1),
+                        }))
+                      }
+                      className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
+                    />
+                  </div>
+
+                  <div className={useSepLevel ? '' : 'col-span-2'}>
+                    <div className="mb-1 text-[10px] font-bold uppercase text-zinc-400">
+                      Desloc.
+                    </div>
+                    <div className="font-mono-code flex items-center justify-center gap-1 rounded border border-zinc-600 bg-zinc-900 py-1.5 text-xs font-bold text-white">
+                      <input
+                        type="number"
+                        readOnly={readOnly}
+                        value={localSheet.movementMeters}
+                        onChange={(e) =>
+                          updateSheet((p) => ({
+                            ...p,
+                            movementMeters: Math.max(
+                              0,
+                              Number(e.target.value) || 0
+                            ),
+                          }))
+                        }
+                        className="w-7 bg-transparent text-right outline-none"
+                      />
+                      <span>
+                        m / {Math.floor(localSheet.movementMeters / 1.5)}q
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Barras de Recursos */}
+                <div className="space-y-3">
+                  {renderResourceBar(
+                    'Vida',
+                    'hp',
+                    'bg-red-950/70',
+                    'bg-red-700'
+                  )}
+                  {usePD ? (
+                    renderResourceBar(
+                      'Determinação',
+                      'pd',
+                      'bg-cyan-950/70',
+                      'bg-cyan-600'
+                    )
+                  ) : (
+                    <>
+                      {renderResourceBar(
+                        'Pontos de Esforço',
                   'pe',
                   'bg-amber-950/70',
                   'bg-amber-600'
                 )}
-                {renderResourceBar(
-                  'Sanidade',
-                  'san',
-                  'bg-indigo-950/70',
-                  'bg-indigo-600'
-                )}
-              </>
-            )}
-          </div>
+                  {renderResourceBar(
+                    'Sanidade',
+                    'san',
+                    'bg-indigo-950/70',
+                    'bg-indigo-600'
+                  )}
+                </>
+              )}
+            </div>
+          </>
+            );
+          })()}
 
           {/* DEFESA / BLOQUEIO / ESQUIVA */}
           <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-[#17171c] p-3">
@@ -2198,26 +2224,54 @@ export function SheetPage({
                 />
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
-                <div>
-                  <div className="font-bold text-white">
-                    Regra Sobrevivendo ao Horror
+              <div className="space-y-2">
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
+                  <div>
+                    <div className="font-bold text-white">
+                      Usar PD no lugar de Sanidade + PE
+                    </div>
+                    <div className="text-[11px] text-zinc-400">
+                      Substitui as barras de PE e Sanidade por Pontos de Determinação (PD).
+                    </div>
                   </div>
-                  <div className="text-[11px] text-zinc-400">
-                    Usa Nível + Pontos de Determinação (PD) no lugar de PE/SAN.
+                  <input
+                    type="checkbox"
+                    checked={Boolean(
+                      localSheet.useDetermination ?? localSheet.useHorrorRules
+                    )}
+                    onChange={(e) =>
+                      updateSheet((p) => ({
+                        ...p,
+                        useDetermination: e.target.checked,
+                      }))
+                    }
+                    className="h-4 w-4 shrink-0 accent-purple-500"
+                  />
+                </label>
+
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
+                  <div>
+                    <div className="font-bold text-white">
+                      Usar Nível e NEX separados
+                    </div>
+                    <div className="text-[11px] text-zinc-400">
+                      Exibe o campo de Nível separado do percentual de NEX na ficha.
+                    </div>
                   </div>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={localSheet.useHorrorRules}
-                  onChange={(e) =>
-                    updateSheet((p) => ({
-                      ...p,
-                      useHorrorRules: e.target.checked,
-                    }))
-                  }
-                  className="h-4 w-4 accent-purple-500"
-                />
+                  <input
+                    type="checkbox"
+                    checked={Boolean(
+                      localSheet.separateLevelAndNex ?? localSheet.useHorrorRules
+                    )}
+                    onChange={(e) =>
+                      updateSheet((p) => ({
+                        ...p,
+                        separateLevelAndNex: e.target.checked,
+                      }))
+                    }
+                    className="h-4 w-4 shrink-0 accent-purple-500"
+                  />
+                </label>
               </div>
 
               <div className="grid grid-cols-2 gap-3">

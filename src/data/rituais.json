@@ -19,7 +19,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p134-1935.png",
-    "source": "OPpg134"
+    "source": "OPp134"
   },
   {
     "id": "alterar-memoria-op",
@@ -41,7 +41,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p134-1939.png",
-    "source": "OPpg134"
+    "source": "OPp134"
   },
   {
     "id": "amaldicoar-arma-op",
@@ -66,7 +66,7 @@
     "discenteRoll": "2d6",
     "verdadeiroRoll": "4d6",
     "symbolUrl": "/symbols/sym-op-p134-1951.png",
-    "source": "OPpg134"
+    "source": "OPp134"
   },
   {
     "id": "amaldicoar-tecnologia-op",
@@ -88,7 +88,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p134-1943.png",
-    "source": "OPpg134"
+    "source": "OPp134"
   },
   {
     "id": "apagar-as-luzes-sah",
@@ -110,7 +110,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p51-515.png",
-    "source": "SaHpg51"
+    "source": "SaHp51"
   },
   {
     "id": "aprimorar-fisico-op",
@@ -132,7 +132,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p135-1986.png",
-    "source": "OPpg135"
+    "source": "OPp135"
   },
   {
     "id": "aprimorar-mente-op",
@@ -154,7 +154,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p135-1990.png",
-    "source": "OPpg135"
+    "source": "OPp135"
   },
   {
     "id": "arma-atroz-op",
@@ -176,7 +176,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p135-1994.png",
-    "source": "OPpg135"
+    "source": "OPp135"
   },
   {
     "id": "armadura-de-sangue-op",
@@ -198,7 +198,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p135-1998.png",
-    "source": "OPpg135"
+    "source": "OPp135"
   },
   {
     "id": "aurora-da-verdade-sah",
@@ -220,7 +220,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p54-629.png",
-    "source": "SaHpg54"
+    "source": "SaHp54"
   },
   {
     "id": "backup-as04",
@@ -242,7 +242,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": "6d6",
     "symbolUrl": null,
-    "source": "AS04pg68"
+    "source": "AS04p68"
   },
   {
     "id": "canalizar-o-medo-op",
@@ -264,7 +264,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p135-2002.png",
-    "source": "OPpg135"
+    "source": "OPp135"
   },
   {
     "id": "capturar-momento-as02",
@@ -286,7 +286,7 @@
     "discenteRoll": "4d8",
     "verdadeiroRoll": "8d8",
     "symbolUrl": null,
-    "source": "AS02pg66"
+    "source": "AS02p66"
   },
   {
     "id": "capturar-o-coracao-op",
@@ -308,7 +308,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p135-2006.png",
-    "source": "OPpg135"
+    "source": "OPp135"
   },
   {
     "id": "chamas-do-caos-op",
@@ -330,7 +330,7 @@
     "discenteRoll": "4d6",
     "verdadeiroRoll": "8d6",
     "symbolUrl": "/symbols/sym-op-p136-2030.png",
-    "source": "OPpg136"
+    "source": "OPp136"
   },
   {
     "id": "cicatrizacao-op",
@@ -352,7 +352,7 @@
     "discenteRoll": "5d8+5",
     "verdadeiroRoll": "7d8+7",
     "symbolUrl": "/symbols/sym-op-p136-2034.png",
-    "source": "OPpg136"
+    "source": "OPp136"
   },
   {
     "id": "cineraria-op",
@@ -374,7 +374,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p136-2038.png",
-    "source": "OPpg136"
+    "source": "OPp136"
   },
   {
     "id": "coincidencia-forcada-op",
@@ -396,7 +396,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p136-2042.png",
-    "source": "OPpg136"
+    "source": "OPp136"
   },
   {
     "id": "compreensao-paranormal-op",
@@ -418,7 +418,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p136-2046.png",
-    "source": "OPpg136"
+    "source": "OPp136"
   },
   {
     "id": "conhecendo-o-medo-op",
@@ -440,7 +440,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p137-2067.png",
-    "source": "OPpg137"
+    "source": "OPp137"
   },
   {
     "id": "conhecimento-as01",
@@ -463,7 +463,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": null,
-    "source": "AS01pg48"
+    "source": "AS01p48"
   },
   {
     "id": "consumir-manancial-op",
@@ -485,7 +485,7 @@
     "discenteRoll": "6d6",
     "verdadeiroRoll": "3d6",
     "symbolUrl": "/symbols/sym-op-p137-2071.png",
-    "source": "OPpg137"
+    "source": "OPp137"
   },
   {
     "id": "contato-paranormal-op",
@@ -507,7 +507,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p137-2075.png",
-    "source": "OPpg137"
+    "source": "OPp137"
   },
   {
     "id": "contencao-fantasmagorica-op",
@@ -529,7 +529,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": "2d6+2",
     "symbolUrl": "/symbols/sym-op-p137-2079.png",
-    "source": "OPpg137"
+    "source": "OPp137"
   },
   {
     "id": "controle-mental-op",
@@ -551,7 +551,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p138-2113.png",
-    "source": "OPpg138"
+    "source": "OPp138"
   },
   {
     "id": "convocar-o-algoz-op",
@@ -573,7 +573,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p138-2105.png",
-    "source": "OPpg138"
+    "source": "OPp138"
   },
   {
     "id": "convocacao-instantanea-op",
@@ -595,7 +595,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p138-2101.png",
-    "source": "OPpg138"
+    "source": "OPp138"
   },
   {
     "id": "corpo-adaptado-op",
@@ -617,7 +617,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p138-2109.png",
-    "source": "OPpg138"
+    "source": "OPp138"
   },
   {
     "id": "decadencia-op",
@@ -639,7 +639,7 @@
     "discenteRoll": "3d8+3",
     "verdadeiroRoll": "8d8+8",
     "symbolUrl": "/symbols/sym-op-p139-2135.png",
-    "source": "OPpg139"
+    "source": "OPp139"
   },
   {
     "id": "definhar-op",
@@ -661,7 +661,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p139-2139.png",
-    "source": "OPpg139"
+    "source": "OPp139"
   },
   {
     "id": "deflagracao-de-energia-op",
@@ -683,7 +683,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p139-2143.png",
-    "source": "OPpg139"
+    "source": "OPp139"
   },
   {
     "id": "desacelerar-impacto-op",
@@ -705,7 +705,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p139-2147.png",
-    "source": "OPpg139"
+    "source": "OPp139"
   },
   {
     "id": "descarnar-op",
@@ -727,7 +727,7 @@
     "discenteRoll": "10d8",
     "verdadeiroRoll": "4d8",
     "symbolUrl": "/symbols/sym-op-p139-2151.png",
-    "source": "OPpg139"
+    "source": "OPp139"
   },
   {
     "id": "desfazer-sinapses-sah",
@@ -749,7 +749,7 @@
     "discenteRoll": "3d6+3",
     "verdadeiroRoll": "8d6+8",
     "symbolUrl": "/symbols/sym-sah-p54-616.png",
-    "source": "SaHpg54"
+    "source": "SaHp54"
   },
   {
     "id": "deteccao-de-ameacas-op",
@@ -771,7 +771,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p140-2174.png",
-    "source": "OPpg140"
+    "source": "OPp140"
   },
   {
     "id": "dissipar-ritual-op",
@@ -793,7 +793,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p140-2178.png",
-    "source": "OPpg140"
+    "source": "OPp140"
   },
   {
     "id": "dissonancia-acustica-op",
@@ -815,7 +815,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p140-2182.png",
-    "source": "OPpg140"
+    "source": "OPp140"
   },
   {
     "id": "distorcer-aparencia-op",
@@ -837,7 +837,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p140-2190.png",
-    "source": "OPpg140"
+    "source": "OPp140"
   },
   {
     "id": "distorcao-temporal-op",
@@ -859,7 +859,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p140-2186.png",
-    "source": "OPpg140"
+    "source": "OPp140"
   },
   {
     "id": "eco-espiral-op",
@@ -881,7 +881,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p141-2212.png",
-    "source": "OPpg141"
+    "source": "OPp141"
   },
   {
     "id": "eletrocussao-op",
@@ -903,7 +903,7 @@
     "discenteRoll": "6d6",
     "verdadeiroRoll": "8d6",
     "symbolUrl": "/symbols/sym-op-p141-2216.png",
-    "source": "OPpg141"
+    "source": "OPp141"
   },
   {
     "id": "embaralhar-op",
@@ -925,7 +925,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p141-2220.png",
-    "source": "OPpg141"
+    "source": "OPp141"
   },
   {
     "id": "enfeiticar-op",
@@ -947,7 +947,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p141-2224.png",
-    "source": "OPpg141"
+    "source": "OPp141"
   },
   {
     "id": "esconder-dos-olhos-op",
@@ -969,7 +969,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p142-2245.png",
-    "source": "OPpg142"
+    "source": "OPp142"
   },
   {
     "id": "esfolar-sah",
@@ -991,7 +991,7 @@
     "discenteRoll": "5d4+5",
     "verdadeiroRoll": "10d4+10",
     "symbolUrl": "/symbols/sym-sah-p49-426.png",
-    "source": "SaHpg49"
+    "source": "SaHp49"
   },
   {
     "id": "espirais-da-perdicao-op",
@@ -1006,14 +1006,14 @@
     "target": "1 ser",
     "duration": "cena",
     "resistance": "",
-    "description": "Espirais surgem no corpo do alvo, tornando seus movimentos lentos. O alvo sofre –O em testes de ataque.",
+    "description": "Espirais surgem no corpo do alvo, tornando seus movimentos lentos. O alvo sofre -1d20 em testes de ataque.",
     "discente": "Discente (+2 PE): muda a penalidade para –OO. Requer 2º círculo.",
     "verdadeiro": "Verdadeiro (+8 PE): muda a penalidade para –OO. e o alvo para “seres escolhidos”. Requer 3º círculo.",
     "normalRoll": null,
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p142-2249.png",
-    "source": "OPpg142"
+    "source": "OPp142"
   },
   {
     "id": "expandido-as01",
@@ -1029,14 +1029,14 @@
     "target": "até 10 pessoas",
     "duration": "permanente",
     "resistance": "S Balístico, impacto e perfuração 5,",
-    "description": "Criado por Agatha Volkomenn, este ritual é uma versão avançada de Passagem de Conhecimento, capaz de afetar várias pessoas ao mesmo tempo. Ele só pode ser aprendido por personagens capazes de con jurar Passagem de Conhecimento. Este ritual afeta de duas a dez pessoas, sempre em número par. Os alvos devem ser separados em dois grupos, sendo um deles o grupo principal. Cada alvo do grupo principal se sente submerso em um oceano infinito e, banhado pelo fluxo do Outro Lado, deve escolher um alvo do outro grupo. Entretanto, essa escolha nunca é simples, premeditada ou aleatória. As consciências deverão navegar através de suas intenções até alcançar o corpo adequado (veja o quadro Os Passos da Passagem, na p. 51). Quando a escolha enfim é feita, as consciências trocam de corpos. Ao contrário da versão normal deste ritual, os personagens assumem os atributos e habilidades do corpo novo. Como parte da conjuração deste ritual, os corpos de um dos grupos podem ficar presos em caixões, num estado transitó rio, enquanto os corpos do outro grupo ficam livres no mundo. Os caixões não podem ser abertos antes de 1d6+1 dias, e só podem ser abertos por quem parti cipou do ritual. Se um caixão for aberto enquanto o corpo estiver nesse estado transitório, o corpo se transforma em um anulado (veja a p. 52). O cérebro humano não consegue suportar a transferência completa, por isso bloqueia as memórias da consciência original, que retornam lentamente. Além disso, quando um personagem fica emocionalmente instável, pode perder o controle para as intenções do corpo invadido por alguns momentos. Em termos de regras, sempre que o personagem ficar enlouquecendo, insano ou perturbado, deve rolar 1d4; em um resultado 1, perde o controle para as intenções do corpo invadido por 1d4 rodadas. A única maneira de se voltar ao corpo original é refazer este ritual presen cialmente. Se sua consciência morrer enquanto está no corpo trocado, estará permanentemente morta, assim como se estivesse em seu próprio corpo. OS PASSOS DA PASSAGEM Como visto em Hexatombe, a transferência de consciência entre os corpos precisa seguir os passos exigidos pelo Outro Lado. Escolhas devem ser feitas a partir de intenções. Passo 1. Os personagens cujos corpos serão invadidos precisam ser criados. Em seguida, palavras-chave associadas a cada personagem devem ser escritas pelo mestre e mantidas em segredo (recomenda-se de 5 a 10 palavras para cada um). Passo 2. Os jogadores devem ser apresentados a todos os personagens e cada um deve escolher em segredo para qual será feita sua transferência de consciência. Passo 3. Todos os jogadores devem revelar ao mesmo tempo os personagens escolhidos. É interessante fazer esse passo escrevendo suas escolhas em papéis ou celulares para que a revelação simultânea seja mais dramática. Passo 4. Se mais de um jogador escolher o mesmo personagem, as palavras-chave entram em jogo. Revezando em turnos, cada jogador deverá falar uma palavra que acredita estar associada ao personagem. Aquele que acertar uma das palavras-chave primeiro estabelece a conexão e os demais jogadores precisam escolher outros corpos. Veja as palavras-chave dos personagens de Hexatombe como exemplo: Aguiar. Lei, aprendiz, órfão, herança, caçada, tradição, disfarce. Dalmo. Família, luta, doença, pai, filha, fúria, amor. Kemi. Mercenária, ambição, solitária, vingança, ganância, trauma, dinheiro. Jae-Yoon. Vaidade, silêncio, decepção, segredo, orgulho, vergonha. Labirinto. Perdido, esquecimento, caminhos, sino, beco, vazio, impossível. Quando a Passagem de Conhecimento é usada, o Outro Lado pode criar um… O corpo abandonado por tempo demais se torna a manifestação física do fracasso e da incompletude, uma criatura de Sangue que personifica o horror de um ser que nunca chegou a existir plenamente. Des crito como uma amál gama errante de carne, órgãos e memórias, ele não possui vida, consciência ou alma, existindo apenas como um \"quase ser\" em constante estado de formação e agonia. Sua aparência é a de um humanoide retorcido e visceral, com uma textura gosmenta e pegajosa que parece lutar contra a própria gravidade para manter uma forma minimamente reconhecível. O pescoço longo e aparente mente quebrado sustenta uma cabeça que repousa sobre o torso, enquanto braços desproporcionalmente esticados terminam em garras afiadas e letais. A instabilidade da criatura é visível através de lapsos de existência, mani festados como raios vermelhos que percor rem seu corpo instável, sinalizando uma falha na Membrana ao tentar se ancorar na realidade. O comportamento do anulado é instintivo e feroz. Ele ataca com uma agressividade desesperada, movido pela necessidade de absorver tecidos, ossos e órgãos de suas vítimas para preencher as lacu nas de sua própria natureza incompleta. Anulado SANGUE CONHECIMENTO VD 100 CRIATURA  MÉDIO PRESENÇA PERTURBADORA DT 20  4d6 mental  NEX 45% é imune SENTIDOS Percepção O+10 Iniciativa 2O+10, Visão no escuro DEFESA 25 Fortitude 3O+10 Reflexos 2O+5 Vontade O+10 PV 190 | Machucado 95 Conhecimento e Sangue 10 VULNERABILIDADES Morte DESLOCAMENTO 9m | 6 AGI 2 INT VIG 1 3 FOR PRE 3 1 CORPO OSCILANTE Na primeira vez que um ser olhar diretamente para o anulado, sofre 2d6 pontos de dano mental. Em termos de regras, qualquer personagem que faça uma ação que tenha como alvo o anulado terá olhado diretamente para ele. Um personagem que descreva estar agindo contra o anulado sem olhar diretamente para ele não sofre este efeito, mas sofre –O em seus testes. GOLPES ANULADOS O anulado pode distribuir seus ataques em até três alvos diferentes. QUERO O SEU CORPO Se um ser atacar e errar o anulado, deve fazer um teste de Reflexos (DT 25). Se falhar, fica agarrado pelo anulado. Se o anulado começar seu turno agarrando um ser, começa a sugar os órgãos dele para completar seu próprio corpo mal formado. O ser sofre 4d10 pontos de dano de Sangue e o anulado recupera uma quantidade de PV igual a metade do dano sofrido. AÇÕES PADRÃO  AGREDIR BRAÇOS GROTESCOS Corpo a corpo x2 Teste 3O+15 Dano 1d8+10 impacto MORDIDA ASQUEROSA Corpo a corpo Teste 3O+15 Dano 1d10+10 Sangue",
+    "description": "Criado por Agatha Volkomenn, este ritual é uma versão avançada de Passagem de Conhecimento, capaz de afetar várias pessoas ao mesmo tempo. Ele só pode ser aprendido por personagens capazes de con jurar Passagem de Conhecimento. Este ritual afeta de duas a dez pessoas, sempre em número par. Os alvos devem ser separados em dois grupos, sendo um deles o grupo principal. Cada alvo do grupo principal se sente submerso em um oceano infinito e, banhado pelo fluxo do Outro Lado, deve escolher um alvo do outro grupo. Entretanto, essa escolha nunca é simples, premeditada ou aleatória. As consciências deverão navegar através de suas intenções até alcançar o corpo adequado (veja o quadro Os Passos da Passagem, na p. 51). Quando a escolha enfim é feita, as consciências trocam de corpos. Ao contrário da versão normal deste ritual, os personagens assumem os atributos e habilidades do corpo novo. Como parte da conjuração deste ritual, os corpos de um dos grupos podem ficar presos em caixões, num estado transitó rio, enquanto os corpos do outro grupo ficam livres no mundo. Os caixões não podem ser abertos antes de 1d6+1 dias, e só podem ser abertos por quem parti cipou do ritual. Se um caixão for aberto enquanto o corpo estiver nesse estado transitório, o corpo se transforma em um anulado (veja a p. 52). O cérebro humano não consegue suportar a transferência completa, por isso bloqueia as memórias da consciência original, que retornam lentamente. Além disso, quando um personagem fica emocionalmente instável, pode perder o controle para as intenções do corpo invadido por alguns momentos. Em termos de regras, sempre que o personagem ficar enlouquecendo, insano ou perturbado, deve rolar 1d4; em um resultado 1, perde o controle para as intenções do corpo invadido por 1d4 rodadas. A única maneira de se voltar ao corpo original é refazer este ritual presen cialmente. Se sua consciência morrer enquanto está no corpo trocado, estará permanentemente morta, assim como se estivesse em seu próprio corpo. OS PASSOS DA PASSAGEM Como visto em Hexatombe, a transferência de consciência entre os corpos precisa seguir os passos exigidos pelo Outro Lado. Escolhas devem ser feitas a partir de intenções. Passo 1. Os personagens cujos corpos serão invadidos precisam ser criados. Em seguida, palavras-chave associadas a cada personagem devem ser escritas pelo mestre e mantidas em segredo (recomenda-se de 5 a 10 palavras para cada um). Passo 2. Os jogadores devem ser apresentados a todos os personagens e cada um deve escolher em segredo para qual será feita sua transferência de consciência. Passo 3. Todos os jogadores devem revelar ao mesmo tempo os personagens escolhidos. É interessante fazer esse passo escrevendo suas escolhas em papéis ou celulares para que a revelação simultânea seja mais dramática. Passo 4. Se mais de um jogador escolher o mesmo personagem, as palavras-chave entram em jogo. Revezando em turnos, cada jogador deverá falar uma palavra que acredita estar associada ao personagem. Aquele que acertar uma das palavras-chave primeiro estabelece a conexão e os demais jogadores precisam escolher outros corpos. Veja as palavras-chave dos personagens de Hexatombe como exemplo: Aguiar. Lei, aprendiz, órfão, herança, caçada, tradição, disfarce. Dalmo. Família, luta, doença, pai, filha, fúria, amor. Kemi. Mercenária, ambição, solitária, vingança, ganância, trauma, dinheiro. Jae-Yoon. Vaidade, silêncio, decepção, segredo, orgulho, vergonha. Labirinto. Perdido, esquecimento, caminhos, sino, beco, vazio, impossível. Quando a Passagem de Conhecimento é usada, o Outro Lado pode criar um… O corpo abandonado por tempo demais se torna a manifestação física do fracasso e da incompletude, uma criatura de Sangue que personifica o horror de um ser que nunca chegou a existir plenamente. Des crito como uma amál gama errante de carne, órgãos e memórias, ele não possui vida, consciência ou alma, existindo apenas como um \"quase ser\" em constante estado de formação e agonia. Sua aparência é a de um humanoide retorcido e visceral, com uma textura gosmenta e pegajosa que parece lutar contra a própria gravidade para manter uma forma minimamente reconhecível. O pescoço longo e aparente mente quebrado sustenta uma cabeça que repousa sobre o torso, enquanto braços desproporcionalmente esticados terminam em garras afiadas e letais. A instabilidade da criatura é visível através de lapsos de existência, mani festados como raios vermelhos que percor rem seu corpo instável, sinalizando uma falha na Membrana ao tentar se ancorar na realidade. O comportamento do anulado é instintivo e feroz. Ele ataca com uma agressividade desesperada, movido pela necessidade de absorver tecidos, ossos e órgãos de suas vítimas para preencher as lacu nas de sua própria natureza incompleta. Anulado SANGUE CONHECIMENTO VD 100 CRIATURA • MÉDIO PRESENÇA PERTURBADORA DT 20 • 4d6 mental • NEX 45% é imune SENTIDOS Percepção 1d20+10 Iniciativa 2d20+10, Visão no escuro DEFESA 25 Fortitude 3d20+10 Reflexos 2d20+5 Vontade 1d20+10 PV 190 | Machucado 95 Conhecimento e Sangue 10 VULNERABILIDADES Morte DESLOCAMENTO 9m | 6• AGI 2 INT VIG 1 3 FOR PRE 3 1 CORPO OSCILANTE Na primeira vez que um ser olhar diretamente para o anulado, sofre 2d6 pontos de dano mental. Em termos de regras, qualquer personagem que faça uma ação que tenha como alvo o anulado terá olhado diretamente para ele. Um personagem que descreva estar agindo contra o anulado sem olhar diretamente para ele não sofre este efeito, mas sofre -1d20 em seus testes. GOLPES ANULADOS O anulado pode distribuir seus ataques em até três alvos diferentes. QUERO O SEU CORPO Se um ser atacar e errar o anulado, deve fazer um teste de Reflexos (DT 25). Se falhar, fica agarrado pelo anulado. Se o anulado começar seu turno agarrando um ser, começa a sugar os órgãos dele para completar seu próprio corpo mal formado. O ser sofre 4d10 pontos de dano de Sangue e o anulado recupera uma quantidade de PV igual a metade do dano sofrido. AÇÕES PADRÃO • AGREDIR BRAÇOS GROTESCOS Corpo a corpo x2 Teste 3d20+15 Dano 1d8+10 impacto MORDIDA ASQUEROSA Corpo a corpo Teste 3d20+15 Dano 1d10+10 Sangue",
     "discente": "",
     "verdadeiro": "",
     "normalRoll": "1d6+1",
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-as01-p50-752.png",
-    "source": "AS01pg50"
+    "source": "AS01p50"
   },
   {
     "id": "fedor-putrido-sah",
@@ -1051,14 +1051,14 @@
     "target": "você",
     "duration": "sustentada",
     "resistance": "s.",
-    "description": "Por mais assustadora que seja a morte, você sabe que a melhor maneira de lidar com ela é aceitando o que ela tem a oferecer. Ao conjurar este ritual, você cobre o seu corpo com o fedor da Morte, parando suas funções biológicas e passando a cheirar como um cadáver apodrecendo. Seu coração para de bater, seus pulmões deixam de inflar, seu sangue cessa de fluir. Tudo fica, temporariamente, sendo sustentado pelo Lodo da Morte. Nesse estado, qualquer animal se afasta de você instintiva mente, como se você fosse uma fonte de doenças pútridas, e você sofre –3O em Diplomacia. Além disso, você recebe +5 em Furtividade, por se parecer com um corpo qualquer no cenário, e +10 em testes de Enganação para se fingir de morto. Em uma cena de furtividade (p. 92), enquanto você ficar parado, sua visibilidade é considerada 1 ponto menor. Na prática, você não está morto nem é um morto-vivo, não está imune a doenças ou outros efeitos biológicos, ainda precisa dormir etc. Ter seu corpo sustentado pelo Lodo é terrível; para cada rodada em que mantêm esse ritual, você sofre 1d4 pontos de dano de Morte que ignora",
+    "description": "Por mais assustadora que seja a morte, você sabe que a melhor maneira de lidar com ela é aceitando o que ela tem a oferecer. Ao conjurar este ritual, você cobre o seu corpo com o fedor da Morte, parando suas funções biológicas e passando a cheirar como um cadáver apodrecendo. Seu coração para de bater, seus pulmões deixam de inflar, seu sangue cessa de fluir. Tudo fica, temporariamente, sendo sustentado pelo Lodo da Morte. Nesse estado, qualquer animal se afasta de você instintiva mente, como se você fosse uma fonte de doenças pútridas, e você sofre -3d20 em Diplomacia. Além disso, você recebe +5 em Furtividade, por se parecer com um corpo qualquer no cenário, e +10 em testes de Enganação para se fingir de morto. Em uma cena de furtividade (p. 92), enquanto você ficar parado, sua visibilidade é considerada 1 ponto menor. Na prática, você não está morto nem é um morto-vivo, não está imune a doenças ou outros efeitos biológicos, ainda precisa dormir etc. Ter seu corpo sustentado pelo Lodo é terrível; para cada rodada em que mantêm esse ritual, você sofre 1d4 pontos de dano de Morte que ignora",
     "discente": "Discente (+4 PE): muda o alcance para toque e o alvo para 1 ser voluntário.",
     "verdadeiro": "Verdadeiro (+9 PE): muda o alcance para curto e o alvo para até 5 seres voluntários. Requer afinidade.",
     "normalRoll": "1d4",
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p53-577.png",
-    "source": "SaHpg53"
+    "source": "SaHp53"
   },
   {
     "id": "ferver-sangue-op",
@@ -1080,7 +1080,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p142-2253.png",
-    "source": "OPpg142"
+    "source": "OPp142"
   },
   {
     "id": "fim-inevitavel-op",
@@ -1102,7 +1102,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p142-2257.png",
-    "source": "OPpg142"
+    "source": "OPp142"
   },
   {
     "id": "flagelo-de-sangue-op",
@@ -1124,7 +1124,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p143-2278.png",
-    "source": "OPpg143"
+    "source": "OPp143"
   },
   {
     "id": "forma-monstruosa-op",
@@ -1146,7 +1146,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p143-2282.png",
-    "source": "OPpg143"
+    "source": "OPp143"
   },
   {
     "id": "fortalecimento-sensorial-op",
@@ -1161,14 +1161,14 @@
     "target": "você",
     "duration": "cena",
     "resistance": "",
-    "description": "Você potencializa seus sentidos, recebendo +O em Investigação, Luta, Percepção e Pontaria.",
-    "discente": "Discente (+2 PE): além do normal, seus inimigos sofrem –O em testes de ataque contra você. Requer 2º círculo.",
+    "description": "Você potencializa seus sentidos, recebendo +1d20 em Investigação, Luta, Percepção e Pontaria.",
+    "discente": "Discente (+2 PE): além do normal, seus inimigos sofrem -1d20 em testes de ataque contra você. Requer 2º círculo.",
     "verdadeiro": "Verdadeiro (+5 PE): além do normal, você apura seus sentidos para perceber perigo. Você fica imune às condições surpreendido e desprevenido e recebe +10 em Defesa e Reflexos. Requer 4º círculo e afinidade.",
     "normalRoll": null,
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p143-2286.png",
-    "source": "OPpg143"
+    "source": "OPp143"
   },
   {
     "id": "hemofagia-op",
@@ -1190,7 +1190,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": "4d6",
     "symbolUrl": "/symbols/sym-op-p143-2290.png",
-    "source": "OPpg143"
+    "source": "OPp143"
   },
   {
     "id": "hesitacao-forcada-as06",
@@ -1212,7 +1212,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": null,
-    "source": "AS06pg72"
+    "source": "AS06p72"
   },
   {
     "id": "inexistir-op",
@@ -1234,7 +1234,7 @@
     "discenteRoll": "15d12+15",
     "verdadeiroRoll": "20d12+20",
     "symbolUrl": "/symbols/sym-op-p144-2309.png",
-    "source": "OPpg144"
+    "source": "OPp144"
   },
   {
     "id": "invadir-mente-op",
@@ -1256,7 +1256,7 @@
     "discenteRoll": "10d6",
     "verdadeiroRoll": "10d6",
     "symbolUrl": "/symbols/sym-op-p144-2317.png",
-    "source": "OPpg144"
+    "source": "OPp144"
   },
   {
     "id": "involucro-de-carne-op",
@@ -1278,7 +1278,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p144-2313.png",
-    "source": "OPpg144"
+    "source": "OPp144"
   },
   {
     "id": "labirinto-mental-as02",
@@ -1300,7 +1300,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": null,
-    "source": "AS02pg66"
+    "source": "AS02p66"
   },
   {
     "id": "localizacao-op",
@@ -1322,7 +1322,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p145-2341.png",
-    "source": "OPpg145"
+    "source": "OPp145"
   },
   {
     "id": "luz-op",
@@ -1339,12 +1339,12 @@
     "resistance": "",
     "description": "Resistência: Vontade anula (veja texto) O alvo emite luz de cores alternadas e brilhantes (mas não produz calor) em uma área com 9m de raio. O objeto pode ser guardado (em um bolso, por exemplo) para interromper a luz, que voltará a funcionar caso o objeto seja revelado. Se o alvo for um objeto em posse de uma pessoa involuntária, ela tem direito a um teste de Vontade para anular o efeito.",
     "discente": "Discente (+2 PE): muda o alcance para longo e o efeito para 4 esferas brilhantes. Cria esferas flutuan tes de pura luz com 10cm de diâmetro, que você pode posicionar onde quiser dentro do alcance. Você pode enviar uma esfera à frente, outra para trás, outra para cima e manter uma perto de você, por exemplo. Uma vez por rodada, você pode mover as esferas com uma ação livre. Cada esfera ilumina uma área de 6m de raio, mas não produz calor. Se uma esfera ocupar o espaço de um ser, ele fica ofuscada e sua silhueta pode ser vista claramente (ela não recebe camuflagem por escuridão ou invisibilidade). Requer 2º círculo.",
-    "verdadeiro": "Verdadeiro (+5 PE): a luz é cálida como a do sol. Dentro da área seus aliados recebem +O em testes de Vontade, e seus inimigos ficam ofuscados. Requer 3º círculo.",
+    "verdadeiro": "Verdadeiro (+5 PE): a luz é cálida como a do sol. Dentro da área seus aliados recebem +1d20 em testes de Vontade, e seus inimigos ficam ofuscados. Requer 3º círculo.",
     "normalRoll": null,
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p145-2345.png",
-    "source": "OPpg145"
+    "source": "OPp145"
   },
   {
     "id": "lamina-do-medo-op",
@@ -1366,7 +1366,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p145-2337.png",
-    "source": "OPpg145"
+    "source": "OPp145"
   },
   {
     "id": "lingua-morta-sah",
@@ -1388,7 +1388,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p52-554.png",
-    "source": "SaHpg52"
+    "source": "SaHp52"
   },
   {
     "id": "martirio-de-sangue-sah",
@@ -1403,14 +1403,14 @@
     "target": "você",
     "duration": "veja texto",
     "resistance": "",
-    "description": "Você faz o sacrifício supremo e se entrega ao Sangue, sendo de vorado em uma monstruosidade bestial por completo. Você fica mais forte, rápido e resistente, em troca de uma mente nublada pela raiva e uma aparência animalesca, sentindo os músculos rasgando, os ossos ficando protuberantes e a sua pele endu recendo em uma estrutura de couro rubro. Você recebe faro, visão no escuro, cura acelerada 10, +10 em testes de ataque e rolagens de dano corpo a corpo e na Defesa, 30 PV temporários e seus ataques desarmados causam 1 dado de dano adicional e são considerados letais (sendo de corte, impacto ou perfuração à sua escolha no momento em que atacar). Após invocar o ritual, você não pode fazer mais fazer ações que demandem foco e concentração (como conjurar um ritual). Além disso, devido a sua aparência e estado violento, você sofre –3O em testes de perícias para interação social, como Diplomacia e Enganação. Diferente de outros rituais, este não possui fim. A cada rodada, você sente um pedaço da sua mente sendo devorado. Todas as suas memórias, pensamentos e existência sendo mastigados e consumidos pela intensidade do Sangue. As palavras fazem cada vez menos sentido, assim como falar e compreender os outros se torna cada vez mais impossível no meio da tormenta dos sentimentos. Suas emoções se convertem em um oceano de Sangue, tudo é tão intenso, todo toque é dor extrema, todo ataque é euforia, todo movimento é adrenalina… e finalmente, quando a cena em que conjurou o ritual acaba, o mínimo controle que você tinha de suas ações também se vai e você se torna, permanentemente, uma criatura de Sangue, sacrificando seu personagem para o Outro Lado e o perdendo para sempre.",
+    "description": "Você faz o sacrifício supremo e se entrega ao Sangue, sendo de vorado em uma monstruosidade bestial por completo. Você fica mais forte, rápido e resistente, em troca de uma mente nublada pela raiva e uma aparência animalesca, sentindo os músculos rasgando, os ossos ficando protuberantes e a sua pele endu recendo em uma estrutura de couro rubro. Você recebe faro, visão no escuro, cura acelerada 10, +10 em testes de ataque e rolagens de dano corpo a corpo e na Defesa, 30 PV temporários e seus ataques desarmados causam 1 dado de dano adicional e são considerados letais (sendo de corte, impacto ou perfuração à sua escolha no momento em que atacar). Após invocar o ritual, você não pode fazer mais fazer ações que demandem foco e concentração (como conjurar um ritual). Além disso, devido a sua aparência e estado violento, você sofre -3d20 em testes de perícias para interação social, como Diplomacia e Enganação. Diferente de outros rituais, este não possui fim. A cada rodada, você sente um pedaço da sua mente sendo devorado. Todas as suas memórias, pensamentos e existência sendo mastigados e consumidos pela intensidade do Sangue. As palavras fazem cada vez menos sentido, assim como falar e compreender os outros se torna cada vez mais impossível no meio da tormenta dos sentimentos. Suas emoções se convertem em um oceano de Sangue, tudo é tão intenso, todo toque é dor extrema, todo ataque é euforia, todo movimento é adrenalina… e finalmente, quando a cena em que conjurou o ritual acaba, o mínimo controle que você tinha de suas ações também se vai e você se torna, permanentemente, uma criatura de Sangue, sacrificando seu personagem para o Outro Lado e o perdendo para sempre.",
     "discente": "Discente (+5 PE): muda os bônus para +20 e os PV temporários para 50. Requer afinidade. RITUAIS DE MORTE",
     "verdadeiro": "",
     "normalRoll": null,
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p51-528.png",
-    "source": "SaHpg51"
+    "source": "SaHp51"
   },
   {
     "id": "medo-tangivel-op",
@@ -1432,7 +1432,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p145-2349.png",
-    "source": "OPpg145"
+    "source": "OPp145"
   },
   {
     "id": "mergulho-mental-op",
@@ -1454,7 +1454,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p146-2369.png",
-    "source": "OPpg146"
+    "source": "OPp146"
   },
   {
     "id": "miasma-entropico-op",
@@ -1476,7 +1476,7 @@
     "discenteRoll": "6d8",
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p146-2373.png",
-    "source": "OPpg146"
+    "source": "OPp146"
   },
   {
     "id": "milagre-ionizante-sah",
@@ -1498,7 +1498,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p57-724.png",
-    "source": "SaHpg57"
+    "source": "SaHp57"
   },
   {
     "id": "mutar-sah",
@@ -1520,7 +1520,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p57-720.png",
-    "source": "SaHpg57"
+    "source": "SaHp57"
   },
   {
     "id": "nuvem-de-cinzas-op",
@@ -1542,7 +1542,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p146-2377.png",
-    "source": "OPpg146"
+    "source": "OPp146"
   },
   {
     "id": "odor-da-cacada-sah",
@@ -1564,7 +1564,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p50-475.png",
-    "source": "SaHpg50"
+    "source": "SaHp50"
   },
   {
     "id": "ouvir-os-sussurros-op",
@@ -1586,7 +1586,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p147-2401.png",
-    "source": "OPpg147"
+    "source": "OPp147"
   },
   {
     "id": "overclock-sah",
@@ -1608,7 +1608,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p56-703.png",
-    "source": "SaHpg56"
+    "source": "SaHp56"
   },
   {
     "id": "paradoxo-op",
@@ -1630,7 +1630,7 @@
     "discenteRoll": "4d6",
     "verdadeiroRoll": "13d6",
     "symbolUrl": "/symbols/sym-op-p147-2405.png",
-    "source": "OPpg147"
+    "source": "OPp147"
   },
   {
     "id": "perturbacao-op",
@@ -1652,7 +1652,7 @@
     "discenteRoll": "3d8",
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p147-2409.png",
-    "source": "OPpg147"
+    "source": "OPp147"
   },
   {
     "id": "poeira-da-podridao-op",
@@ -1674,7 +1674,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": "4d8+16",
     "symbolUrl": "/symbols/sym-op-p148-2427.png",
-    "source": "OPpg148"
+    "source": "OPp148"
   },
   {
     "id": "polarizacao-caotica-op",
@@ -1696,7 +1696,7 @@
     "discenteRoll": "1d6",
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p148-2431.png",
-    "source": "OPpg148"
+    "source": "OPp148"
   },
   {
     "id": "possessao-op",
@@ -1718,7 +1718,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p148-2435.png",
-    "source": "OPpg148"
+    "source": "OPp148"
   },
   {
     "id": "presenca-do-medo-op",
@@ -1740,7 +1740,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p149-2456.png",
-    "source": "OPpg149"
+    "source": "OPp149"
   },
   {
     "id": "pronunciar-sigilo-sah",
@@ -1762,7 +1762,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p55-668.png",
-    "source": "SaHpg55"
+    "source": "SaHp55"
   },
   {
     "id": "protecao-contra-rituais-op",
@@ -1784,7 +1784,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p149-2460.png",
-    "source": "OPpg149"
+    "source": "OPp149"
   },
   {
     "id": "purgatorio-op",
@@ -1806,7 +1806,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p149-2464.png",
-    "source": "OPpg149"
+    "source": "OPp149"
   },
   {
     "id": "rejeitar-nevoa-op",
@@ -1828,7 +1828,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p149-2468.png",
-    "source": "OPpg149"
+    "source": "OPp149"
   },
   {
     "id": "relembrar-fragmento-sah",
@@ -1850,7 +1850,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p55-655.png",
-    "source": "SaHpg55"
+    "source": "SaHp55"
   },
   {
     "id": "salto-fantasma-op",
@@ -1872,7 +1872,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p149-2472.png",
-    "source": "OPpg149"
+    "source": "OPp149"
   },
   {
     "id": "sede-de-adrenalina-sah",
@@ -1894,7 +1894,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p50-462.png",
-    "source": "SaHpg50"
+    "source": "SaHp50"
   },
   {
     "id": "singularidade-temporal-sah",
@@ -1916,7 +1916,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p53-590.png",
-    "source": "SaHpg53"
+    "source": "SaHp53"
   },
   {
     "id": "sopro-do-caos-op",
@@ -1938,7 +1938,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p150-2492.png",
-    "source": "OPpg150"
+    "source": "OPp150"
   },
   {
     "id": "tecer-ilusao-op",
@@ -1960,7 +1960,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": "6d6",
     "symbolUrl": "/symbols/sym-op-p150-2496.png",
-    "source": "OPpg150"
+    "source": "OPp150"
   },
   {
     "id": "tela-de-ruido-op",
@@ -1982,7 +1982,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p151-2514.png",
-    "source": "OPpg151"
+    "source": "OPp151"
   },
   {
     "id": "teletransporte-op",
@@ -2004,7 +2004,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p151-2518.png",
-    "source": "OPpg151"
+    "source": "OPp151"
   },
   {
     "id": "tentaculos-de-lodo-op",
@@ -2026,7 +2026,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": "6d6",
     "symbolUrl": "/symbols/sym-op-p151-2522.png",
-    "source": "OPpg151"
+    "source": "OPp151"
   },
   {
     "id": "terceiro-olho-op",
@@ -2048,7 +2048,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p151-2526.png",
-    "source": "OPpg151"
+    "source": "OPp151"
   },
   {
     "id": "transfigurar-terra-op",
@@ -2070,7 +2070,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p152-2551.png",
-    "source": "OPpg152"
+    "source": "OPp152"
   },
   {
     "id": "transfigurar-agua-op",
@@ -2092,7 +2092,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": "10d8",
     "symbolUrl": "/symbols/sym-op-p152-2547.png",
-    "source": "OPpg152"
+    "source": "OPp152"
   },
   {
     "id": "transfusao-vital-op",
@@ -2114,7 +2114,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p152-2555.png",
-    "source": "OPpg152"
+    "source": "OPp152"
   },
   {
     "id": "tremeluzir-sah",
@@ -2136,7 +2136,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-sah-p56-690.png",
-    "source": "SaHpg56"
+    "source": "SaHp56"
   },
   {
     "id": "velocidade-mortal-op",
@@ -2158,7 +2158,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p152-2559.png",
-    "source": "OPpg152"
+    "source": "OPp152"
   },
   {
     "id": "videncia-op",
@@ -2180,7 +2180,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p153-2580.png",
-    "source": "OPpg153"
+    "source": "OPp153"
   },
   {
     "id": "vomitar-pestes-op",
@@ -2202,7 +2202,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p153-2584.png",
-    "source": "OPpg153"
+    "source": "OPp153"
   },
   {
     "id": "vinculo-de-sangue-op",
@@ -2224,7 +2224,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p153-2592.png",
-    "source": "OPpg153"
+    "source": "OPp153"
   },
   {
     "id": "zerar-entropia-op",
@@ -2246,7 +2246,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p153-2588.png",
-    "source": "OPpg153"
+    "source": "OPp153"
   },
   {
     "id": "de-memorias-inconscientes-as07",
@@ -2268,7 +2268,7 @@
     "discenteRoll": "3d8+3",
     "verdadeiroRoll": "4d8+4",
     "symbolUrl": null,
-    "source": "AS07pg76"
+    "source": "AS07p76"
   },
   {
     "id": "ancora-temporal-op",
@@ -2290,7 +2290,7 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p134-1947.png",
-    "source": "OPpg134"
+    "source": "OPp134"
   },
   {
     "id": "odio-incontrolavel-op",
@@ -2312,6 +2312,6 @@
     "discenteRoll": null,
     "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p146-2381.png",
-    "source": "OPpg146"
+    "source": "OPp146"
   }
 ]

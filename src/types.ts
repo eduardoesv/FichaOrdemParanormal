@@ -115,7 +115,9 @@ export interface AgentSheet {
   origin: string;
   className: string;
   trailName: string;
-  useHorrorRules: boolean; // true = Sobrevivendo ao Horror (Nivel + PD); false = Ordem 1.3 (PV/PE/SAN)
+  useDetermination?: boolean; // true = Pontos de Determinação (PD) no lugar de Sanidade + PE
+  separateLevelAndNex?: boolean; // true = Nível e NEX separados (SaH)
+  useHorrorRules?: boolean; // legado (fallback para fichas antigas)
   level: number;
   nex: number;
   pePerTurn: number;

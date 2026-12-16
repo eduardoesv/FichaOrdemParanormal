@@ -6,7 +6,7 @@
     "trainedSkills": "Ciências e Investigação.",
     "powerName": "Saber é Poder",
     "powerDescription": "Quando faz um teste usando Intelecto, você pode gastar 2 PE para receber +5 nesse teste.",
-    "source": "OPpg26"
+    "source": "OPp26"
   },
   {
     "id": "agente-de-saude",
@@ -15,7 +15,7 @@
     "trainedSkills": "Intuição e Medicina.",
     "powerName": "Técnica Medicinal",
     "powerDescription": "Sempre que cura um personagem, você adiciona seu Intelecto no total de PV curados.",
-    "source": "OPpg26"
+    "source": "OPp26"
   },
   {
     "id": "amnesico",
@@ -24,7 +24,7 @@
     "trainedSkills": "Duas à escolha do mestre.",
     "powerName": "Vislumbres do Passado",
     "powerDescription": "Uma vez por sessão, você pode fazer um teste de Intelecto (DT 10) para reconhecer pessoas ou lugares familiares, que tenha encontrado antes de perder a memória. Se passar, recebe 1d4 PE temporários e, a critério do mestre, uma informação útil.",
-    "source": "OPpg26"
+    "source": "OPp26"
   },
   {
     "id": "artista",
@@ -33,7 +33,7 @@
     "trainedSkills": "Artes e Enganação.",
     "powerName": "Magnum Opus",
     "powerDescription": "Você é famoso por uma de suas obras. Uma vez por missão, pode determinar que uma pessoa envolvida em uma cena de interação o reconheça. Você recebe +5 em testes de Presença e de perícias baseadas em Presença contra aquela pessoa. A critério do mestre, pode receber esse bônus em outras situações nas quais seria reconhecido.",
-    "source": "OPpg27"
+    "source": "OPp27"
   },
   {
     "id": "astronauta",
@@ -42,7 +42,7 @@
     "trainedSkills": "Ciências e Fortitude.",
     "powerName": "Acostumado ao Extremo",
     "powerDescription": "Quando sofre dano de fogo, de frio ou mental, você pode gastar 1 PE para reduzir esse dano em 5. A cada vez que usa esta habilidade novamente na mesma cena, seu custo aumenta em +1 PE.",
-    "source": "SaHpg9"
+    "source": "SaHp9"
   },
   {
     "id": "atleta",
@@ -51,7 +51,7 @@
     "trainedSkills": "Acrobacia e Atletismo.",
     "powerName": "110%",
     "powerDescription": "Quando faz um teste de perícia usando Força ou Agilidade (exceto Luta e Pontaria) você pode gastar 2 PE para receber +5 nesse teste.",
-    "source": "OPpg27"
+    "source": "OPp27"
   },
   {
     "id": "cacador-de-recompensas",
@@ -60,7 +60,7 @@
     "trainedSkills": "Crime e Investigação. Quem Não Arrisca, Não Petisca. Você recebe +2 em testes para resis-",
     "powerName": "",
     "powerDescription": "",
-    "source": "AS04pg64"
+    "source": "AS04p64"
   },
   {
     "id": "chef",
@@ -69,7 +69,7 @@
     "trainedSkills": "Fortitude e Profissão (cozinheiro).",
     "powerName": "Ingrediente Secreto",
     "powerDescription": "Em cenas de interlúdio, você pode fazer a ação alimentar-se para cozinhar um prato especial. Você, e todos os membros do grupo que fizeram a ação alimentar-se, recebem o benefício de dois pratos (caso o mesmo benefício seja escolhido duas vezes, seus efeitos se acumulam).",
-    "source": "OPpg27"
+    "source": "OPp27"
   },
   {
     "id": "chef-do-outro-lado",
@@ -77,8 +77,8 @@
     "description": "Julie Sathler | Ateliê Secreto Você nunca foi muito bom na culinária convencio nal. Depois de sobreviver ao paranormal, entretanto, descobriu um talento que é considerado um grande tabu até mesmo pelos ocultistas mais experientes: co zinhar e ingerir entidades do Outro Lado. Acreditando estar realizando algum tipo de arte gastronômica esotérica, ou simplesmente por se render a impulsos incontroláveis, você elabora pratos nunca vistos antes misturando ingredientes comuns da Realidade com aquilo que não deveria existir. Você é a prova viva do ditado popular: “tem gosto pra tudo”.",
     "trainedSkills": "Ocultismo e Profissão (cozinheiro).",
     "powerName": "Fome do Outro Lado",
-    "powerDescription": "Você pode usar partes de criaturas do Outro Lado como ingredientes culiná rios. No início de cada missão você pode solicitar essas partes como itens de Categoria I que ocupam 0,5 espaço, e pode obtê-las de criaturas derrotadas (cada criatura Pequena ou maior fornece 1 ingre diente paranormal). Você pode gastar uma ação de interlúdio e 1 ingrediente para preparar um prato especial; faça um teste de Profissão (cozinheiro) com DT 15 + O (o mestre oculta o resultado do teste até alguém comer o prato). Se você passar no teste, o prato fornece RD 10 contra o tipo de dano do ele mento da criatura cujo ingrediente foi usado. Caso contrário, o prato causa vulnerabilidade a esse tipo de dano. Os efeitos duram até o fim da próxima cena. Independentemente do resultado, se alimentar do paranormal, por menor que seja a porção, gera con sequências brutais e permanentes em seu organismo, sendo uma das formas mais rápidas de destruir sua mente. A cada refeição consumida, você perde 1 ponto permanente de Sanidade. Além disso, se estiver usan do a regra opcional Nível de Experiência e Nível de Exposição (p. 98), o NEX do personagem aumenta em 3% para cada parte de criatura diferente que ingerir (mesmo que não esteja usando essa regra, use as alterações descritas na regra para personagens que ingerem partes de criaturas dessa forma). A coragem para se beneficiar desses pratos é algo muito mais presente em grupos de cultistas e, por todas essas razões, não é uma ação apoiada pela Ordo Realitas.",
-    "source": "SaHpg9"
+    "powerDescription": "Você pode usar partes de criaturas do Outro Lado como ingredientes culiná rios. No início de cada missão você pode solicitar essas partes como itens de Categoria I que ocupam 0,5 espaço, e pode obtê-las de criaturas derrotadas (cada criatura Pequena ou maior fornece 1 ingre diente paranormal). Você pode gastar uma ação de interlúdio e 1 ingrediente para preparar um prato especial; faça um teste de Profissão (cozinheiro) com DT 15 +1d20 (o mestre oculta o resultado do teste até alguém comer o prato). Se você passar no teste, o prato fornece RD 10 contra o tipo de dano do ele mento da criatura cujo ingrediente foi usado. Caso contrário, o prato causa vulnerabilidade a esse tipo de dano. Os efeitos duram até o fim da próxima cena. Independentemente do resultado, se alimentar do paranormal, por menor que seja a porção, gera con sequências brutais e permanentes em seu organismo, sendo uma das formas mais rápidas de destruir sua mente. A cada refeição consumida, você perde 1 ponto permanente de Sanidade. Além disso, se estiver usan do a regra opcional Nível de Experiência e Nível de Exposição (p. 98), o NEX do personagem aumenta em 3% para cada parte de criatura diferente que ingerir (mesmo que não esteja usando essa regra, use as alterações descritas na regra para personagens que ingerem partes de criaturas dessa forma). A coragem para se beneficiar desses pratos é algo muito mais presente em grupos de cultistas e, por todas essas razões, não é uma ação apoiada pela Ordo Realitas.",
+    "source": "SaHp9"
   },
   {
     "id": "cientista-ex-panacea",
@@ -87,7 +87,7 @@
     "trainedSkills": "Atualidades e Ciências.",
     "powerName": "Existe uma Explicação",
     "powerDescription": "Acostumado a ver o paranormal como um assunto científico, você prefere lidar com o sobrenatural através de teorias, cálculos e testes experimentais. Quando faz um teste de Ocultismo, você pode gastar 2 PE para usar Ciências no lugar dessa perícia. Cobaia Sobrevivente Você foi pego pelas Indústrias Panacea (ou outra organização semelhante) ainda pequeno, mas, após anos como cobaia, conseguiu sobreviver aos experimentos com o mínimo de sequelas mentais e/ou físicas. Após escapar das garras da multinacional, passou a dedicar a sua vida a encontrar meios de salvar outras pessoas do destino trágico que você evitou. Perícias treinadas. Fortitude e Vontade. Forças para Enfrentar. Ser uma cobaia por anos marcou você com experiências horríveis, mas que, às vezes, podem ser usadas como força para continuar sobrevivendo. Descreva para o mestre a parte mais traumática da sua história como cobaia. Quando estiver em uma cena em que há algo relacionado a esse trauma, à critério do mestre, você fica abalado. Entretanto, quando isso acontecer, você pode gastar 2 PE para, até o fim da cena, receber imunidade a efeitos de medo (se aplica também ao abalado desta habilidade). Segurança Ex-Panacea Acreditando que trabalhava em uma multinacional dedicada à saúde e bem-estar da população, você quase enlouqueceu quando descobriu que fazia a segurança para cientistas dispostos a usar cobaias humanas em seus experimentos com o paranormal. Assim que soube a verdade, abandonou as Indústrias Panacea para acabar com a existência dela. Perícias treinadas. Luta e Pontaria. Técnicas de Contenção. Você domina técnicas de luta para conter pessoas que podem causar problemas. Quando faz uma manobra de combate, você pode gastar 2 PE para receber +5 no teste de manobra.",
-    "source": "AS06pg66"
+    "source": "AS06p66"
   },
   {
     "id": "colegial",
@@ -96,7 +96,7 @@
     "trainedSkills": "Atualidades e Tecnologia.",
     "powerName": "Poder da Amizade",
     "powerDescription": "Escolha um personagem para ser seu melhor amigo. Se estiver em alcance médio dele e vocês puderem, pelo menos, trocar olhares, você recebe +2 em todos os testes de perícia. Entre tanto, se ele morrer, seu total de PE é reduzido em –1 para cada 5% de NEX até o fim da missão. Se perder seu melhor amigo, você pode escolher outro entre os demais personagens no início da próxima missão.",
-    "source": "SaHpg10"
+    "source": "SaHp10"
   },
   {
     "id": "cosplayer",
@@ -105,7 +105,7 @@
     "trainedSkills": "Artes e Vontade. Não É Fantasia, É Cosplay! Você pode fazer",
     "powerName": "",
     "powerDescription": "",
-    "source": "SaHpg10"
+    "source": "SaHp10"
   },
   {
     "id": "criminoso",
@@ -114,7 +114,7 @@
     "trainedSkills": "Crime e Furtividade.",
     "powerName": "O Crime Compensa",
     "powerDescription": "No final de uma missão, escolha um item encontrado na missão. Em sua próxima missão, você pode incluir esse item em seu inventário sem que ele conte em seu limite de itens por patente.",
-    "source": "OPpg27"
+    "source": "OPp27"
   },
   {
     "id": "cultista-arrependido",
@@ -123,7 +123,7 @@
     "trainedSkills": "Ocultismo e Religião.",
     "powerName": "Traços do Outro Lado",
     "powerDescription": "Você possui um poder paranormal à sua escolha. Porém, começa o jogo com metade da Sanidade normal para sua classe.",
-    "source": "OPpg28"
+    "source": "OPp28"
   },
   {
     "id": "desgarrado",
@@ -132,7 +132,7 @@
     "trainedSkills": "Fortitude e Sobrevivência.",
     "powerName": "Calejado",
     "powerDescription": "Você recebe +1 PV para cada 5% de NEX.",
-    "source": "OPpg28"
+    "source": "OPp28"
   },
   {
     "id": "diplomata",
@@ -141,7 +141,7 @@
     "trainedSkills": "Atualidades e Diplomacia.",
     "powerName": "Conexões",
     "powerDescription": "Você recebe +2 em Diplomacia. Além disso, se puder contatar um NPC capaz de lhe au xiliar, você pode gastar 10 minutos e 2 PE para substituir um teste de uma perícia relacionada ao conhecimento desse NPC, feito até o fim da cena, por um teste de Diplomacia.",
-    "source": "SaHpg10"
+    "source": "SaHp10"
   },
   {
     "id": "engenheiro",
@@ -150,7 +150,7 @@
     "trainedSkills": "Profissão e Tecnologia.",
     "powerName": "Ferramenta Favorita",
     "powerDescription": "Um item a sua escolha (exceto armas) conta como uma categoria abaixo (por exemplo, um item de categoria II conta como categoria I para você).",
-    "source": "OPpg28"
+    "source": "OPp28"
   },
   {
     "id": "executivo",
@@ -159,7 +159,7 @@
     "trainedSkills": "Diplomacia e Profissão.",
     "powerName": "Processo Otimizado",
     "powerDescription": "Sempre que faz um teste de perícia durante um teste estendido, ou uma ação para revisar documentos (físicos ou digitais), pode pagar 2 PE para receber +5 nesse teste. TABELA 1.1: ORIGENS 2d20 Origem Perícias treinadas Poder 2-8 Acadêmico Ciências e Investigação Saber é Poder 9-10 Agente de Saúde Intuição e Medicina Técnica Medicinal 11 Amnésico Duas à escolha do mestre Vislumbres do Passado 12-13 Artista Artes e Enganação Magnum Opus 14-15 Atleta Acrobacia e Atletismo 110% 16 Chef Fortitude e Profissão (cozinheiro) Ingrediente Secreto 17 Criminoso Crime e Furtividade O Crime Compensa 18 Cultista Arrependido Ocultismo e Religião Traços do Outro Lado 19 Desgarrado Fortitude e Sobrevivência Calejado 20 Engenheiro Profissão e Tecnologia Ferramenta Favorita 21 Executivo Diplomacia e Profissão Processo Otimizado 22-23",
-    "source": "OPpg28"
+    "source": "OPp28"
   },
   {
     "id": "exorcizado",
@@ -168,7 +168,7 @@
     "trainedSkills": "Fortitude e Ocultismo.",
     "powerName": "O Que Restou",
     "powerDescription": "Uma parte da criatura paranormal que o possuiu continua dentro de você. Escolha um elemento (exceto Medo). Você recebe RD 5 contra o tipo do elemento escolhido. Entretanto, sempre que entrar em contato com esse elemento pela primeira vez em uma cena (seja ao presenciar rituais, ítens amaldiçoados, criaturas ou poderes paranormais), você perde 2 SAN. Sensitivo Rebelde Apesar de lutar contra sua sensitividade paranormal, ela nunca te abandonou. Não importa o quanto você tentou negar, as visões continuavam voltando. Para você, nunca foi uma questão de fé. O sobrenatural sempre foi sua realidade. Perícias Treinadas. Intuição e Vontade. Sussurros e Vultos. Ao lidar com outras pessoas, inesperadamente surgem vozes e vultos na sua cabeça que, por mais assustadoras que sejam, ajudam a compreendê-las. Quando faz um teste de Diplomacia, Enganação, Intimidação ou Intuição, você pode escolher perder 2 SAN para receber +5 nesse teste. Resguardar Espírito (Treinado, DT 20). Você pode gastar uma ação completa e fazer um teste de Religião para dedicar um breve rito religioso de proteção (rezas, oferendas, mantras etc.) à você ou uma pessoa adjacente. Se passar, o alvo recebe +2 em testes de Vontade até o final da cena. Se falhar, não pode tentar novamente na mesma pessoa até o final da cena. O bônus é fruto de como a fé pode motivar o ser humano, não tendo qualquer efeito paranormal.",
-    "source": "AS07pg80"
+    "source": "AS07p80"
   },
   {
     "id": "experimento",
@@ -177,7 +177,7 @@
     "trainedSkills": "Atletismo e Fortitude.",
     "powerName": "Mutação",
     "powerDescription": "Você recebe resistência a dano 2 e +2 em uma perícia à sua escolha que seja originalmente baseada em Força, Agilidade ou Vigor. Entretanto, sofre −O em Diplomacia.",
-    "source": "SaHpg10"
+    "source": "SaHp10"
   },
   {
     "id": "explorador",
@@ -186,7 +186,7 @@
     "trainedSkills": "Fortitude e Sobrevivência.",
     "powerName": "Manual do Sobrevivente",
     "powerDescription": "Ao fazer um teste para resistir a armadilhas, clima, doenças, fome, sede, fumaça, sono, sufocamento ou veneno, incluindo de fontes paranormais, você pode gastar 2 PE para receber +5 nesse teste. Além disso, em cenas de in terlúdio, você considera condições de sono precárias como normais.",
-    "source": "SaHpg10"
+    "source": "SaHp10"
   },
   {
     "id": "fanatico-por-criaturas",
@@ -195,7 +195,7 @@
     "trainedSkills": "Investigação e Ocultismo.",
     "powerName": "Conhecimento Oculto",
     "powerDescription": "Você pode fazer testes de Ocultismo para identificar criatura a partir de informações como uma imagem, rastros, indícios de sua presença ou outras pistas que o mestre considere suficientes. Se passar, você descobre as características da criatura (conforme descrito na perícia), mas não sua identidade ou tipo específico. Além disso, quando passa em um teste de Ocultismo para identificar criatura, você recebe também +2 em todos os testes contra a criatura até o fim da missão.",
-    "source": "SaHpg11"
+    "source": "SaHp11"
   },
   {
     "id": "ferido-por-ritual",
@@ -203,8 +203,8 @@
     "description": "Você tinha uma vida ordinária, até sofrer os efeitos paranormais de um ritual (escolha entre Sangue, Morte, Conhecimento ou Energia). A partir de então, sua existência mundana foi deturpada pelo Outro Lado.",
     "trainedSkills": "Ocultismo e 1 perícia definida pelo elemento do ritual (Fortitude para Sangue, Vontade para Morte e Conhecimento ou Reflexos para Energia).",
     "powerName": "Mácula Ritualística",
-    "powerDescription": "A entidade mar cou você com um ritual de 1º círculo a sua escolha do elemento correspon dente. Você aprende a conjurar o ritual. Além disso, uma vez por cena, pode conjurá-lo sem gastar PE (mas ainda precisa gastar PE para qualquer efeito adicional, como formas avançadas). Esse ritual não conta no seu limite de rituais conhecidos. Em contrapartida, sofre –O em testes de resistência contra efeitos (como rituais ou poderes paranormais) desse elemento.",
-    "source": "AS01pg43"
+    "powerDescription": "A entidade mar cou você com um ritual de 1º círculo a sua escolha do elemento correspon dente. Você aprende a conjurar o ritual. Além disso, uma vez por cena, pode conjurá-lo sem gastar PE (mas ainda precisa gastar PE para qualquer efeito adicional, como formas avançadas). Esse ritual não conta no seu limite de rituais conhecidos. Em contrapartida, sofre -1d20 em testes de resistência contra efeitos (como rituais ou poderes paranormais) desse elemento.",
+    "source": "AS01p43"
   },
   {
     "id": "fotografo",
@@ -213,7 +213,7 @@
     "trainedSkills": "Artes e Percepção.",
     "powerName": "Através da Lente",
     "powerDescription": "Quando faz um teste de Investigação ou de Percepção ou para adquirir pistas olhando através de uma câmera ou analisando fotos, você pode gastar 2 PE para receber +5 nesse teste (um personagem que se move olhando através de uma lente anda à metade de seu deslocamento).",
-    "source": "SaHpg11"
+    "source": "SaHp11"
   },
   {
     "id": "influencer-paranormal",
@@ -222,7 +222,7 @@
     "trainedSkills": "Enganação e Tecnologia.",
     "powerName": "Registrar o Paranormal",
     "powerDescription": "Uma vez por cena, você pode gastar uma ação padrão e 2 PE para criar um registro de uma criatura paranormal ou ritual que tenha sido conjurado na mesma cena. A ação padrão deve ser gasta para tirar uma foto, fazer um vídeo ou algum tipo de registro desse tipo. Uma vez por cena, você pode gastar uma ação de interlúdio e um dos registros de criatura para receber +5 em testes de identificar criatura e presença perturbadora envolvendo a criatura fotografada até o início da próxima cena de interlúdio. Alternativamente, uma vez por cena, você pode gastar uma ação de interlúdio e um dos registros de ritual para memorizar o ritual presente no registro, podendo conjurá-lo como se o conhecesse até o início de sua próxima cena de interlúdio, desde que tenha o NEX necessário (1º círculo a partir do NEX 5%, 2º círculo a partir do NEX 45% e 3º círculo a partir do NEX 75%); você também recebe +5 em testes para identificar o ritual. Esse ritual não conta no seu limite de rituais conhecidos. ATUALIZAÇÃO",
-    "source": "AS04pg64"
+    "source": "AS04p64"
   },
   {
     "id": "inventor-paranormal",
@@ -231,7 +231,7 @@
     "trainedSkills": "Profissão (engenheiro) e Vontade.",
     "powerName": "Invenção Paranormal",
     "powerDescription": "Escolha um ritual de 1º círculo. Você possui um invento paranormal, um item de categoria 0 que ocupa 1 espaço e que permite que você execute o efeito do ritual escolhido. Para ativar o invento, você gasta uma ação padrão (ou a ação necessária para lançar o ritual, o que for maior) e faz um teste de Profissão (engenheiro) com DT 15 +5 para cada ativação na mesma missão. Se passar, o item faz o equivalente a conjurar o ritual em sua forma básica sem pagar seu custo em PE. Se falhar, ele enguiça. Você pode gastar uma ação de interlúdio para fazer a manutenção do seu invento; fazer isso o conserta e redefine sua DT de ativação para 15. Você pode trocar o ritual contido em seu invento no início de cada missão.",
-    "source": "SaHpg11"
+    "source": "SaHp11"
   },
   {
     "id": "investigador",
@@ -240,7 +240,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "jovem-mistico",
@@ -249,7 +249,7 @@
     "trainedSkills": "Ocultismo e Religião.",
     "powerName": "A Culpa é das Estrelas",
     "powerDescription": "Escolha um número da sorte entre 1 e 6. No início de cada cena, você pode gastar 1 PE e rolar 1d6. Se o resultado for seu número da sorte, você recebe +2 em testes de perícia até o fim da cena. Caso contrário, na próxima vez que usar esta habilidade, escolha mais um número como número da sorte. Quando rolar um de seus números da sorte, a quantidade de nú meros volta a 1. LEGISTA DO TURNO DA NOITE Ivo “Eddu” e Ana Beatriz “Bix” Luto Habitual. Você sofre apenas a metade do dano mental por presenciar uma cena que, a critério do mestre, esteja relacionada à rotina de um legista (como presenciar uma morte, ver um cadáver ou encontrar órgãos humanos). Além disso, quando faz um teste de Medicina para primeiros socorros ou necropsia, você pode gastar 2 PE para receber +5 nesse teste. Arquivos Confidenciais Em um trabalho como o seu, é de se esperar que você já tenha visto muita coisa. No entanto, quando o sol se põe, seus colegas vão embora e a luz artificial deixa cantos sombrios do necrotério, talvez você veja mais do que gostaria. Os sons que poderiam ter sido fruto de sua imaginação se revelaram mais do que um truque da sua própria mente, fazendo você descobrir que nem sempre a morte é o fim de tudo. Perícias treinadas. Ciências e Medicina. TABELA 1.1: NOVAS ORIGENS Origem Perícias treinadas Poder Amigo dos Animais Adestramento e Percepção Companheiro Animal Astronauta Ciências e Fortitude Acostumado ao Extremo Chef do Outro Lado Ocultismo e Profissão (cozinheiro) Fome do Outro Lado Colegial Atualidades e Tecnologia Poder da Amizade Cosplayer Artes e Vontade Não é fantasia, é cosplay! Diplomata Atualidades e Diplomacia Conexões Explorador Fortitude e Sobrevivência Manual do Sobrevivente Experimento Atletismo e Fortitude Mutação Fanático por Criaturas Investigação e Ocultismo Conhecimento Oculto Fotógrafo Artes e Percepção Através da Lente Inventor Paranormal Profissão (engenheiro) e Vontade Invenção Paranormal Jovem Místico Ocultismo e Religião A Culpa é das Estrelas",
-    "source": "SaHpg12"
+    "source": "SaHp12"
   },
   {
     "id": "legista-do-turno-da-noite",
@@ -258,7 +258,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "lutador",
@@ -267,7 +267,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "magnata",
@@ -276,7 +276,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "mateiro",
@@ -285,7 +285,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "mercenario",
@@ -294,7 +294,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "mergulhador",
@@ -303,7 +303,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "militar",
@@ -312,7 +312,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "motorista",
@@ -321,7 +321,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "nerd-entusiasta",
@@ -330,7 +330,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "operario",
@@ -339,7 +339,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "policial",
@@ -348,7 +348,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "profetizado",
@@ -357,7 +357,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "psicologo",
@@ -366,7 +366,7 @@
     "trainedSkills": "Percepção e Sobrevivência.",
     "powerName": "Mapa Celeste",
     "powerDescription": "Desde que possa ver o céu, você sempre sabe as direções dos pontos cardeais e con segue chegar sem se perder em qualquer lugar que já tenha visitado ao menos uma vez. Quando faz um teste de Sobrevivência, você pode gastar 2 PE para rolar o teste novamente e escolher o melhor entre os dois resultados. Além disso, em cenas de interlúdio, você considera condições de sono precárias como normais. MERGULHADOR Seja por profissão ou por hobby, você é um aventureiro subaquático que explora os mistérios e maravilhas do mundo submerso. Trajando seu equipamento de mergulho, você consegue se aventurar a grandes profundidades para descobrir um mundo totalmente diferente daquele que conhecemos na superfície. In felizmente, no dia em que você olhou para o abismo, ele encarou você de volta. Perícias treinadas. Atletismo e Fortitude. Fôlego de Nadador. Você recebe +5 PV e pode prender a respiração por um número de rodadas igual ao dobro do seu Vigor. Além disso, quando passa em um teste de Atletismo para natação, você avança seu deslocamento normal (em vez da metade). MOTORISTA Você é um caminhoneiro, motorista de aplicativo, motoboy, piloto de corrida, motorista de ambulância ou qualquer outro tipo de condutor profissional. Você levava a vida transportando cargas ou passageiros, até o dia em que suas viagens cruzaram o caminho do Outro Lado. Perícias treinadas. Pilotagem e Reflexos. Mãos no Volante. Você não sofre penalidades em testes de ataque por estar em um veículo em movi mento e, sempre que estiver pilotando e tiver que fazer um teste de Pilotagem ou resistência, pode gastar 2 PE para receber +5 nesse teste. NERD ENTUSIASTA Daniel Dill e Lukas Castanho Remate Paranormal Você dedicou muito do seu tempo aprendendo sobre videogames, RPGs de mesa, ficção científica ou qual quer outro assunto considerado “nerd”. Sua obsessão em pesquisar fundo seus assuntos de interesse e sua capacidade em lidar com os mais variados temas chamou a atenção de organizações paranormais. Perícias treinadas. Ciências e Tecnologia. O Inteligentão. O bônus que você recebe ao utili zar a ação de interlúdio ler aumenta em +1 dado (de +1d6 para +2d6). PSICÓLOGO Luiz Giovane e Matheus Santana Missões Ordem Você se especializou no estudo e tratamento das questões mentais do ser humano. Em sua prática profissional, você teve contato com o paranormal e descobriu que algumas aflições mentais possuem origens sombrias e perigosas. Agora, você emprega seus conhecimentos para enfrentar o Outro Lado. Perícias treinadas. Intuição e Profissão (psicólogo). Terapia. Você pode usar Profissão (psicólogo) como Diplomacia. Além disso, uma vez por rodada, quando você ou um aliado em alcance curto falha em um teste de resistência contra um efeito que causa dano mental, você pode gastar 2 PE para fazer um teste de Profissão (psicólogo) e usar o resultado desse teste no lugar do teste de resistência falho.",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "religioso",
@@ -375,7 +375,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "reporter-investigativo",
@@ -384,7 +384,7 @@
     "trainedSkills": "Percepção e Sobrevivência.",
     "powerName": "Mapa Celeste",
     "powerDescription": "Desde que possa ver o céu, você sempre sabe as direções dos pontos cardeais e con segue chegar sem se perder em qualquer lugar que já tenha visitado ao menos uma vez. Quando faz um teste de Sobrevivência, você pode gastar 2 PE para rolar o teste novamente e escolher o melhor entre os dois resultados. Além disso, em cenas de interlúdio, você considera condições de sono precárias como normais. MERGULHADOR Seja por profissão ou por hobby, você é um aventureiro subaquático que explora os mistérios e maravilhas do mundo submerso. Trajando seu equipamento de mergulho, você consegue se aventurar a grandes profundidades para descobrir um mundo totalmente diferente daquele que conhecemos na superfície. In felizmente, no dia em que você olhou para o abismo, ele encarou você de volta. Perícias treinadas. Atletismo e Fortitude. Fôlego de Nadador. Você recebe +5 PV e pode prender a respiração por um número de rodadas igual ao dobro do seu Vigor. Além disso, quando passa em um teste de Atletismo para natação, você avança seu deslocamento normal (em vez da metade). MOTORISTA Você é um caminhoneiro, motorista de aplicativo, motoboy, piloto de corrida, motorista de ambulância ou qualquer outro tipo de condutor profissional. Você levava a vida transportando cargas ou passageiros, até o dia em que suas viagens cruzaram o caminho do Outro Lado. Perícias treinadas. Pilotagem e Reflexos. Mãos no Volante. Você não sofre penalidades em testes de ataque por estar em um veículo em movi mento e, sempre que estiver pilotando e tiver que fazer um teste de Pilotagem ou resistência, pode gastar 2 PE para receber +5 nesse teste. NERD ENTUSIASTA Daniel Dill e Lukas Castanho Remate Paranormal Você dedicou muito do seu tempo aprendendo sobre videogames, RPGs de mesa, ficção científica ou qual quer outro assunto considerado “nerd”. Sua obsessão em pesquisar fundo seus assuntos de interesse e sua capacidade em lidar com os mais variados temas chamou a atenção de organizações paranormais. Perícias treinadas. Ciências e Tecnologia. O Inteligentão. O bônus que você recebe ao utili zar a ação de interlúdio ler aumenta em +1 dado (de +1d6 para +2d6). PSICÓLOGO Luiz Giovane e Matheus Santana Missões Ordem Você se especializou no estudo e tratamento das questões mentais do ser humano. Em sua prática profissional, você teve contato com o paranormal e descobriu que algumas aflições mentais possuem origens sombrias e perigosas. Agora, você emprega seus conhecimentos para enfrentar o Outro Lado. Perícias treinadas. Intuição e Profissão (psicólogo). Terapia. Você pode usar Profissão (psicólogo) como Diplomacia. Além disso, uma vez por rodada, quando você ou um aliado em alcance curto falha em um teste de resistência contra um efeito que causa dano mental, você pode gastar 2 PE para fazer um teste de Profissão (psicólogo) e usar o resultado desse teste no lugar do teste de resistência falho. PROFETIZADO Como qualquer pessoa, você vai morrer. Entretanto, diferente delas, você sabe como isso vai acontecer. De algum jeito, seja por pesadelos, pensamentos intrusivos ou até visões inesperadas, você tem uma premonição clara — ou misteriosa e enigmática — de como serão seus últimos momentos de vida. O mestre pode determinar essa “cena de morte” em segredo e revelar apenas os detalhes que você já premuniu ou ambos podem determinar as condições para esse inevitável falecimento. A cena pode ser bem detalhada ou conter apenas alguns sinais. Por exemplo: “você se vê pendurado em um gancho de carne, sangrando até desfalecer, no subsolo de um açougue” ou “a única coisa de que se lembra é da visão de um gancho”. Será que você é capaz de mudar seu próprio destino? Perícias treinadas. Vontade e mais uma à sua escolha, relacionada a sua premonição. Luta ou Fuga. Conhecer os sinais de sua morte o deixa mais confiante, principalmente quando eles não estão presentes. Você recebe +2 em Vontade. Quando surge uma referência a sua premonição (um objeto semelhante a um gancho, por exemplo, para alguém cuja morte está ligada a morrer em um gancho de carne), uma onda de adrenalina toma seu corpo e seus instintos de luta ou fuga se intensificam. Além do bônus em Vontade, você recebe +2 PE temporários que duram até o fim da cena. REPÓRTER INVESTIGATIVO Você está sempre em busca de histórias significa tivas, investigando eventos, entrevistando fontes e analisando dados para descobrir a verdade por trás dos acontecimentos. Profissionais do seu ramo costumam ser curiosos, persistentes e, em muitos casos, éticos em sua busca pela verdade. Por outro lado, essa profissão leva pessoas ao encontro do indescritível, e com você não foi diferente. Perícias treinadas. Atualidades e Investigação. Encontrar a Verdade. Você pode usar Inves tigação no lugar de Diplomacia ao fazer testes para persuadir e mudar atitude e, quando faz um teste de Investigação, pode gastar 2 PE para receber +5 nesse teste.",
-    "source": "SaHpg13"
+    "source": "SaHp13"
   },
   {
     "id": "servidor-publico",
@@ -393,7 +393,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "t-i",
@@ -402,7 +402,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "teorico-da-conspiracao",
@@ -411,7 +411,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "trabalhador-rural",
@@ -420,7 +420,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "trambiqueiro",
@@ -429,7 +429,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "transtornado-arrependido",
@@ -438,7 +438,7 @@
     "trainedSkills": "Luta e Ocultismo.",
     "powerName": "Sofrimento de Sangue",
     "powerDescription": "Eles podem tentar… mas já não dói mais. Você recebe RD 2/mental. Para cada dois rituais de Sangue ou poderes paranormais de Sangue que possua, a RD aumenta em +1. Contudo, a lembrança das desgraças que você viveu causa pesadelos horríveis, que o impedem de repousar tranquilamente. Sua condição de descanso é sempre uma categoria pior (luxuosa se torna confortável, confortável se torna normal e normal se torna precária).",
-    "source": "AS01pg43"
+    "source": "AS01p43"
   },
   {
     "id": "ufologo",
@@ -447,7 +447,7 @@
     "trainedSkills": "Ciências e Ocultismo.",
     "powerName": "Minha Teoria Absurda",
     "powerDescription": "Uma vez por missão em que há algo a ser investigado, você pode gastar 10 minutos para apresentar ao seu grupo sua tese sobre as prováveis respostas para a investigação. Obviamente, isso deve ser feito antes de terem todas as respostas. Se, quando a missão acabar, sua tese se provar correta, você recebe +3 PE máximos e atuais. Funcionário de Beira de Estrada Longe das grandes concentrações urbanas, em paradeiros de viagem ou postos de gasolina, você dava o seu melhor para atender os viajantes cansados das capitais. Entre madrugadas à dentro e caminhões barulhentos, as lendas urbanas e relatos horripilantes eventualmente chegaram aos seus ouvidos e atiçaram a sua curiosidade. Perícias treinadas. Fortitude e Intuição. Turno Invertido. Uma vez por missão, durante uma cena de interlúdio, você pode receber os benefícios da ação dormir sem precisar realizá-la. Além disso, recebe +2 em testes contra qualquer efeito que tente te deixar inconsciente.",
-    "source": "AS05pg54"
+    "source": "AS05p54"
   },
   {
     "id": "universitario",
@@ -456,7 +456,7 @@
     "trainedSkills": "",
     "powerName": "",
     "powerDescription": "",
-    "source": "OPpg29"
+    "source": "OPp29"
   },
   {
     "id": "veterano-de-conflito-armado",
@@ -465,7 +465,7 @@
     "trainedSkills": "Luta e Pontaria.",
     "powerName": "Full Metal Jacket",
     "powerDescription": "Independentemente da humanidade em seu interior, por fora, você tem um metafórico invólucro duro como metal — nada vai te impedir de continuar socando ou apertando o gatilho. Quando faz um teste de Luta ou Pontaria com uma ou mais penalidades, você pode gastar 2 PE para ignorar uma das penalidades nesse teste.",
-    "source": "AS09pg38"
+    "source": "AS09p38"
   },
   {
     "id": "vitima",
@@ -474,6 +474,6 @@
     "trainedSkills": "Investigação e Percepção.",
     "powerName": "Faro para Pistas",
     "powerDescription": "Uma vez por cena, quando fizer um teste para procurar pistas, você pode gastar 1 PE para receber +5 nesse teste. Lutador Você pratica uma arte marcial ou esporte de luta, ou cresceu em um bairro perigoso onde aprendeu briga de rua. Já quebrou muitos ossos, tanto seus quanto dos outros. Pode ter conhecido a Ordem após um torneio secreto envolvendo entidades do Outro Lado ou ter sido recrutado pela sua capacidade de luta. Perícias treinadas. Luta e Reflexos. Mão Pesada. Você recebe +2 em rolagens de dano com ataques corpo a corpo. Magnata Você possui muito dinheiro ou patrimônio. Pode ser o herdeiro de uma família antiga ligada ao oculto, ter criado e vendido uma empresa e decidido usar sua riqueza para uma causa maior, ou ter ganho uma loteria após inadvertidamente escolher números amaldiçoados que formavam um ritual. Perícias treinadas. Diplomacia e Pilotagem. Patrocinador da Ordem. Seu limite de crédito é sempre considerado um acima do atual. Mercenário Você é um soldado de aluguel, que trabalha sozinho ou como parte de alguma organização que vende serviços militares. Escoltas e assassinatos fizeram parte de sua rotina por tempo o suficiente para você se envolver em alguma situação com o paranormal. Perícias Treinadas. Iniciativa e Intimidação. Posição de Combate. No primeiro turno de cada cena de ação, você pode gastar 2 PE para receber uma ação de movimento adicional. Militar Você serviu em uma força militar, como o exército ou a marinha. Passou muito tempo treinando com armas de fogo, até se tornar um perito no uso delas. Acostumado a obedecer ordens e partir em missões, está em casa na Ordo Realitas. O inimigo é diferente, mas um tiro bem dado continua resolvendo o problema. Perícias Treinadas. Pontaria e Tática. Para Bellum. Você recebe +2 em rolagens de dano com armas de fogo. Operário Pedreiro, industriário, operador de máquinas em uma fábrica… Você passou uma parte de sua vida em um emprego braçal, desempenhando atividades práticas que lhe deram uma visão pragmática do mundo. Sua rotina mundana, entretanto, foi confrontada de alguma forma pelo paranormal, e você não consegue mais esquecer tudo que viu sobre os mistérios do mundo. Perícias Treinadas. Fortitude e Profissão. Ferramenta de Trabalho. Escolha uma arma simples ou tática que, a critério do mestre, poderia ser usada como ferramenta em sua profissão (como uma marreta para um pedreiro). Você sabe usar a arma escolhida e recebe +1 em testes de ataque, rolagens de dano e margem de ameaça com ela. Policial Você fez parte de uma força de segurança pública, civil ou militar. Em alguma patrulha ou chamado se deparou com um caso paranormal e sobreviveu para contar a história. Perícias Treinadas. Percepção e Pontaria. Patrulha. Você recebe +2 em Defesa. Religioso Você é devoto ou sacerdote de uma fé. Independentemente da religião que pratica, se dedica a auxiliar as pessoas com problemas espirituais. A partir disso, teve contato com o paranormal, o que fez com que fosse convocado pela Ordem. Perícias Treinadas. Religião e Vontade. Acalentar. Você recebe +5 em testes de Religião para acalmar. Além disso, quando acalma uma pessoa, ela recebe um número de pontos de Sanidade igual a 1d6 + a sua Presença. Servidor Público Você possuía carreira em um órgão do governo, lidando com burocracia e atendendo pessoas. Sua rotina foi quebrada quando você viu que o prefeito era um cultista ou que a câmara de vereadores se reunia à noite para realizar rituais. Quando os próprios representantes do povo estão dispostos a sacrificá-lo para entidades malignas, onde reside nossa esperança? Hoje, você sabe a resposta para essa pergunta: na Ordo Realitas. Perícias Treinadas. Intuição e Vontade. Espírito Cívico. Sempre que faz um teste para ajudar, você pode gastar 1 PE para aumentar o bônus concedido em +2. Teórico da Conspiração A humanidade nunca pisou na lua. Reptilianos ocupam importantes cargos públicos. A Terra é plana… E secretamente governada pelos Illuminati. Você sabe isso tudo, pois investigou a fundo esses importantes assuntos. Quando sua pesquisa esbarrou no paranormal, você foi recrutado. Na Ordem, sua loucura determinação será usada para um bom propósito. Perícias Treinadas. Investigação e Ocultismo. Eu Já Sabia. Você não se abala tanto com entidades ou anomalias. Afinal, sempre soube que isso tudo existia. Você recebe resistência a dano mental igual ao seu Intelecto. T.I. Programador, engenheiro de software ou simplesmente “o cara da T.I.”, você tem treinamento e experiência para lidar com sistemas informatizados. Seu talento (ou curiosidade exagerada) chamou a atenção da Ordem. Perícias Treinadas. Investigação e Tecnologia. Motor de Busca. A critério do mestre, sempre que tiver acesso a internet, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Tecnologia. Trabalhador Rural Você trabalhava no campo ou em áreas isoladas, como fazendeiro, pescador, biólogo, veterinário… Você se acostumou com o convívio com a natureza e os animais e talvez tenha ouvido uma ou outra história de fantasmas ao redor da fogueira. Em algum momento da sua vida, porém, descobriu que muitas dessas histórias são verdadeiras. Perícias Treinadas. Adestramento e Sobrevivência. Desbravador. Quando faz um teste de Adestramento ou Sobrevivência, você pode gastar 2 PE para receber +5 nesse teste. Além disso, você não sofre penalidade em deslocamento por terreno difícil. Trambiqueiro Uma vida digna exige muito trabalho, então é melhor nem tentar. Você vivia de pequenos golpes, jogatina ilegal e falcatruas. Certo dia, enganou a pessoa errada; no dia seguinte, se viu servindo à Ordem. Pelo menos agora tem a chance de usar sua lábia para o bem. Perícias Treinadas. Crime e Enganação. Impostor. Uma vez por cena, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Enganação. Universitário Você era aluno de uma faculdade. Em sua rotina de estudos, provas e festas, acabou descobrindo algo — talvez um livro amaldiçoado na antiga biblioteca do campus? Por seu achado, foi convocado pela Ordem. Agora, estuda com mais afinco: nesse novo curso, ouviu dizer que as provas podem ser mortais. Perícias Treinadas. Atualidades e Investigação. Dedicação. Você recebe +1 PE, e mais 1 PE adicional a cada NEX ímpar (15%, 25%…). Além disso, seu limite de PE por turno aumenta em 1 (em NEX 5% seu limite é 2, em NEX 10% é 3 e assim por diante; isso não afeta a DT de seus efeitos). Vítima Em algum momento de sua vida — infância, juventude ou início da vida adulta — você encontrou o paranormal… E a experiência não foi nada boa. Você viu os espíritos dos mortos, foi atacado por uma entidade ou mesmo foi sequestrado para ser sacrificado em um ritual impedido no último momento. A experiência foi traumática, mas você não se abateu; em vez disso, decidiu lutar para impedir que outros inocentes passem pelo mesmo. E, já tendo sido vítima do paranormal, se tornou habilidoso em evitar perigos. Perícias Treinadas. Reflexos e Vontade. Cicatrizes Psicológicas. Você recebe +1 de Sanidade para cada 5% de NEX.",
-    "source": "OPpg29"
+    "source": "OPp29"
   }
 ]

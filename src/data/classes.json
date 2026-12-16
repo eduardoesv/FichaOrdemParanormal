@@ -10,57 +10,57 @@
     "pdInitial": 6,
     "pdPerLevel": 3,
     "proficiencies": "Armas simples, armas táticas e proteções leves",
-    "source": "OPpg34",
+    "source": "OPp34",
     "trails": [
       {
         "id": "aniquilador",
         "name": "Aniquilador",
-        "source": "OPpg36"
+        "source": "OPp36"
       },
       {
         "id": "comandante-de-campo",
         "name": "Comandante de Campo",
-        "source": "OPpg36"
+        "source": "OPp36"
       },
       {
         "id": "guerreiro",
         "name": "Guerreiro",
-        "source": "OPpg37"
+        "source": "OPp37"
       },
       {
         "id": "operacoes-especiais",
         "name": "Operações Especiais",
-        "source": "OPpg37"
+        "source": "OPp37"
       },
       {
         "id": "tropa-de-choque",
         "name": "Tropa de Choque",
-        "source": "OPpg37"
+        "source": "OPp37"
       },
       {
         "id": "agente-secreto",
         "name": "Agente Secreto",
-        "source": "SaHpg16"
+        "source": "SaHp16"
       },
       {
         "id": "cacador",
         "name": "Caçador",
-        "source": "SaHpg17"
+        "source": "SaHp17"
       },
       {
         "id": "monstruoso",
         "name": "Monstruoso",
-        "source": "SaHpg18"
+        "source": "SaHp18"
       },
       {
         "id": "combatente-performatico-combatente-as03",
         "name": "Combatente Performático",
-        "source": "AS03pg119"
+        "source": "AS03p119"
       },
       {
         "id": "incursor-combatente-as09",
         "name": "Incursor",
-        "source": "AS09pg40"
+        "source": "AS09p40"
       }
     ]
   },
@@ -75,62 +75,62 @@
     "pdInitial": 8,
     "pdPerLevel": 4,
     "proficiencies": "Armas simples e proteções leves",
-    "source": "OPpg38",
+    "source": "OPp38",
     "trails": [
       {
         "id": "atirador-de-elite",
         "name": "Atirador de Elite",
-        "source": "OPpg40"
+        "source": "OPp40"
       },
       {
         "id": "infiltrador",
         "name": "Infiltrador",
-        "source": "OPpg40"
+        "source": "OPp40"
       },
       {
         "id": "medico-de-campo",
         "name": "Médico de Campo",
-        "source": "OPpg41"
+        "source": "OPp41"
       },
       {
         "id": "negociador",
         "name": "Negociador",
-        "source": "OPpg41"
+        "source": "OPp41"
       },
       {
         "id": "tecnico",
         "name": "Técnico",
-        "source": "OPpg41"
+        "source": "OPp41"
       },
       {
         "id": "bibliotecario",
         "name": "Bibliotecário",
-        "source": "SaHpg24"
+        "source": "SaHp24"
       },
       {
         "id": "perseverante",
         "name": "Perseverante",
-        "source": "SaHpg25"
+        "source": "SaHp25"
       },
       {
         "id": "muambeiro",
         "name": "Muambeiro",
-        "source": "SaHpg26"
+        "source": "SaHp26"
       },
       {
         "id": "granadeiro-blaster-especialista-as04",
         "name": "Granadeiro Blaster",
-        "source": "AS04pg69"
+        "source": "AS04p69"
       },
       {
         "id": "monstruoso-especialista-as07",
         "name": "Monstruoso",
-        "source": "AS07pg81"
+        "source": "AS07p81"
       },
       {
         "id": "piloto-de-drone-especialista-as09",
         "name": "Piloto de Drone",
-        "source": "AS09pg41"
+        "source": "AS09p41"
       }
     ]
   },
@@ -145,62 +145,62 @@
     "pdInitial": 10,
     "pdPerLevel": 5,
     "proficiencies": "Armas simples",
-    "source": "OPpg42",
+    "source": "OPp42",
     "trails": [
       {
         "id": "conduite",
         "name": "Conduíte",
-        "source": "OPpg44"
+        "source": "OPp44"
       },
       {
         "id": "flagelador",
         "name": "Flagelador",
-        "source": "OPpg44"
+        "source": "OPp44"
       },
       {
         "id": "graduado",
         "name": "Graduado",
-        "source": "OPpg45"
+        "source": "OPp45"
       },
       {
         "id": "intuitivo",
         "name": "Intuitivo",
-        "source": "OPpg45"
+        "source": "OPp45"
       },
       {
         "id": "lamina-paranormal",
         "name": "Lâmina Paranormal",
-        "source": "OPpg45"
+        "source": "OPp45"
       },
       {
         "id": "exorcista",
         "name": "Exorcista",
-        "source": "SaHpg28"
+        "source": "SaHp28"
       },
       {
         "id": "possuido",
         "name": "Possuído",
-        "source": "SaHpg29"
+        "source": "SaHp29"
       },
       {
         "id": "parapsicologo",
         "name": "Parapsicólogo",
-        "source": "SaHpg30"
+        "source": "SaHp30"
       },
       {
         "id": "maledictologo-ocultista-as01",
         "name": "Maledictólogo",
-        "source": "AS01pg45"
+        "source": "AS01p45"
       },
       {
         "id": "criptologista-do-oculto-ocultista-as05",
         "name": "Criptologista do Oculto",
-        "source": "AS05pg58"
+        "source": "AS05p58"
       },
       {
         "id": "monstruoso-ocultista-as07",
         "name": "Monstruoso",
-        "source": "AS07pg85"
+        "source": "AS07p85"
       }
     ]
   },
@@ -215,22 +215,22 @@
     "pdInitial": 4,
     "pdPerLevel": 2,
     "proficiencies": "Armas simples",
-    "source": "SaHpg31",
+    "source": "SaHp31",
     "trails": [
       {
         "id": "durao",
         "name": "Durão",
-        "source": "SaHpg32"
+        "source": "SaHp32"
       },
       {
         "id": "esperto",
         "name": "Esperto",
-        "source": "SaHpg33"
+        "source": "SaHp33"
       },
       {
         "id": "esoterico",
         "name": "Esotérico",
-        "source": "SaHpg33"
+        "source": "SaHp33"
       }
     ]
   }

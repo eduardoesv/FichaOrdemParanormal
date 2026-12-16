@@ -112,7 +112,8 @@ export interface CreateAgentParams {
   origin: string;
   className: string;
   trailName: string;
-  useHorrorRules: boolean;
+  useDetermination: boolean;
+  separateLevelAndNex: boolean;
   nex: number;
   level: number;
 }
@@ -126,7 +127,7 @@ export async function createAgentSheet(
   const cls = CLASSES.find((c) => c.name === params.className) ?? CLASSES[0];
   const orig = ORIGENS.find((o) => o.name === params.origin);
 
-  const steps = params.useHorrorRules
+  const steps = params.separateLevelAndNex
     ? Math.max(0, params.level - 1)
     : Math.max(0, Math.floor(params.nex / 5) - 1);
 
@@ -147,6 +148,21 @@ export async function createAgentSheet(
     });
   }
 
+  const defaultSkills = createDefaultSkills();
+  if (orig?.trainedSkills) {
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    const trainedText = norm(orig.trainedSkills);
+    for (const sk of defaultSkills) {
+      if (trainedText.includes(norm(sk.name))) {
+        sk.training = 5;
+      }
+    }
+  }
+
   const sheet: AgentSheet = {
     id,
     ownerUid: user.uid,
@@ -157,10 +173,15 @@ export async function createAgentSheet(
     origin: params.origin,
     className: params.className,
     trailName: params.trailName,
-    useHorrorRules: params.useHorrorRules,
+    useDetermination: params.useDetermination,
+    separateLevelAndNex: params.separateLevelAndNex,
+    useHorrorRules: params.useDetermination || params.separateLevelAndNex,
     level: params.level,
     nex: params.nex,
-    pePerTurn: Math.max(1, params.useHorrorRules ? params.level : Math.floor(params.nex / 5)),
+    pePerTurn: Math.max(
+      1,
+      params.separateLevelAndNex ? params.level : Math.floor(params.nex / 5)
+    ),
     movementMeters: 9,
     attributes: { agi: 1, for: 1, int: 1, pre: 1, vig: 1 },
     hp: { current: maxHp, max: maxHp },
@@ -172,7 +193,7 @@ export async function createAgentSheet(
     protectionText: '',
     resistancesText: '',
     proficienciesText: cls.proficiencies,
-    skills: createDefaultSkills(),
+    skills: defaultSkills,
     attacks: [],
     abilities,
     rituals: [],
