@@ -11,12 +11,17 @@ import {
 import {
   createAgentSheet,
   deleteAgentSheet,
+  getSheetOnce,
   saveAgentSheet,
   subscribeSheet,
   subscribeUserSheets,
   type CreateAgentParams,
 } from './services/sheets';
 import type { AgentSheet, UserProfile } from './types';
+import {
+  decodeShareDataParam,
+  normalizeImportedSheet,
+} from './utils/sheetTransfer';
 
 type RouteState =
   | { view: 'home' }
@@ -58,6 +63,62 @@ export function App() {
   const [route, setRoute] = useState<RouteState>(readRouteFromUrl);
   const [activeSheet, setActiveSheet] = useState<AgentSheet | null>(null);
   const [activeSheetLoading, setActiveSheetLoading] = useState(false);
+
+  // Estado de ficha compartilhada via ?importar=<id> ou ?importarData=<base64>
+  const [incomingShare, setIncomingShare] = useState<Partial<AgentSheet> | null>(
+    null
+  );
+  const [incomingShareLoading, setIncomingShareLoading] = useState(false);
+  const [incomingShareError, setIncomingShareError] = useState('');
+
+  const clearImportParamsFromUrl = () => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('importar');
+      url.searchParams.delete('importarData');
+      window.history.replaceState(route, '', url.pathname + url.search);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const importId = params.get('importar')?.trim();
+    const importData = params.get('importarData')?.trim();
+
+    if (importData) {
+      try {
+        const decoded = decodeShareDataParam(importData);
+        setIncomingShare(decoded);
+        setIncomingShareError('');
+      } catch {
+        setIncomingShareError('Link de ficha compartilhada inválido ou corrompido.');
+      }
+      return;
+    }
+
+    if (importId) {
+      setIncomingShareLoading(true);
+      setIncomingShareError('');
+      getSheetOnce(importId)
+        .then((found) => {
+          if (!found) {
+            setIncomingShareError(
+              'Não foi possível encontrar essa ficha compartilhada.'
+            );
+          } else {
+            setIncomingShare(found);
+          }
+        })
+        .catch(() => {
+          setIncomingShareError('Erro ao carregar a ficha compartilhada.');
+        })
+        .finally(() => {
+          setIncomingShareLoading(false);
+        });
+    }
+  }, []);
 
   const navigate = (next: RouteState, replace = false) => {
     setRoute(next);
@@ -147,6 +208,28 @@ export function App() {
     navigate({ view: 'sheet', sheetId: created.id }, true);
   };
 
+  const handleImportSheetRaw = async (raw: unknown) => {
+    if (!user) return;
+    const normalized = normalizeImportedSheet(raw, user);
+    await saveAgentSheet(normalized);
+    navigate({ view: 'sheet', sheetId: normalized.id });
+  };
+
+  const handleAcceptIncomingShare = async () => {
+    if (!user || !incomingShare) return;
+    const normalized = normalizeImportedSheet(incomingShare, user);
+    await saveAgentSheet(normalized);
+    setIncomingShare(null);
+    clearImportParamsFromUrl();
+    navigate({ view: 'sheet', sheetId: normalized.id });
+  };
+
+  const handleDismissIncomingShare = () => {
+    setIncomingShare(null);
+    setIncomingShareError('');
+    clearImportParamsFromUrl();
+  };
+
   const handleDuplicateSheet = async (sheet: AgentSheet) => {
     if (!user) return;
     const copy: AgentSheet = {
@@ -212,6 +295,11 @@ export function App() {
       sheets={sheets}
       sheetsLoading={sheetsLoading}
       sheetsError={sheetsError}
+      incomingShare={incomingShare}
+      incomingShareLoading={incomingShareLoading}
+      incomingShareError={incomingShareError}
+      onAcceptIncomingShare={handleAcceptIncomingShare}
+      onDismissIncomingShare={handleDismissIncomingShare}
       onSignIn={async () => {
         await signInWithGoogle();
       }}
@@ -220,6 +308,7 @@ export function App() {
         await signOutUser();
       }}
       onOpenCreate={() => navigate({ view: 'create' })}
+      onImportSheetRaw={handleImportSheetRaw}
       onDuplicateSheet={handleDuplicateSheet}
       onDeleteSheet={handleDeleteSheet}
       onSelectSheet={(id) => navigate({ view: 'sheet', sheetId: id })}

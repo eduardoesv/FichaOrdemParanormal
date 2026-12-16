@@ -1,18 +1,28 @@
 import {
   BookOpen,
+  Check,
   Copy,
+  Download,
   FileText,
   Loader2,
   LogOut,
   Plus,
+  Share2,
   Shield,
   Sparkles,
   Trash2,
+  Upload,
   User,
+  X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { isFirebaseConfigured } from '../services/firebase';
 import type { AgentSheet, UserProfile } from '../types';
+import {
+  buildShareCopyLink,
+  downloadSheetJson,
+  parseImportedSheetFile,
+} from '../utils/sheetTransfer';
 
 interface AgentsHomeProps {
   user: UserProfile | null;
@@ -20,9 +30,15 @@ interface AgentsHomeProps {
   sheets: AgentSheet[];
   sheetsLoading: boolean;
   sheetsError: string;
+  incomingShare: Partial<AgentSheet> | null;
+  incomingShareLoading: boolean;
+  incomingShareError: string;
+  onAcceptIncomingShare: () => Promise<void>;
+  onDismissIncomingShare: () => void;
   onSignIn: () => Promise<void>;
   onSignOut: () => Promise<void>;
   onOpenCreate: () => void;
+  onImportSheetRaw: (raw: unknown) => Promise<void>;
   onDuplicateSheet: (sheet: AgentSheet) => Promise<void>;
   onDeleteSheet: (sheet: AgentSheet) => Promise<void>;
   onSelectSheet: (sheetId: string) => void;
@@ -34,15 +50,57 @@ export function AgentsHome({
   sheets,
   sheetsLoading,
   sheetsError,
+  incomingShare,
+  incomingShareLoading,
+  incomingShareError,
+  onAcceptIncomingShare,
+  onDismissIncomingShare,
   onSignIn,
   onSignOut,
   onOpenCreate,
+  onImportSheetRaw,
   onDuplicateSheet,
   onDeleteSheet,
   onSelectSheet,
 }: AgentsHomeProps) {
   const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [importError, setImportError] = useState('');
+  const [importingFile, setImportingFile] = useState(false);
+  const [acceptingShare, setAcceptingShare] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImportError('');
+    setImportingFile(true);
+    try {
+      const raw = await parseImportedSheetFile(file);
+      await onImportSheetRaw(raw);
+    } catch (err) {
+      setImportError(
+        (err as Error).message || 'Não foi possível importar o arquivo JSON.'
+      );
+    } finally {
+      setImportingFile(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleShareCopy = async (sheet: AgentSheet) => {
+    const link = buildShareCopyLink(sheet, isFirebaseConfigured);
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      window.prompt('Copie o link para compartilhar esta ficha:', link);
+    }
+    setCopiedId(sheet.id);
+    window.setTimeout(() => {
+      setCopiedId((prev) => (prev === sheet.id ? null : prev));
+    }, 2200);
+  };
 
   const handleLogin = async () => {
     setAuthError('');
@@ -119,6 +177,95 @@ export function AgentsHome({
           </div>
         )}
 
+        {/* Banner de Ficha Compartilhada Recebida via Link */}
+        {incomingShareLoading && (
+          <div className="mb-6 flex items-center gap-2 rounded-xl border border-purple-500/35 bg-purple-600/10 px-4 py-3 text-xs text-purple-200">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Carregando ficha compartilhada...
+          </div>
+        )}
+
+        {incomingShareError && (
+          <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+            <span>{incomingShareError}</span>
+            <button
+              type="button"
+              onClick={onDismissIncomingShare}
+              className="rounded p-1 hover:bg-rose-500/20"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        {incomingShare && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-purple-500/50 bg-purple-950/25 px-5 py-4 shadow-lg">
+            <div className="flex items-center gap-3.5">
+              {incomingShare.avatarUrl ? (
+                <img
+                  src={incomingShare.avatarUrl}
+                  alt={incomingShare.name || 'Agente'}
+                  className="h-12 w-12 rounded-xl object-cover ring-1 ring-purple-400/40"
+                />
+              ) : (
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-600/20 text-purple-300">
+                  <User className="h-6 w-6" />
+                </div>
+              )}
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-purple-300">
+                  Ficha compartilhada com você
+                </div>
+                <div className="text-base font-extrabold text-white">
+                  {incomingShare.name || 'Agente'}
+                </div>
+                <div className="text-xs text-zinc-400">
+                  {incomingShare.className || 'Combatente'}
+                  {incomingShare.trailName ? ` (${incomingShare.trailName})` : ''}
+                  {incomingShare.origin ? ` • ${incomingShare.origin}` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {user ? (
+                <button
+                  type="button"
+                  disabled={acceptingShare}
+                  onClick={async () => {
+                    setAcceptingShare(true);
+                    try {
+                      await onAcceptIncomingShare();
+                    } finally {
+                      setAcceptingShare(false);
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-purple-500 disabled:opacity-50"
+                >
+                  {acceptingShare ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Plus className="h-4 w-4" />
+                  )}
+                  Adicionar aos Meus Agentes
+                </button>
+              ) : (
+                <span className="text-xs font-semibold text-purple-200">
+                  Entre abaixo para salvar esta ficha na sua conta
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={onDismissIncomingShare}
+                title="Dispensar"
+                className="rounded-lg border border-zinc-700 p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {authLoading ? (
           <div className="flex items-center justify-center py-24 text-zinc-400">
             <Loader2 className="mr-2 h-5 w-5 animate-spin text-purple-400" />
@@ -188,15 +335,50 @@ export function AgentsHome({
                   Selecione uma ficha para jogar ou crie um novo personagem.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onOpenCreate}
-                className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-500"
-              >
-                <Plus className="h-4 w-4" />
-                Novo Agente
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={handleImportFile}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  disabled={importingFile}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-bold text-zinc-200 transition hover:border-purple-500/60 hover:text-white disabled:opacity-50"
+                >
+                  {importingFile ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Upload className="h-4 w-4 text-purple-400" />
+                  )}
+                  Subir Ficha (.json)
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenCreate}
+                  className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-500"
+                >
+                  <Plus className="h-4 w-4" />
+                  Novo Agente
+                </button>
+              </div>
             </div>
+
+            {importError && (
+              <div className="flex items-center justify-between rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+                <span>{importError}</span>
+                <button
+                  type="button"
+                  onClick={() => setImportError('')}
+                  className="rounded p-1 hover:bg-rose-500/20"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
 
             {sheetsError && (
               <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
@@ -250,8 +432,8 @@ export function AgentsHome({
                           </h3>
                           <p className="truncate text-xs text-zinc-400">
                             {sheet.className}
-                            {sheet.trailName ? ` (${sheet.trailName})` : ''} •{' '}
-                            {sheet.origin}
+                            {sheet.trailName ? ` (${sheet.trailName})` : ''}
+                            {sheet.origin ? ` • ${sheet.origin}` : ''}
                           </p>
                           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
                             {sheet.className === 'Sobrevivente' ? (
@@ -298,6 +480,34 @@ export function AgentsHome({
                       </button>
 
                       <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => downloadSheetJson(sheet)}
+                          title="Baixar ficha (.json)"
+                          className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-800 hover:text-zinc-200"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleShareCopy(sheet)}
+                          title={
+                            copiedId === sheet.id
+                              ? 'Link copiado!'
+                              : 'Compartilhar link para outra pessoa copiar esta ficha'
+                          }
+                          className={`rounded-lg p-1.5 transition ${
+                            copiedId === sheet.id
+                              ? 'bg-emerald-500/15 text-emerald-400'
+                              : 'text-zinc-500 hover:bg-zinc-800 hover:text-purple-300'
+                          }`}
+                        >
+                          {copiedId === sheet.id ? (
+                            <Check className="h-3.5 w-3.5" />
+                          ) : (
+                            <Share2 className="h-3.5 w-3.5" />
+                          )}
+                        </button>
                         <button
                           type="button"
                           onClick={() => onDuplicateSheet(sheet)}

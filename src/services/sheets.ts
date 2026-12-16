@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   onSnapshot,
   query,
   setDoc,
@@ -242,6 +243,16 @@ export async function createAgentSheet(
 
   await saveAgentSheet(sheet);
   return sheet;
+}
+
+export async function getSheetOnce(sheetId: string): Promise<AgentSheet | null> {
+  if (isFirebaseConfigured && db) {
+    const snap = await getDoc(doc(db, AGENTS_COLLECTION, sheetId));
+    if (!snap.exists()) return null;
+    return { ...(snap.data() as AgentSheet), id: snap.id };
+  }
+  const all = readLocalAgents();
+  return all[sheetId] ?? null;
 }
 
 export async function saveAgentSheet(sheet: AgentSheet): Promise<void> {
