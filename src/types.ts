@@ -97,7 +97,13 @@ export interface AppliedItemMod {
 export interface AgentInventoryItem {
   id: string;
   name: string;
-  type: 'Arma' | 'Munição' | 'Proteção' | 'Geral' | 'Item Amaldiçoado';
+  type:
+    | 'Arma'
+    | 'Munição'
+    | 'Proteção'
+    | 'Geral'
+    | 'Item Paranormal'
+    | 'Item Amaldiçoado';
   proficiency?: string;
   grip?: string;
   category: '0' | 'I' | 'II' | 'III' | 'IV';
@@ -183,6 +189,7 @@ export interface AgentSheet {
   trailName: string;
   useDetermination?: boolean; // true = Pontos de Determinação (PD) no lugar de Sanidade + PE
   separateLevelAndNex?: boolean; // true = Nível e NEX separados (SaH)
+  autoConsumeRitualPe?: boolean; // true = consome PE/PD automaticamente ao rolar dados de rituais
   useHorrorRules?: boolean; // legado (fallback para fichas antigas)
   level: number;
   stage?: number; // 1..5 para a classe Sobrevivente

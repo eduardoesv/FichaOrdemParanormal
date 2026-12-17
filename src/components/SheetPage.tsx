@@ -477,7 +477,13 @@ function itemSupportsSkillBonus(it: AgentInventoryItem): boolean {
     return true;
   }
   if (it.skillBonusTarget || (it.skillBonusValue ?? 0) > 0) return true;
-  if (it.type === 'Geral' || it.type === 'Item Amaldiçoado') return true;
+  if (
+    it.type === 'Geral' ||
+    it.type === 'Item Paranormal' ||
+    it.type === 'Item Amaldiçoado'
+  ) {
+    return true;
+  }
   return (it.appliedMods ?? []).some((m) => {
     const ml = m.name.toLowerCase();
     return (
@@ -713,6 +719,7 @@ export function SheetPage({
   const [showSpecialTrainingModal, setShowSpecialTrainingModal] = useState(false);
   const [showConditionsModal, setShowConditionsModal] = useState(false);
   const [conditionSearch, setConditionSearch] = useState('');
+  const [expandedConditionId, setExpandedConditionId] = useState<string | null>(null);
   const [activatingSpec, setActivatingSpec] = useState<ActivatableSpec | null>(null);
   const [selectedTierId, setSelectedTierId] = useState<string>('');
   const [selectedTargetWeaponId, setSelectedTargetWeaponId] =
@@ -918,6 +925,61 @@ export function SheetPage({
           : [...cur, condId],
       };
     });
+  };
+
+  const getRitualCastCost = (
+    rit: AgentRitual,
+    tier: 'normal' | 'discente' | 'verdadeiro'
+  ): number => {
+    const baseByCircle: Record<number, number> = { 1: 1, 2: 3, 3: 6, 4: 10 };
+    const base = baseByCircle[rit.circle] ?? 1;
+    let extra = 0;
+    if (tier === 'discente') {
+      const m = (rit.discente || '').match(/\+(\d+)\s*P[ED]/i);
+      extra = m ? parseInt(m[1], 10) : 2;
+    } else if (tier === 'verdadeiro') {
+      const m = (rit.verdadeiro || '').match(/\+(\d+)\s*P[ED]/i);
+      extra = m ? parseInt(m[1], 10) : 5;
+    }
+    return base + extra + conditionImpact.peCostIncrease;
+  };
+
+  const handleRollRitual = (
+    rit: AgentRitual,
+    tier: 'normal' | 'discente' | 'verdadeiro',
+    formula: string
+  ) => {
+    const tierLabel =
+      tier === 'normal'
+        ? 'Normal'
+        : tier === 'discente'
+          ? 'Discente'
+          : 'Verdadeiro';
+    const cost = getRitualCastCost(rit, tier);
+    const barKey = ruleFlags.useDetermination ? 'pd' : 'pe';
+    const barLabel = ruleFlags.useDetermination ? 'PD' : 'PE';
+
+    if (localSheet.autoConsumeRitualPe && !readOnly) {
+      const currentPool = localSheet[barKey].current;
+      if (currentPool < cost) {
+        setPeWarning(
+          `${barLabel} insuficiente (${currentPool}/${cost}) para ${rit.name} (${tierLabel}) — barra zerada!`
+        );
+        window.setTimeout(() => setPeWarning(null), 5000);
+      }
+      updateSheet((prev) => ({
+        ...prev,
+        [barKey]: {
+          ...prev[barKey],
+          current: Math.max(0, prev[barKey].current - cost),
+        },
+      }));
+    }
+
+    const label = localSheet.autoConsumeRitualPe
+      ? `${rit.name} (${tierLabel} · -${cost} ${barLabel})`
+      : `${rit.name} (${tierLabel})`;
+    showRoll(rollDiceFormula(label, formula));
   };
 
   const getItemDefenseBonus = (it: AgentInventoryItem): number => {
@@ -4125,79 +4187,110 @@ export function SheetPage({
                           )}
                         </div>
 
-                        {/* Rolagens rápidas Normal / Discente / Verdadeiro */}
-                        {(rit.normalRoll ||
-                          rit.discenteRoll ||
-                          rit.verdadeiroRoll) && (
-                          <div className="mt-2.5 flex flex-wrap gap-5 pl-6 text-xs">
-                            {rit.normalRoll && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  showRoll(
-                                    rollDiceFormula(
-                                      `${rit.name} (Normal)`,
+                        {/* Rolagens rápidas Normal / Discente / Verdadeiro (somente rituais de dano direto ou cura) */}
+                        {!rit.name.toLowerCase().includes('amaldiçoar arma') &&
+                          (rit.normalRoll ||
+                            rit.discenteRoll ||
+                            rit.verdadeiroRoll) && (
+                            <div className="mt-2.5 flex flex-wrap gap-5 pl-6 text-xs">
+                              {rit.normalRoll && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleRollRitual(
+                                      rit,
+                                      'normal',
                                       rit.normalRoll
                                     )
-                                  )
-                                }
-                                className="text-left hover:text-purple-300"
-                              >
-                                <div className="text-[10px] font-bold uppercase text-zinc-400">
-                                  Normal
-                                </div>
-                                <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
-                                  {rit.normalRoll}
-                                  <Dices className="h-3.5 w-3.5 text-zinc-400" />
-                                </div>
-                              </button>
-                            )}
-                            {rit.discenteRoll && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  showRoll(
-                                    rollDiceFormula(
-                                      `${rit.name} (Discente)`,
+                                  }
+                                  title={
+                                    localSheet.autoConsumeRitualPe
+                                      ? `Rolar Normal (${rit.normalRoll}) · Consome ${getRitualCastCost(rit, 'normal')} ${ruleFlags.useDetermination ? 'PD' : 'PE'}`
+                                      : `Rolar Normal (${rit.normalRoll})`
+                                  }
+                                  className="text-left hover:text-purple-300"
+                                >
+                                  <div className="text-[10px] font-bold uppercase text-zinc-400">
+                                    Normal
+                                    {localSheet.autoConsumeRitualPe && (
+                                      <span className="ml-1 text-purple-300">
+                                        ({getRitualCastCost(rit, 'normal')}{' '}
+                                        {ruleFlags.useDetermination ? 'PD' : 'PE'})
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
+                                    {rit.normalRoll}
+                                    <Dices className="h-3.5 w-3.5 text-zinc-400" />
+                                  </div>
+                                </button>
+                              )}
+                              {rit.discenteRoll && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleRollRitual(
+                                      rit,
+                                      'discente',
                                       rit.discenteRoll
                                     )
-                                  )
-                                }
-                                className="text-left hover:text-purple-300"
-                              >
-                                <div className="text-[10px] font-bold uppercase text-zinc-400">
-                                  Discente
-                                </div>
-                                <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
-                                  {rit.discenteRoll}
-                                  <Dices className="h-3.5 w-3.5 text-zinc-400" />
-                                </div>
-                              </button>
-                            )}
-                            {rit.verdadeiroRoll && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  showRoll(
-                                    rollDiceFormula(
-                                      `${rit.name} (Verdadeiro)`,
+                                  }
+                                  title={
+                                    localSheet.autoConsumeRitualPe
+                                      ? `Rolar Discente (${rit.discenteRoll}) · Consome ${getRitualCastCost(rit, 'discente')} ${ruleFlags.useDetermination ? 'PD' : 'PE'}`
+                                      : `Rolar Discente (${rit.discenteRoll})`
+                                  }
+                                  className="text-left hover:text-purple-300"
+                                >
+                                  <div className="text-[10px] font-bold uppercase text-zinc-400">
+                                    Discente
+                                    {localSheet.autoConsumeRitualPe && (
+                                      <span className="ml-1 text-purple-300">
+                                        ({getRitualCastCost(rit, 'discente')}{' '}
+                                        {ruleFlags.useDetermination ? 'PD' : 'PE'})
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
+                                    {rit.discenteRoll}
+                                    <Dices className="h-3.5 w-3.5 text-zinc-400" />
+                                  </div>
+                                </button>
+                              )}
+                              {rit.verdadeiroRoll && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleRollRitual(
+                                      rit,
+                                      'verdadeiro',
                                       rit.verdadeiroRoll
                                     )
-                                  )
-                                }
-                                className="text-left hover:text-purple-300"
-                              >
-                                <div className="text-[10px] font-bold uppercase text-zinc-400">
-                                  Verdadeiro
-                                </div>
-                                <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
-                                  {rit.verdadeiroRoll}
-                                  <Dices className="h-3.5 w-3.5 text-zinc-400" />
-                                </div>
-                              </button>
-                            )}
-                          </div>
-                        )}
+                                  }
+                                  title={
+                                    localSheet.autoConsumeRitualPe
+                                      ? `Rolar Verdadeiro (${rit.verdadeiroRoll}) · Consome ${getRitualCastCost(rit, 'verdadeiro')} ${ruleFlags.useDetermination ? 'PD' : 'PE'}`
+                                      : `Rolar Verdadeiro (${rit.verdadeiroRoll})`
+                                  }
+                                  className="text-left hover:text-purple-300"
+                                >
+                                  <div className="text-[10px] font-bold uppercase text-zinc-400">
+                                    Verdadeiro
+                                    {localSheet.autoConsumeRitualPe && (
+                                      <span className="ml-1 text-purple-300">
+                                        ({getRitualCastCost(rit, 'verdadeiro')}{' '}
+                                        {ruleFlags.useDetermination ? 'PD' : 'PE'})
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
+                                    {rit.verdadeiroRoll}
+                                    <Dices className="h-3.5 w-3.5 text-zinc-400" />
+                                  </div>
+                                </button>
+                              )}
+                            </div>
+                          )}
                       </div>
 
                       {open && (
@@ -4477,6 +4570,7 @@ export function SheetPage({
                       'Munição',
                       'Proteção',
                       'Geral',
+                      'Item Paranormal',
                       'Item Amaldiçoado',
                     ] as AgentInventoryItem['type'][]
                   ).map((t) => (
@@ -4486,7 +4580,11 @@ export function SheetPage({
                       onClick={() => handleAddBlankItem(t)}
                       className="rounded border border-purple-500/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 hover:bg-purple-600/20"
                     >
-                      {t === 'Item Amaldiçoado' ? 'Item Amald.' : t}
+                      {t === 'Item Amaldiçoado'
+                        ? 'Item Amald.'
+                        : t === 'Item Paranormal'
+                          ? 'Item Paran.'
+                          : t}
                     </button>
                   ))}
                 </div>
@@ -5262,6 +5360,7 @@ export function SheetPage({
                     <option value="Proteção">Proteção</option>
                     <option value="Munição">Munição</option>
                     <option value="Geral">Geral</option>
+                    <option value="Item Paranormal">Item Paranormal</option>
                     <option value="Item Amaldiçoado">Item Amaldiçoado</option>
                   </select>
                 </div>
@@ -6016,44 +6115,69 @@ export function SheetPage({
                     .includes(conditionSearch.trim().toLowerCase())
               ).map((cond) => {
                 const active = (localSheet.conditions ?? []).includes(cond.id);
+                const isOpen = expandedConditionId === cond.id;
                 return (
-                  <button
+                  <div
                     key={cond.id}
-                    type="button"
-                    onClick={() => toggleCondition(cond.id)}
-                    className={`flex w-full items-start justify-between gap-3 rounded-lg border p-3 text-left transition ${
+                    className={`rounded-lg border transition ${
                       active
                         ? 'border-rose-500 bg-rose-950/35'
                         : 'border-zinc-800 bg-[#141418] hover:border-zinc-600'
                     }`}
                   >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-white">
-                          {cond.name}
-                        </span>
-                        <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
-                          {cond.category}
-                        </span>
-                        <SourceBadge source={cond.source} />
-                      </div>
-                      <div className="mt-0.5 text-[11px] font-semibold text-amber-300">
-                        {cond.shortEffect}
-                      </div>
-                      <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                    <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedConditionId(isOpen ? null : cond.id)
+                        }
+                        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                      >
+                        {isOpen ? (
+                          <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                        )}
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-sm font-bold text-white">
+                              {cond.name}
+                            </span>
+                            <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
+                              {cond.category}
+                            </span>
+                            <SourceBadge source={cond.source} />
+                          </div>
+                          <div className="mt-0.5 truncate text-[11px] font-semibold text-amber-300">
+                            {cond.shortEffect}
+                          </div>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleCondition(cond.id)}
+                        title={
+                          active
+                            ? `Remover ${cond.name}`
+                            : `Aplicar ${cond.name}`
+                        }
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded border transition ${
+                          active
+                            ? 'border-rose-400 bg-rose-600 text-white'
+                            : 'border-zinc-600 bg-zinc-900 text-transparent hover:border-zinc-400'
+                        }`}
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+
+                    {isOpen && (
+                      <div className="border-t border-zinc-800/80 px-3.5 py-2.5 text-[11px] leading-relaxed text-zinc-300">
                         {cond.description}
-                      </p>
-                    </div>
-                    <div
-                      className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
-                        active
-                          ? 'border-rose-400 bg-rose-600 text-white'
-                          : 'border-zinc-600 bg-zinc-900 text-transparent'
-                      }`}
-                    >
-                      <Check className="h-3.5 w-3.5" />
-                    </div>
-                  </button>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -6368,6 +6492,29 @@ export function SheetPage({
                         });
                       });
                     }}
+                    className="h-4 w-4 shrink-0 accent-purple-500"
+                  />
+                </label>
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
+                  <div>
+                    <div className="font-bold text-white">
+                      Consumir PE/PD ao rolar rituais
+                    </div>
+                    <div className="text-[11px] text-zinc-400">
+                      Desconta automaticamente o custo Normal, Discente ou
+                      Verdadeiro (e +1 se Alquebrado) ao clicar nas rolagens de
+                      dano/cura dos rituais.
+                    </div>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(localSheet.autoConsumeRitualPe)}
+                    onChange={(e) =>
+                      updateSheet((p) => ({
+                        ...p,
+                        autoConsumeRitualPe: e.target.checked,
+                      }))
+                    }
                     className="h-4 w-4 shrink-0 accent-purple-500"
                   />
                 </label>

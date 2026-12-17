@@ -65,7 +65,6 @@ export function RitualCatalogModal({
     'Morte',
     'Sangue',
     'Medo',
-    'Varia',
   ];
 
   const filtered = useMemo(() => {
@@ -73,8 +72,7 @@ export function RitualCatalogModal({
     return RITUAIS.filter((r) => {
       if (element !== 'Todos') {
         const matchesEl =
-          r.element === element ||
-          (element !== 'Varia' && r.elements?.includes(element));
+          r.element === element || Boolean(r.elements?.includes(element));
         if (!matchesEl) return false;
       }
       if (circle !== 0 && r.circle !== circle) return false;
@@ -556,6 +554,7 @@ const EQUIP_TYPES: Array<CatalogEquipment['type']> = [
   'Munição',
   'Proteção',
   'Geral',
+  'Item Paranormal',
   'Item Amaldiçoado',
 ];
 const EQUIP_CATEGORIES: Array<CatalogEquipment['category']> = ['0', 'I', 'II', 'III', 'IV'];

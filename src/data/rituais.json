@@ -62,9 +62,9 @@
     "description": "Quando aprender este ritual, escolha um elemento entre Conhecimento, Energia, Morte e Sangue. Este ritual passa a ser do elemento escolhido. Você imbui a arma ou munições com o elemento, fazendo com que causem +1d6 de dano do tipo do elemento.",
     "discente": "Discente (+2 PE): muda o bônus de dano para +2d6. Requer 2º círculo.",
     "verdadeiro": "Verdadeiro (+5 PE): muda o bônus de dano para +4d6. Requer 3º círculo e afinidade.",
-    "normalRoll": "1d6",
-    "discenteRoll": "2d6",
-    "verdadeiroRoll": "4d6",
+    "normalRoll": null,
+    "discenteRoll": null,
+    "verdadeiroRoll": null,
     "symbolUrl": "/symbols/sym-op-p134-1951.png",
     "source": "OPp134"
   },

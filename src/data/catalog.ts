@@ -77,7 +77,13 @@ export interface CatalogRitual {
 export interface CatalogEquipment {
   id: string;
   name: string;
-  type: 'Arma' | 'Munição' | 'Proteção' | 'Geral' | 'Item Amaldiçoado';
+  type:
+    | 'Arma'
+    | 'Munição'
+    | 'Proteção'
+    | 'Geral'
+    | 'Item Paranormal'
+    | 'Item Amaldiçoado';
   proficiency?: string;
   grip?: string;
   element?: string;
