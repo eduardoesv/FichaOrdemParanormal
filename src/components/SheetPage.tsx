@@ -1,4 +1,5 @@
 import {
+  AlertTriangle,
   ArrowLeft,
   Check,
   ChevronDown,
@@ -16,6 +17,7 @@ import {
   Trash2,
   User,
   X,
+  Zap,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
@@ -29,6 +31,7 @@ import {
   type CatalogRitual,
 } from '../data/catalog';
 import type {
+  ActiveSheetEffect,
   AgentAbility,
   AgentAttack,
   AgentInventoryItem,
@@ -41,6 +44,14 @@ import type {
   RollToastEntry,
   TrainingDegree,
 } from '../types';
+import {
+  getActivatableAbilitySpec,
+  getActivatableRitualSpec,
+  sumActiveEffects,
+  type ActivatableSpec,
+  type ActivatableTier,
+} from '../utils/activeEffects';
+import { CONDITIONS, computeConditionEffects } from '../utils/conditions';
 import { rollDiceFormula, rollOrdemTest } from '../utils/dice';
 import { compressImageToDataUrl } from '../utils/image';
 import {
@@ -134,6 +145,81 @@ const DAMAGE_TYPE_OPTIONS = [
   'Perfuração',
   'Químico',
   'Sangue',
+];
+
+interface CombatManeuver {
+  id: string;
+  name: string;
+  skillId: 'luta' | 'enganacao';
+  summary: string;
+  source: string;
+  description: string;
+}
+
+const COMBAT_MANEUVERS: CombatManeuver[] = [
+  {
+    id: 'agarrar',
+    name: 'Agarrar',
+    skillId: 'luta',
+    summary: 'Teste oposto de Luta · Apenas desarmado',
+    source: 'OPp95',
+    description:
+      'Você usa uma mão para segurar um ser (por seu braço, sua roupa etc.). Um ser agarrado fica desprevenido e imóvel, sofre -1d20 nos testes de ataque e só pode atacar com armas leves. Ele pode se soltar com uma ação padrão, vencendo um teste de manobra oposto. Enquanto agarra um ser, você fica com uma mão ocupada e move-se metade do deslocamento normal (arrastando o ser). Você pode soltá-lo com uma ação livre e pode atacá-lo com sua mão livre ou substituir um ataque por um teste de manobra para causar dano de impacto igual a um ataque desarmado.\nSó é possível agarrar com um ataque desarmado. Ataques à distância contra um alvo envolvido em agarrar têm 50% de chance de atingir o alvo errado.',
+  },
+  {
+    id: 'derrubar',
+    name: 'Derrubar',
+    skillId: 'luta',
+    summary: 'Teste oposto de Luta · Deixa o alvo caído',
+    source: 'OPp95',
+    description:
+      'Você deixa o alvo caído. Esta queda normalmente não causa dano. Se você vencer o teste oposto por 5 pontos ou mais, derruba o oponente com tanta força que também o empurra um quadrado (1,5m) em uma direção à sua escolha. Se isso o jogar além de um parapeito ou precipício, ele pode fazer um teste de Reflexos (DT 20) para se agarrar numa beirada.',
+  },
+  {
+    id: 'desarmar',
+    name: 'Desarmar',
+    skillId: 'luta',
+    summary: 'Teste oposto de Luta · Derruba um item segurado',
+    source: 'OPp95',
+    description:
+      'Você derruba um item que o ser esteja segurando. Normalmente o item cai no mesmo lugar em que o alvo está (a menos que o alvo esteja voando, sobre uma ponte etc.). Se você vencer o teste oposto por 5 pontos ou mais, derruba o item com tanta força que também o empurra um quadrado (1,5m) em uma direção à sua escolha.',
+  },
+  {
+    id: 'empurrar',
+    name: 'Empurrar',
+    skillId: 'luta',
+    summary: 'Teste oposto de Luta · Empurra 1,5m (+1,5m/5 pts)',
+    source: 'OPp95',
+    description:
+      'Você empurra o ser 1,5m. Para cada 5 pontos de diferença entre os testes, você empurra o alvo mais 1,5m. Você pode gastar uma ação de movimento para avançar junto com o ser (até o limite do seu deslocamento).',
+  },
+  {
+    id: 'quebrar',
+    name: 'Quebrar',
+    skillId: 'luta',
+    summary: 'Teste oposto de Luta · Atinge item segurado',
+    source: 'OPp95',
+    description:
+      'Você atinge um item que o ser esteja segurando. Se vencer o teste de manobra oposto, causa o dano do seu ataque diretamente ao objeto (aplicando a RD e PV do objeto conforme a regra de Quebrando Objetos).',
+  },
+  {
+    id: 'atropelar',
+    name: 'Atropelar',
+    skillId: 'luta',
+    summary: 'Ação padrão em movimento (ou livre em investida)',
+    source: 'OPp95',
+    description:
+      'Você usa uma ação padrão durante um movimento para avançar pelo espaço ocupado por um ser. O ser pode lhe dar passagem ou resistir. Se der passagem, você avança pelo espaço dele sem teste. Se resistir, faça um teste de manobra oposto: se você vencer, deixa o ser caído e continua seu avanço; se o alvo vencer, continua de pé e impede seu avanço. Atropelar é uma ação livre se tentada durante uma investida.',
+  },
+  {
+    id: 'fintar',
+    name: 'Fintar',
+    skillId: 'enganacao',
+    summary: 'Enganação oposto a Reflexos · Alcance curto',
+    source: 'OPp96',
+    description:
+      'Faça um teste de Enganação oposto ao teste de Reflexos de um ser em alcance curto. Se você passar, ele fica desprevenido contra seu próximo ataque, mas apenas até o fim de seu próximo turno.',
+  },
 ];
 
 function bumpItemCategory(
@@ -616,6 +702,8 @@ export function SheetPage({
   const [expandedAbilityId, setExpandedAbilityId] = useState<string | null>(null);
   const [expandedRitualId, setExpandedRitualId] = useState<string | null>(null);
   const [expandedItemId, setExpandedItemId] = useState<string | null>(null);
+  const [maneuversOpen, setManeuversOpen] = useState(false);
+  const [expandedManeuverId, setExpandedManeuverId] = useState<string | null>(null);
 
   // Modals
   const [showRitualCatalog, setShowRitualCatalog] = useState(false);
@@ -623,6 +711,15 @@ export function SheetPage({
   const [showEquipCatalog, setShowEquipCatalog] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showSpecialTrainingModal, setShowSpecialTrainingModal] = useState(false);
+  const [showConditionsModal, setShowConditionsModal] = useState(false);
+  const [conditionSearch, setConditionSearch] = useState('');
+  const [activatingSpec, setActivatingSpec] = useState<ActivatableSpec | null>(null);
+  const [selectedTierId, setSelectedTierId] = useState<string>('');
+  const [selectedTargetWeaponId, setSelectedTargetWeaponId] =
+    useState<string>('unarmed-default');
+  const [selectedEffectElement, setSelectedEffectElement] =
+    useState<string>('Conhecimento');
+  const [peWarning, setPeWarning] = useState<string | null>(null);
 
   const saveTimerRef = useRef<number | null>(null);
 
@@ -657,12 +754,171 @@ export function SheetPage({
     setRollToast(entry);
   };
 
-  // Valores derivados + automação passiva + itens equipados
+  // Valores derivados + automação passiva + itens equipados + condições + efeitos em cena
   const ruleFlags = getRuleFlags(localSheet);
   const passives = useMemo(
     () => sumActivePassiveBonuses(localSheet),
     [localSheet]
   );
+  const conditionImpact = useMemo(
+    () => computeConditionEffects(localSheet.conditions ?? []),
+    [localSheet.conditions]
+  );
+  const activeEffectsSummary = useMemo(
+    () => sumActiveEffects(localSheet.activeEffects ?? []),
+    [localSheet.activeEffects]
+  );
+
+  const rollSheetTest = (
+    label: string,
+    attrKey: AttributeKey,
+    bonus: number,
+    opts?: { skillId?: string; isAttack?: boolean; isMelee?: boolean }
+  ) => {
+    const cond = conditionImpact.getTestDiceMod(attrKey, opts);
+    let diceDelta = cond.diceDelta;
+    const tags = [...cond.reasons];
+
+    if (
+      activeEffectsSummary.sensoryDiceBonus > 0 &&
+      opts?.skillId &&
+      ['investigacao', 'luta', 'percepcao', 'pontaria'].includes(opts.skillId)
+    ) {
+      diceDelta += activeEffectsSummary.sensoryDiceBonus;
+      tags.push(`Fort. Sensorial (+${activeEffectsSummary.sensoryDiceBonus}d20)`);
+    }
+
+    const effectiveAttr = localSheet.attributes[attrKey] + diceDelta;
+    const fullLabel =
+      tags.length > 0 ? `${label} [${tags.join(', ')}]` : label;
+    showRoll(rollOrdemTest(fullLabel, effectiveAttr, bonus));
+  };
+
+  const combatTargetWeapons = useMemo(() => {
+    const list: Array<{ id: string; label: string }> = [
+      { id: 'unarmed-default', label: 'Ataque Desarmado' },
+    ];
+    for (const eff of activeEffectsSummary.grantedWeapons) {
+      if (eff.grantedWeapon) {
+        list.push({
+          id: eff.id,
+          label: `${eff.grantedWeapon.name} (Efeito ativo)`,
+        });
+      }
+    }
+    for (const it of localSheet.inventory) {
+      if (it.type === 'Arma' && it.equipped) {
+        list.push({ id: it.id, label: it.name });
+      }
+    }
+    return list;
+  }, [activeEffectsSummary.grantedWeapons, localSheet.inventory]);
+
+  const executeActivateEffect = (
+    spec: ActivatableSpec,
+    tier: ActivatableTier,
+    targetWeaponId?: string,
+    chosenElement?: string
+  ) => {
+    const baseCost = tier.peCost;
+    const totalCost =
+      baseCost > 0 ? baseCost + conditionImpact.peCostIncrease : 0;
+    const barKey = ruleFlags.useDetermination ? 'pd' : 'pe';
+    const barLabel = ruleFlags.useDetermination ? 'PD' : 'PE';
+    const currentPool = localSheet[barKey].current;
+
+    if (totalCost > 0 && currentPool < totalCost) {
+      setPeWarning(
+        `${barLabel} insuficiente (${currentPool}/${totalCost}) para ${spec.sourceName} — barra zerada!`
+      );
+      window.setTimeout(() => setPeWarning(null), 5000);
+    }
+
+    const newEffect: ActiveSheetEffect = {
+      ...spec.buildEffect({ tier, targetWeaponId, chosenElement }),
+      peCost: totalCost,
+    };
+
+    updateSheet((prev) => {
+      const prevEffects = prev.activeEffects ?? [];
+      const filtered = prevEffects.filter(
+        (e) =>
+          !(
+            e.sourceId === spec.sourceId &&
+            (e.targetWeaponId ?? '') === (targetWeaponId ?? '')
+          )
+      );
+      return {
+        ...prev,
+        [barKey]: {
+          ...prev[barKey],
+          current: Math.max(0, prev[barKey].current - totalCost),
+        },
+        activeEffects: [...filtered, newEffect],
+      };
+    });
+    setActivatingSpec(null);
+  };
+
+  const openActivationFlow = (spec: ActivatableSpec) => {
+    // Ativação direta em 1 clique se houver apenas 1 tier e não precisar de alvo/elemento
+    if (
+      spec.tiers.length === 1 &&
+      !spec.requiresWeaponTarget &&
+      !spec.requiresElementChoice
+    ) {
+      executeActivateEffect(spec, spec.tiers[0]);
+      return;
+    }
+    setActivatingSpec(spec);
+    setSelectedTierId(spec.tiers[0]?.id ?? '');
+    setSelectedTargetWeaponId(
+      combatTargetWeapons[1]?.id ?? combatTargetWeapons[0]?.id ?? 'unarmed-default'
+    );
+    setSelectedEffectElement(
+      spec.element && spec.element !== 'Varia' ? spec.element : 'Conhecimento'
+    );
+  };
+
+  const deactivateEffectById = (effectId: string) => {
+    updateSheet((prev) => ({
+      ...prev,
+      activeEffects: (prev.activeEffects ?? []).filter(
+        (e) => e.id !== effectId && e.targetWeaponId !== effectId
+      ),
+    }));
+  };
+
+  const deactivateEffectsBySource = (sourceId: string) => {
+    updateSheet((prev) => {
+      const removedIds = new Set(
+        (prev.activeEffects ?? [])
+          .filter((e) => e.sourceId === sourceId)
+          .map((e) => e.id)
+      );
+      return {
+        ...prev,
+        activeEffects: (prev.activeEffects ?? []).filter(
+          (e) =>
+            e.sourceId !== sourceId &&
+            (!e.targetWeaponId || !removedIds.has(e.targetWeaponId))
+        ),
+      };
+    });
+  };
+
+  const toggleCondition = (condId: string) => {
+    updateSheet((prev) => {
+      const cur = prev.conditions ?? [];
+      const exists = cur.includes(condId);
+      return {
+        ...prev,
+        conditions: exists
+          ? cur.filter((id) => id !== condId)
+          : [...cur, condId],
+      };
+    });
+  };
 
   const getItemDefenseBonus = (it: AgentInventoryItem): number => {
     if (typeof it.defenseBonus === 'number' && it.defenseBonus > 0) {
@@ -733,13 +989,16 @@ export function SheetPage({
   );
 
   const totalEquipDefense = equippedDefenseBonus + localSheet.defenseEquip;
-  const totalOtherDefense = localSheet.defenseOther + passives.defense;
+  const totalOtherDefense =
+    localSheet.defenseOther +
+    passives.defense +
+    activeEffectsSummary.defenseBonus -
+    conditionImpact.defensePenalty;
 
-  const defenseTotal =
-    10 +
-    localSheet.attributes.agi +
-    totalEquipDefense +
-    totalOtherDefense;
+  const defenseTotal = Math.max(
+    0,
+    10 + localSheet.attributes.agi + totalEquipDefense + totalOtherDefense
+  );
 
   const fortitudeSkill = localSheet.skills.find((s) => s.id === 'fortitude');
   const reflexosSkill = localSheet.skills.find((s) => s.id === 'reflexos');
@@ -1748,6 +2007,62 @@ export function SheetPage({
             </div>
           </div>
 
+          {/* Condições / Debuffs Ativos */}
+          <div className="rounded-lg border border-zinc-800/90 bg-[#1a1a1f]/70 p-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <AlertTriangle
+                  className={`h-3.5 w-3.5 ${
+                    (localSheet.conditions ?? []).length > 0
+                      ? 'text-amber-400'
+                      : 'text-zinc-500'
+                  }`}
+                />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  Condições
+                  {(localSheet.conditions ?? []).length > 0 &&
+                    ` (${(localSheet.conditions ?? []).length})`}
+                </span>
+              </div>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => setShowConditionsModal(true)}
+                  className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[10px] font-bold text-zinc-200 transition hover:border-purple-500 hover:text-purple-300"
+                >
+                  + Condições
+                </button>
+              )}
+            </div>
+            {(localSheet.conditions ?? []).length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {(localSheet.conditions ?? []).map((cid) => {
+                  const def = CONDITIONS.find((c) => c.id === cid);
+                  if (!def) return null;
+                  return (
+                    <span
+                      key={cid}
+                      title={`${def.name}: ${def.shortEffect}`}
+                      className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-950/50 px-2 py-0.5 text-[10px] font-bold text-rose-200"
+                    >
+                      {def.name}
+                      {!readOnly && (
+                        <button
+                          type="button"
+                          onClick={() => toggleCondition(cid)}
+                          className="ml-0.5 rounded hover:text-white"
+                          title={`Remover ${def.name}`}
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           {/* Proteção / Resistências / Proficiências */}
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2 border-b border-zinc-800 pb-1">
@@ -1823,8 +2138,9 @@ export function SheetPage({
             {localSheet.skills.map((skill) => {
               const itemBonusInfo = equippedItemBonuses.skillBonuses[skill.id];
               const itemBonus = itemBonusInfo?.total ?? 0;
-              const totalBonus = skill.training + skill.other + itemBonus;
-              const attrVal = localSheet.attributes[skill.attribute];
+              const effectBonus = activeEffectsSummary.allSkillsBonus;
+              const totalBonus =
+                skill.training + skill.other + itemBonus + effectBonus;
               const colorClass = TRAINING_COLOR[skill.training];
 
               return (
@@ -1835,12 +2151,11 @@ export function SheetPage({
                   <button
                     type="button"
                     onClick={() =>
-                      showRoll(
-                        rollOrdemTest(
-                          `${skill.name} (${ATTR_LABELS[skill.attribute]})`,
-                          attrVal,
-                          totalBonus
-                        )
+                      rollSheetTest(
+                        `${skill.name} (${ATTR_LABELS[skill.attribute]})`,
+                        skill.attribute,
+                        totalBonus,
+                        { skillId: skill.id }
                       )
                     }
                     className={`col-span-5 flex items-center gap-1.5 truncate text-left font-medium transition hover:text-purple-300 ${colorClass}`}
@@ -2029,7 +2344,646 @@ export function SheetPage({
                 </div>
               )}
 
+              {(localSheet.activeEffects ?? []).length > 0 && (
+                <div className="rounded-lg border border-purple-500/40 bg-purple-600/10 p-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
+                      <Zap className="h-3.5 w-3.5" />
+                      Efeitos Ativos em Cena ({(localSheet.activeEffects ?? []).length})
+                    </span>
+                    {!readOnly && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateSheet((p) => ({ ...p, activeEffects: [] }))
+                        }
+                        className="text-[10px] font-bold text-rose-400 hover:underline"
+                      >
+                        Encerrar Cena
+                      </button>
+                    )}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {(localSheet.activeEffects ?? []).map((eff) => {
+                      const targetName = eff.targetWeaponId
+                        ? combatTargetWeapons.find(
+                            (w) => w.id === eff.targetWeaponId
+                          )?.label
+                        : undefined;
+                      return (
+                        <span
+                          key={eff.id}
+                          title={eff.notes}
+                          className="inline-flex items-center gap-1 rounded border border-purple-500/40 bg-zinc-900/90 px-2 py-0.5 text-[10px] font-semibold text-purple-200"
+                        >
+                          {eff.sourceName}
+                          {eff.tierLabel ? ` (${eff.tierLabel})` : ''}
+                          {targetName ? ` → ${targetName}` : ''}
+                          {!readOnly && (
+                            <button
+                              type="button"
+                              onClick={() => deactivateEffectById(eff.id)}
+                              className="ml-0.5 text-zinc-400 hover:text-rose-400"
+                              title="Encerrar efeito"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          )}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="space-y-2.5">
+                {/* Ataque Desarmado Fixo (sempre disponível + herda Soqueira equipada + Mão Pesada + Artista Marcial + Efeitos) */}
+                {(() => {
+                  const matchesFilter =
+                    'ataque desarmado'
+                      .includes(attackFilter.toLowerCase()) ||
+                    'desarmado'.includes(attackFilter.toLowerCase()) ||
+                    'soqueira'.includes(attackFilter.toLowerCase());
+                  if (!matchesFilter) return null;
+
+                  const cardKey = 'unarmed-default';
+                  const open = expandedAttackId === cardKey;
+                  const lutaSkill = localSheet.skills.find(
+                    (s) => s.id === 'luta'
+                  );
+                  const equippedSoqueira = localSheet.inventory.find(
+                    (it) =>
+                      it.equipped &&
+                      it.name.toLowerCase().includes('soqueira')
+                  );
+                  const soqueiraMods = equippedSoqueira
+                    ? getActiveItemMods(equippedSoqueira)
+                    : [];
+
+                  let soqAttackBonus = 0;
+                  let soqDamageBonus = 0;
+                  let soqThreatBonus = 0;
+                  let soqDoubleThreat = false;
+                  const soqExtraDamages: ExtraDamageEntry[] = [];
+
+                  for (const mod of soqueiraMods) {
+                    const ml = mod.name.toLowerCase();
+                    if (ml.includes('certeira')) soqAttackBonus += 2;
+                    if (ml.includes('cruel')) soqDamageBonus += 2;
+                    if (ml.includes('perigosa')) soqThreatBonus += 2;
+                    if (ml.includes('predadora')) soqDoubleThreat = true;
+                    if (ml.includes('lancinante')) {
+                      soqExtraDamages.push({
+                        formula: '1d8',
+                        type: 'Sangue',
+                        multiplyOnCrit: true,
+                        source: mod.name,
+                      });
+                    }
+                    if (ml.includes('erosiva')) {
+                      soqExtraDamages.push({
+                        formula: '1d8',
+                        type: 'Morte',
+                        multiplyOnCrit: false,
+                        source: mod.name,
+                      });
+                    }
+                  }
+
+                  const baseDie = passives.unarmedDie ?? '1d3';
+                  const isLethal =
+                    Boolean(passives.unarmedDie) || Boolean(equippedSoqueira);
+                  const defaultUnarmedAttr: AttributeKey =
+                    passives.unarmedAgile &&
+                    localSheet.attributes.agi > localSheet.attributes.for
+                      ? 'agi'
+                      : 'for';
+                  const activeUnarmedAttr: AttributeKey =
+                    localSheet.unarmedAttribute ?? defaultUnarmedAttr;
+                  const attrForRoll = localSheet.attributes[activeUnarmedAttr];
+                  const attrLabel = ATTR_LABELS[activeUnarmedAttr];
+
+                  const unarmedBuffs =
+                    activeEffectsSummary.weaponBuffsByTarget['unarmed-default'];
+                  const allUnarmedExtras = [
+                    ...soqExtraDamages,
+                    ...(unarmedBuffs?.extraDamages ?? []),
+                  ];
+
+                  const totalAtkBonus =
+                    (lutaSkill ? lutaSkill.training + lutaSkill.other : 0) +
+                    (equippedItemBonuses.skillBonuses['luta']?.total ?? 0) +
+                    activeEffectsSummary.allSkillsBonus +
+                    activeEffectsSummary.attackBonus +
+                    soqAttackBonus +
+                    (unarmedBuffs?.attackBonus ?? 0);
+
+                  const totalFlatDmg =
+                    attrForRoll +
+                    (equippedSoqueira ? 1 : 0) +
+                    soqDamageBonus +
+                    passives.meleeDamage +
+                    activeEffectsSummary.meleeDamageBonus;
+
+                  const baseDmgFormula =
+                    totalFlatDmg > 0
+                      ? `${baseDie}+${totalFlatDmg}`
+                      : totalFlatDmg < 0
+                        ? `${baseDie}${totalFlatDmg}`
+                        : baseDie;
+
+                  let critThreat = Math.max(
+                    1,
+                    20 -
+                      soqThreatBonus -
+                      passives.meleeThreatBonus -
+                      (unarmedBuffs?.threatBonus ?? 0)
+                  );
+                  if (soqDoubleThreat) {
+                    const margin = Math.max(1, 21 - critThreat);
+                    critThreat = Math.max(1, critThreat - margin);
+                  }
+                  const critMult = 2 + (unarmedBuffs?.multBonus ?? 0);
+                  const critDisplay = `${critThreat}/x${critMult}`;
+
+                  const extraSuffix = allUnarmedExtras
+                    .map((e) => `+${e.formula}`)
+                    .join('');
+                  const extraText = allUnarmedExtras
+                    .map((e) => `+${e.formula} ${e.type}`)
+                    .join(' ');
+                  const totalDmgFormula = `${baseDmgFormula}${extraSuffix}`;
+
+                  const critBase = buildCriticalDamageFormula(
+                    baseDmgFormula,
+                    critMult
+                  );
+                  const critExtraSuffix = allUnarmedExtras
+                    .map((e) =>
+                      e.multiplyOnCrit
+                        ? `+${buildCriticalDamageFormula(e.formula, critMult)}`
+                        : `+${e.formula}`
+                    )
+                    .join('');
+                  const critDmgFormula = `${critBase}${critExtraSuffix}`;
+
+                  const bonusSources: string[] = [
+                    `Base: ${baseDie}${passives.unarmedDie ? ' (Artista Marcial)' : ''}`,
+                  ];
+                  if (attrForRoll !== 0) {
+                    bonusSources.push(
+                      `${attrLabel} ${attrForRoll > 0 ? `+${attrForRoll}` : attrForRoll}`
+                    );
+                  }
+                  if (equippedSoqueira) {
+                    bonusSources.push(`${equippedSoqueira.name} (+1 dano, letal)`);
+                  }
+                  if (passives.meleeDamage > 0) {
+                    bonusSources.push(`Mão Pesada (+${passives.meleeDamage} dano)`);
+                  }
+                  if (passives.meleeThreatBonus > 0) {
+                    bonusSources.push(
+                      `Técnica Letal (+${passives.meleeThreatBonus} margem)`
+                    );
+                  }
+                  if (soqAttackBonus > 0) {
+                    bonusSources.push(`Soqueira (+${soqAttackBonus} ataque)`);
+                  }
+                  if (soqDamageBonus > 0) {
+                    bonusSources.push(`Soqueira (+${soqDamageBonus} dano)`);
+                  }
+
+                  return (
+                    <div
+                      key={cardKey}
+                      className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-3">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedAttackId(open ? null : cardKey)
+                          }
+                          className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                        >
+                          {open ? (
+                            <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                          )}
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="truncate text-sm font-bold text-white">
+                                Ataque Desarmado
+                              </span>
+                              {equippedSoqueira && (
+                                <span className="rounded bg-purple-600/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-purple-300">
+                                  Soqueira
+                                </span>
+                              )}
+                              {passives.unarmedDie && (
+                                <span className="rounded border border-emerald-500/40 bg-emerald-600/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-emerald-300">
+                                  Artista Marcial
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
+                              <span>
+                                <strong className="text-purple-400">
+                                  Dano:
+                                </strong>{' '}
+                                <span className="font-mono-code text-zinc-200">
+                                  {baseDmgFormula}
+                                  {extraText ? ` ${extraText}` : ''}
+                                </span>
+                              </span>
+                              <span>
+                                <strong className="text-purple-400">
+                                  Crítico:
+                                </strong>{' '}
+                                <span className="font-mono-code text-zinc-200">
+                                  {critDisplay}
+                                </span>
+                              </span>
+                              <span className="text-zinc-400">
+                                Impacto ({isLethal ? 'Letal' : 'Não-letal'})
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+
+                        <div className="flex flex-wrap items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              rollSheetTest(
+                                `Ataque Desarmado (Luta/${attrLabel})`,
+                                activeUnarmedAttr,
+                                totalAtkBonus,
+                                { skillId: 'luta', isAttack: true, isMelee: true }
+                              )
+                            }
+                            title={`Rolar ataque desarmado (${attrForRoll}d20${totalAtkBonus >= 0 ? `+${totalAtkBonus}` : totalAtkBonus})`}
+                            className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-[10px] font-bold text-zinc-200 hover:border-purple-500 hover:text-purple-300"
+                          >
+                            <Dices className="h-3.5 w-3.5" />
+                            {totalAtkBonus >= 0
+                              ? `+${totalAtkBonus}`
+                              : totalAtkBonus}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              showRoll(
+                                rollDiceFormula(
+                                  `Dano: Ataque Desarmado${extraText ? ` (${extraText})` : ''}`,
+                                  totalDmgFormula
+                                )
+                              )
+                            }
+                            title={`Rolar dano (${totalDmgFormula})`}
+                            className="font-mono-code rounded border border-purple-500/40 bg-purple-600/15 px-2 py-1 text-[10px] font-bold text-purple-300 hover:bg-purple-600/30"
+                          >
+                            {totalDmgFormula}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              showRoll(
+                                rollDiceFormula(
+                                  `Crítico (${critDisplay}): Ataque Desarmado`,
+                                  critDmgFormula
+                                )
+                              )
+                            }
+                            title={`Rolar crítico (${critDmgFormula})`}
+                            className="font-mono-code rounded border border-rose-500/40 bg-rose-600/15 px-2 py-1 text-[10px] font-bold text-rose-300 hover:bg-rose-600/30"
+                          >
+                            Crít {critDmgFormula}
+                          </button>
+                        </div>
+                      </div>
+
+                      {open && (
+                        <div className="space-y-2.5 border-t border-zinc-800 px-3.5 py-3 text-xs text-zinc-300">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[11px] font-bold uppercase text-zinc-400">
+                                Atributo Base (Ataque & Dano):
+                              </span>
+                              <select
+                                disabled={readOnly}
+                                value={activeUnarmedAttr}
+                                onChange={(e) =>
+                                  updateSheet((p) => ({
+                                    ...p,
+                                    unarmedAttribute: e.target
+                                      .value as AttributeKey,
+                                  }))
+                                }
+                                className="font-mono-code rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs font-bold text-white outline-none focus:border-purple-500"
+                              >
+                                {(
+                                  ['for', 'agi', 'int', 'pre', 'vig'] as AttributeKey[]
+                                ).map((k) => (
+                                  <option key={k} value={k}>
+                                    {ATTR_LABELS[k]} ({localSheet.attributes[k]})
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {bonusSources.map((src) => (
+                              <span
+                                key={src}
+                                className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[10px] text-zinc-300"
+                              >
+                                {src}
+                              </span>
+                            ))}
+                          </div>
+                          {soqueiraMods.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {soqueiraMods.map((m) => (
+                                <span
+                                  key={m.id}
+                                  className="rounded border border-purple-500/40 bg-purple-600/15 px-2 py-0.5 text-[10px] font-semibold text-purple-200"
+                                >
+                                  {m.name}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          <p className="leading-relaxed text-zinc-400">
+                            Ataque corpo a corpo leve usando Luta ({attrLabel}).
+                            Equipar uma <strong>Soqueira</strong> no Inventário ou
+                            ativar o chip de <strong>Mão Pesada</strong>,{' '}
+                            <strong>Artista Marcial</strong> e{' '}
+                            <strong>Técnica Letal</strong> atualiza os valores
+                            automaticamente.
+                          </p>
+                          {equippedSoqueira && !readOnly && (
+                            <div className="flex justify-end">
+                              <button
+                                type="button"
+                                onClick={() => openItemEditor(equippedSoqueira)}
+                                className="text-xs font-semibold text-emerald-400 hover:underline"
+                              >
+                                Editar Soqueira
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
+
+                {/* Armas Geradas por Poderes / Rituais Ativos (ex: Arma de Sangue) */}
+                {activeEffectsSummary.grantedWeapons
+                  .filter((eff) =>
+                    (eff.grantedWeapon?.name ?? '')
+                      .toLowerCase()
+                      .includes(attackFilter.toLowerCase())
+                  )
+                  .map((eff) => {
+                    const gw = eff.grantedWeapon!;
+                    const cardKey = `eff-${eff.id}`;
+                    const open = expandedAttackId === cardKey;
+                    const lutaSkill = localSheet.skills.find(
+                      (s) => s.id === 'luta'
+                    );
+                    const gwAttrKey: AttributeKey =
+                      gw.attackAttribute ?? lutaSkill?.attribute ?? 'for';
+                    const gwAttrVal = localSheet.attributes[gwAttrKey];
+                    const gwBuffs = activeEffectsSummary.weaponBuffsByTarget[eff.id];
+
+                    const totalAtkBonus =
+                      (lutaSkill ? lutaSkill.training + lutaSkill.other : 0) +
+                      (equippedItemBonuses.skillBonuses['luta']?.total ?? 0) +
+                      activeEffectsSummary.allSkillsBonus +
+                      activeEffectsSummary.attackBonus +
+                      (gwBuffs?.attackBonus ?? 0);
+
+                    const effBaseDmg = adjustDamageFlat(
+                      adjustDamageDice(gw.damage, passives.meleeExtraDice),
+                      passives.meleeDamage +
+                        activeEffectsSummary.meleeDamageBonus +
+                        (gw.addAttrToDamage ? gwAttrVal : 0)
+                    );
+                    const gwExtras = gwBuffs?.extraDamages ?? [];
+                    const extraText = gwExtras
+                      .map((e) => `+${e.formula} ${e.type}`)
+                      .join(' ');
+                    const extraSuffix = gwExtras
+                      .map((e) => `+${e.formula}`)
+                      .join('');
+                    const totalDmgFormula = `${effBaseDmg}${extraSuffix}`;
+
+                    const critThreat = Math.max(
+                      1,
+                      gw.critThreshold -
+                        passives.meleeThreatBonus -
+                        (gwBuffs?.threatBonus ?? 0)
+                    );
+                    const critMult = gw.critMultiplier + (gwBuffs?.multBonus ?? 0);
+                    const critDisplay = `${critThreat}/x${critMult}`;
+                    const critDmgFormula = `${buildCriticalDamageFormula(effBaseDmg, critMult)}${gwExtras
+                      .map((e) =>
+                        e.multiplyOnCrit
+                          ? `+${buildCriticalDamageFormula(e.formula, critMult)}`
+                          : `+${e.formula}`
+                      )
+                      .join('')}`;
+
+                    return (
+                      <div
+                        key={cardKey}
+                        className="rounded-lg border border-purple-500/40 bg-[#1a1a1f]"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedAttackId(open ? null : cardKey)
+                            }
+                            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                          >
+                            {open ? (
+                              <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                            )}
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="truncate text-sm font-bold text-white">
+                                  {gw.name}
+                                </span>
+                                <span className="rounded bg-purple-600/25 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-purple-200">
+                                  {eff.tierLabel || 'Ativo'}
+                                </span>
+                              </div>
+                              <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
+                                <span>
+                                  <strong className="text-purple-400">
+                                    Dano:
+                                  </strong>{' '}
+                                  <span className="font-mono-code text-zinc-200">
+                                    {effBaseDmg}
+                                    {extraText ? ` ${extraText}` : ''}
+                                  </span>
+                                </span>
+                                <span>
+                                  <strong className="text-purple-400">
+                                    Crítico:
+                                  </strong>{' '}
+                                  <span className="font-mono-code text-zinc-200">
+                                    {critDisplay}
+                                  </span>
+                                </span>
+                                <span className="text-zinc-400">
+                                  {gw.damageType}
+                                </span>
+                              </div>
+                            </div>
+                          </button>
+
+                          <div className="flex flex-wrap items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                rollSheetTest(
+                                  `Ataque (Luta/${ATTR_LABELS[gwAttrKey]}): ${gw.name}`,
+                                  gwAttrKey,
+                                  totalAtkBonus,
+                                  { skillId: 'luta', isAttack: true, isMelee: true }
+                                )
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-[10px] font-bold text-zinc-200 hover:border-purple-500 hover:text-purple-300"
+                            >
+                              <Dices className="h-3.5 w-3.5" />
+                              {totalAtkBonus >= 0
+                                ? `+${totalAtkBonus}`
+                                : totalAtkBonus}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                showRoll(
+                                  rollDiceFormula(
+                                    `Dano: ${gw.name}${extraText ? ` (${extraText})` : ''}`,
+                                    totalDmgFormula
+                                  )
+                                )
+                              }
+                              className="font-mono-code rounded border border-purple-500/40 bg-purple-600/15 px-2 py-1 text-[10px] font-bold text-purple-300 hover:bg-purple-600/30"
+                            >
+                              {totalDmgFormula}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                showRoll(
+                                  rollDiceFormula(
+                                    `Crítico (${critDisplay}): ${gw.name}`,
+                                    critDmgFormula
+                                  )
+                                )
+                              }
+                              className="font-mono-code rounded border border-rose-500/40 bg-rose-600/15 px-2 py-1 text-[10px] font-bold text-rose-300 hover:bg-rose-600/30"
+                            >
+                              Crít {critDmgFormula}
+                            </button>
+                          </div>
+                        </div>
+
+                        {open && (
+                          <div className="space-y-2 border-t border-zinc-800 px-3.5 py-3 text-xs text-zinc-300">
+                            <div className="flex flex-wrap items-center gap-3">
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[11px] font-bold uppercase text-zinc-400">
+                                  Atributo:
+                                </span>
+                                <select
+                                  disabled={readOnly}
+                                  value={gwAttrKey}
+                                  onChange={(e) =>
+                                    updateSheet((p) => ({
+                                      ...p,
+                                      activeEffects: (p.activeEffects ?? []).map(
+                                        (x) =>
+                                          x.id === eff.id && x.grantedWeapon
+                                            ? {
+                                                ...x,
+                                                grantedWeapon: {
+                                                  ...x.grantedWeapon,
+                                                  attackAttribute: e.target
+                                                    .value as AttributeKey,
+                                                },
+                                              }
+                                            : x
+                                      ),
+                                    }))
+                                  }
+                                  className="font-mono-code rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] font-bold text-white outline-none"
+                                >
+                                  {(
+                                    ['for', 'agi', 'int', 'pre', 'vig'] as AttributeKey[]
+                                  ).map((k) => (
+                                    <option key={k} value={k}>
+                                      {ATTR_LABELS[k]} ({localSheet.attributes[k]})
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-zinc-300">
+                                <input
+                                  type="checkbox"
+                                  disabled={readOnly}
+                                  checked={Boolean(gw.addAttrToDamage)}
+                                  onChange={(e) =>
+                                    updateSheet((p) => ({
+                                      ...p,
+                                      activeEffects: (p.activeEffects ?? []).map(
+                                        (x) =>
+                                          x.id === eff.id && x.grantedWeapon
+                                            ? {
+                                                ...x,
+                                                grantedWeapon: {
+                                                  ...x.grantedWeapon,
+                                                  addAttrToDamage: e.target.checked,
+                                                },
+                                              }
+                                            : x
+                                      ),
+                                    }))
+                                  }
+                                  className="h-3.5 w-3.5 accent-purple-500"
+                                />
+                                Somar {ATTR_LABELS[gwAttrKey]} no dano
+                              </label>
+                            </div>
+                            {eff.notes && (
+                              <p className="text-zinc-400">{eff.notes}</p>
+                            )}
+                            {!readOnly && (
+                              <div className="flex justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => deactivateEffectById(eff.id)}
+                                  className="text-xs font-semibold text-rose-400 hover:underline"
+                                >
+                                  Encerrar {eff.sourceName}
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+
                 {/* Armas Equipadas no Inventário */}
                 {localSheet.inventory
                   .filter(
@@ -2041,17 +2995,97 @@ export function SheetPage({
                   .map((wp) => {
                     const cardKey = `inv-${wp.id}`;
                     const open = expandedAttackId === cardKey;
-                    const stats = computeWeaponCombatStats(wp);
+                    const rawStats = computeWeaponCombatStats(wp);
+                    const isMeleeWeapon = rawStats.skillId === 'luta';
                     const skill = localSheet.skills.find(
-                      (s) => s.id === stats.skillId
+                      (s) => s.id === rawStats.skillId
                     );
-                    const attrVal = skill
-                      ? localSheet.attributes[skill.attribute]
-                      : localSheet.attributes.for;
+                    const wpAttrKey: AttributeKey =
+                      wp.attackAttribute ?? skill?.attribute ?? 'for';
+                    const attrVal = localSheet.attributes[wpAttrKey];
+                    const attrDmgBonus = wp.addAttrToDamage ? attrVal : 0;
+
+                    const wpBuffs = activeEffectsSummary.weaponBuffsByTarget[wp.id];
+                    const combinedExtras = [
+                      ...rawStats.extraDamages,
+                      ...(wpBuffs?.extraDamages ?? []),
+                    ];
+
+                    const effDmgWithPassives = adjustDamageFlat(
+                      isMeleeWeapon
+                        ? adjustDamageDice(
+                            rawStats.effectiveDamage,
+                            passives.meleeExtraDice
+                          )
+                        : rawStats.effectiveDamage,
+                      (isMeleeWeapon
+                        ? passives.meleeDamage +
+                          activeEffectsSummary.meleeDamageBonus
+                        : 0) + attrDmgBonus
+                    );
+                    const effSecWithPassives = rawStats.effectiveSecondary
+                      ? adjustDamageFlat(
+                          isMeleeWeapon
+                            ? adjustDamageDice(
+                                rawStats.effectiveSecondary,
+                                passives.meleeExtraDice
+                              )
+                            : rawStats.effectiveSecondary,
+                          (isMeleeWeapon
+                            ? passives.meleeDamage +
+                              activeEffectsSummary.meleeDamageBonus
+                            : 0) + attrDmgBonus
+                        )
+                      : '';
+                    const effCritThreat = Math.max(
+                      1,
+                      rawStats.crit.threat -
+                        (isMeleeWeapon ? passives.meleeThreatBonus : 0) -
+                        (wpBuffs?.threatBonus ?? 0)
+                    );
+                    const effCritMult =
+                      rawStats.crit.mult + (wpBuffs?.multBonus ?? 0);
+                    const effCritDisplay =
+                      effCritThreat === 20 && effCritMult > 2
+                        ? `x${effCritMult}`
+                        : `${effCritThreat}/x${effCritMult}`;
+                    const extraRollSuffix = combinedExtras
+                      .map((e) => `+${e.formula}`)
+                      .join('');
+                    const critBaseWithPassives = buildCriticalDamageFormula(
+                      effDmgWithPassives,
+                      effCritMult
+                    );
+                    const critExtraSuffix = combinedExtras
+                      .map((e) =>
+                        e.multiplyOnCrit
+                          ? `+${buildCriticalDamageFormula(e.formula, effCritMult)}`
+                          : `+${e.formula}`
+                      )
+                      .join('');
+                    const stats = {
+                      ...rawStats,
+                      extraDamages: combinedExtras,
+                      crit: {
+                        threat: effCritThreat,
+                        mult: effCritMult,
+                        display: effCritDisplay,
+                      },
+                      effectiveDamage: effDmgWithPassives,
+                      effectiveSecondary: effSecWithPassives,
+                      totalDamageFormula: `${effDmgWithPassives}${extraRollSuffix}`,
+                      totalSecondaryFormula: effSecWithPassives
+                        ? `${effSecWithPassives}${extraRollSuffix}`
+                        : '',
+                      critDamage: `${critBaseWithPassives}${critExtraSuffix}`,
+                    };
                     const totalAtkBonus =
                       (skill ? skill.training + skill.other : 0) +
                       (equippedItemBonuses.skillBonuses[stats.skillId]?.total ??
                         0) +
+                      activeEffectsSummary.allSkillsBonus +
+                      (isMeleeWeapon ? activeEffectsSummary.attackBonus : 0) +
+                      (wpBuffs?.attackBonus ?? 0) +
                       stats.attackBonus;
                     const subtitle = formatItemSubtitle(wp);
                     const extraText = stats.extraDamages
@@ -2125,12 +3159,15 @@ export function SheetPage({
                             <button
                               type="button"
                               onClick={() =>
-                                showRoll(
-                                  rollOrdemTest(
-                                    `Ataque (${skill?.name ?? 'Luta'}): ${wp.name}`,
-                                    attrVal,
-                                    totalAtkBonus
-                                  )
+                                rollSheetTest(
+                                  `Ataque (${skill?.name ?? 'Luta'}/${ATTR_LABELS[wpAttrKey]}): ${wp.name}`,
+                                  wpAttrKey,
+                                  totalAtkBonus,
+                                  {
+                                    skillId: stats.skillId,
+                                    isAttack: true,
+                                    isMelee: isMeleeWeapon,
+                                  }
                                 )
                               }
                               title={`Rolar ataque (${skill?.name ?? 'Luta'}: ${attrVal}d20${totalAtkBonus >= 0 ? `+${totalAtkBonus}` : totalAtkBonus})`}
@@ -2219,6 +3256,62 @@ export function SheetPage({
                                 </strong>{' '}
                                 {wp.category}
                               </span>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-3">
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[11px] font-bold uppercase text-zinc-400">
+                                  Atributo:
+                                </span>
+                                <select
+                                  disabled={readOnly}
+                                  value={wpAttrKey}
+                                  onChange={(e) =>
+                                    updateSheet((p) => ({
+                                      ...p,
+                                      inventory: p.inventory.map((x) =>
+                                        x.id === wp.id
+                                          ? {
+                                              ...x,
+                                              attackAttribute: e.target
+                                                .value as AttributeKey,
+                                            }
+                                          : x
+                                      ),
+                                    }))
+                                  }
+                                  className="font-mono-code rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] font-bold text-white outline-none focus:border-purple-500"
+                                >
+                                  {(
+                                    ['for', 'agi', 'int', 'pre', 'vig'] as AttributeKey[]
+                                  ).map((k) => (
+                                    <option key={k} value={k}>
+                                      {ATTR_LABELS[k]} ({localSheet.attributes[k]})
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-zinc-300">
+                                <input
+                                  type="checkbox"
+                                  disabled={readOnly}
+                                  checked={Boolean(wp.addAttrToDamage)}
+                                  onChange={(e) =>
+                                    updateSheet((p) => ({
+                                      ...p,
+                                      inventory: p.inventory.map((x) =>
+                                        x.id === wp.id
+                                          ? {
+                                              ...x,
+                                              addAttrToDamage: e.target.checked,
+                                            }
+                                          : x
+                                      ),
+                                    }))
+                                  }
+                                  className="h-3.5 w-3.5 accent-purple-500"
+                                />
+                                Somar {ATTR_LABELS[wpAttrKey]} no dano
+                              </label>
                             </div>
                             {mods.length > 0 && (
                               <div className="space-y-1">
@@ -2496,6 +3589,110 @@ export function SheetPage({
                     );
                   })}
               </div>
+
+              {/* Seção recolhível: Manobras de Combate (estilo Grimório Ritualístico) */}
+              <div className="space-y-2.5 border-t-2 border-zinc-800 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setManeuversOpen((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-2 text-left"
+                >
+                  <div className="flex items-center gap-2">
+                    {maneuversOpen ? (
+                      <ChevronUp className="h-4 w-4 text-purple-400" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 text-purple-400" />
+                    )}
+                    <span className="font-typewriter text-xs font-extrabold uppercase tracking-wider text-purple-300">
+                      Manobras de Combate ({COMBAT_MANEUVERS.length})
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-zinc-400">
+                    {maneuversOpen ? 'Recolher' : 'Expandir manobras'}
+                  </span>
+                </button>
+
+                {maneuversOpen && (
+                  <div className="space-y-2">
+                    {COMBAT_MANEUVERS.map((man) => {
+                      const open = expandedManeuverId === man.id;
+                      const skill = localSheet.skills.find(
+                        (s) => s.id === man.skillId
+                      );
+                      const attrVal = skill
+                        ? localSheet.attributes[skill.attribute]
+                        : localSheet.attributes.for;
+                      const bonus =
+                        (skill ? skill.training + skill.other : 0) +
+                        (equippedItemBonuses.skillBonuses[man.skillId]?.total ??
+                          0);
+
+                      return (
+                        <div
+                          key={man.id}
+                          className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
+                        >
+                          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedManeuverId(open ? null : man.id)
+                              }
+                              className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                            >
+                              {open ? (
+                                <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                              ) : (
+                                <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                              )}
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="text-sm font-bold text-white">
+                                    {man.name}
+                                  </span>
+                                  <SourceBadge source={man.source} />
+                                </div>
+                                <div className="mt-0.5 text-[11px] text-zinc-400">
+                                  {man.summary}
+                                </div>
+                              </div>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                rollSheetTest(
+                                  `Manobra: ${man.name} (${skill?.name ?? 'Luta'})`,
+                                  skill?.attribute ?? 'for',
+                                  bonus + activeEffectsSummary.allSkillsBonus,
+                                  {
+                                    skillId: man.skillId,
+                                    isAttack: man.skillId === 'luta',
+                                    isMelee: man.skillId === 'luta',
+                                  }
+                                )
+                              }
+                              title={`Rolar ${man.name} (${skill?.name ?? 'Luta'}: ${attrVal}d20${bonus >= 0 ? `+${bonus}` : bonus})`}
+                              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[10px] font-bold text-zinc-200 hover:border-purple-500 hover:text-purple-300"
+                            >
+                              <Dices className="h-3.5 w-3.5" />
+                              {bonus >= 0 ? `+${bonus}` : bonus}
+                            </button>
+                          </div>
+
+                          {open && (
+                            <div className="border-t border-zinc-800 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
+                              <p className="whitespace-pre-line">
+                                {man.description}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
@@ -2541,6 +3738,12 @@ export function SheetPage({
                   .map((ab) => {
                     const open = expandedAbilityId === ab.id;
                     const passive = getAbilityPassiveBonus(ab, localSheet);
+                    const activatable = getActivatableAbilitySpec(ab);
+                    const isEffectActive = Boolean(
+                      (localSheet.activeEffects ?? []).some(
+                        (e) => e.sourceId === ab.id
+                      )
+                    );
                     const formatted = formatAbilityDescription(ab, ruleFlags);
                     return (
                       <div
@@ -2571,7 +3774,42 @@ export function SheetPage({
                             )}
                           </button>
 
-                          {passive && (
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {activatable && !readOnly && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  isEffectActive
+                                    ? deactivateEffectsBySource(ab.id)
+                                    : openActivationFlow(activatable)
+                                }
+                                title={
+                                  isEffectActive
+                                    ? 'Efeito ativo em cena — clique para encerrar'
+                                    : `Ativar ${ab.name}`
+                                }
+                                className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-[10px] font-bold transition ${
+                                  isEffectActive
+                                    ? 'border border-emerald-500/50 bg-emerald-600/20 text-emerald-300 hover:bg-rose-600/20 hover:text-rose-300'
+                                    : 'bg-purple-600 text-white hover:bg-purple-500'
+                                }`}
+                              >
+                                <Zap className="h-3 w-3" />
+                                {isEffectActive
+                                  ? 'Ativo'
+                                  : `Ativar${
+                                      activatable.tiers.length === 1 &&
+                                      activatable.tiers[0].peCost > 0
+                                        ? ` (${
+                                            activatable.tiers[0].peCost +
+                                            conditionImpact.peCostIncrease
+                                          } ${ruleFlags.useDetermination ? 'PD' : 'PE'})`
+                                        : ''
+                                    }`}
+                              </button>
+                            )}
+
+                            {passive && (
                             <button
                               type="button"
                               disabled={readOnly}
@@ -2601,6 +3839,7 @@ export function SheetPage({
                               <Cpu className="h-5 w-5" />
                             </button>
                           )}
+                          </div>
                         </div>
 
                         {open && (
@@ -2803,6 +4042,12 @@ export function SheetPage({
 
                 const renderRitualCard = (rit: AgentRitual) => {
                   const open = expandedRitualId === rit.id;
+                  const activatable = getActivatableRitualSpec(rit);
+                  const isEffectActive = Boolean(
+                    (localSheet.activeEffects ?? []).some(
+                      (e) => e.sourceId === rit.id
+                    )
+                  );
                   return (
                     <div
                       key={rit.id}
@@ -2830,6 +4075,30 @@ export function SheetPage({
                             </span>
                             <SourceBadge source={rit.source} />
                           </button>
+
+                          {activatable && !readOnly && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                isEffectActive
+                                  ? deactivateEffectsBySource(rit.id)
+                                  : openActivationFlow(activatable)
+                              }
+                              title={
+                                isEffectActive
+                                  ? 'Ritual ativo em cena — clique para encerrar'
+                                  : `Conjurar e ativar ${rit.name}`
+                              }
+                              className={`inline-flex shrink-0 items-center gap-1 rounded px-2.5 py-1 text-[10px] font-bold transition ${
+                                isEffectActive
+                                  ? 'border border-emerald-500/50 bg-emerald-600/20 text-emerald-300 hover:bg-rose-600/20 hover:text-rose-300'
+                                  : 'bg-purple-600 text-white hover:bg-purple-500'
+                              }`}
+                            >
+                              <Zap className="h-3 w-3" />
+                              {isEffectActive ? 'Ativo' : 'Ativar'}
+                            </button>
+                          )}
 
                           {ritualCapacity.hasGrimoire && !readOnly && (
                             <button
@@ -3622,6 +4891,21 @@ export function SheetPage({
         </section>
       </main>
 
+      {/* Aviso de PE/PD insuficiente (zerado com permissão) */}
+      {peWarning && (
+        <div className="fixed left-1/2 top-4 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-lg border border-amber-500/70 bg-amber-950/95 px-4 py-2.5 text-xs font-bold text-amber-200 shadow-2xl">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+          <span>{peWarning}</span>
+          <button
+            type="button"
+            onClick={() => setPeWarning(null)}
+            className="ml-1 rounded p-0.5 text-amber-300 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Toast flutuante de Rolagem de Dados */}
       {rollToast && (
         <div className="fixed bottom-5 right-5 z-50 w-72 rounded-xl border border-purple-500/50 bg-[#16161c]/95 p-4 shadow-2xl backdrop-blur-md">
@@ -3678,6 +4962,7 @@ export function SheetPage({
       )}
       {showAbilityCatalog && (
         <AbilityCatalogModal
+          defaultClassName={localSheet.className}
           onAdd={handleAddCatalogAbility}
           onClose={() => setShowAbilityCatalog(false)}
         />
@@ -4429,6 +5714,15 @@ export function SheetPage({
 
               {/* Melhorias (Modificações e Maldições) */}
               <div className="space-y-2.5 border-t border-zinc-800 pt-3">
+                {editingItem.name.toLowerCase().includes('soqueira') && (
+                  <div className="rounded-lg border border-purple-500/40 bg-purple-600/10 px-3 py-2 text-[11px] text-purple-200">
+                    <strong>Regra (OPp76):</strong> A Soqueira fornece{' '}
+                    <strong>+1 em rolagens de dano desarmado</strong> (dano letal) e
+                    pode receber <strong>modificações e maldições de armas corpo a corpo</strong>,
+                    aplicando seus efeitos automaticamente no{' '}
+                    <strong>Ataque Desarmado</strong> quando equipada.
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold text-white">
                     Melhorias
@@ -4659,6 +5953,289 @@ export function SheetPage({
           onClose={() => setShowModCatalog(false)}
           onAddMod={handleAddModToEditingItem}
         />
+      )}
+
+      {/* Modal Condições / Debuffs */}
+      {showConditionsModal && (
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowConditionsModal(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#18181c] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
+              <div>
+                <h3 className="text-base font-bold text-white">
+                  Condições &amp; Debuffs
+                </h3>
+                <p className="text-[11px] text-zinc-400">
+                  Penalidades de dados (-1d20/-2d20), Defesa e custo de PE
+                  (Alquebrado) são aplicadas automaticamente nas rolagens e status.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowConditionsModal(false)}
+                className="rounded p-1 text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2 border-b border-zinc-800 px-5 py-3">
+              <input
+                type="text"
+                value={conditionSearch}
+                onChange={(e) => setConditionSearch(e.target.value)}
+                placeholder="Buscar condição (ex: Abalado, Exausto, Vulnerável)..."
+                className="flex-1 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-purple-500"
+              />
+              {(localSheet.conditions ?? []).length > 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateSheet((p) => ({ ...p, conditions: [] }))
+                  }
+                  className="shrink-0 rounded border border-rose-500/40 bg-rose-600/15 px-3 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-600/30"
+                >
+                  Limpar todas
+                </button>
+              )}
+            </div>
+
+            <div className="flex-1 space-y-2 overflow-y-auto p-4">
+              {CONDITIONS.filter(
+                (c) =>
+                  !conditionSearch.trim() ||
+                  c.name
+                    .toLowerCase()
+                    .includes(conditionSearch.trim().toLowerCase()) ||
+                  c.shortEffect
+                    .toLowerCase()
+                    .includes(conditionSearch.trim().toLowerCase())
+              ).map((cond) => {
+                const active = (localSheet.conditions ?? []).includes(cond.id);
+                return (
+                  <button
+                    key={cond.id}
+                    type="button"
+                    onClick={() => toggleCondition(cond.id)}
+                    className={`flex w-full items-start justify-between gap-3 rounded-lg border p-3 text-left transition ${
+                      active
+                        ? 'border-rose-500 bg-rose-950/35'
+                        : 'border-zinc-800 bg-[#141418] hover:border-zinc-600'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-bold text-white">
+                          {cond.name}
+                        </span>
+                        <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
+                          {cond.category}
+                        </span>
+                        <SourceBadge source={cond.source} />
+                      </div>
+                      <div className="mt-0.5 text-[11px] font-semibold text-amber-300">
+                        {cond.shortEffect}
+                      </div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                        {cond.description}
+                      </p>
+                    </div>
+                    <div
+                      className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                        active
+                          ? 'border-rose-400 bg-rose-600 text-white'
+                          : 'border-zinc-600 bg-zinc-900 text-transparent'
+                      }`}
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mini Pop-up Ativar Poder / Ritual em Cena */}
+      {activatingSpec && (
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setActivatingSpec(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          {(() => {
+            const activeTier =
+              activatingSpec.tiers.find((t) => t.id === selectedTierId) ??
+              activatingSpec.tiers[0];
+            const barLabel = ruleFlags.useDetermination ? 'PD' : 'PE';
+            const currentPool = ruleFlags.useDetermination
+              ? localSheet.pd.current
+              : localSheet.pe.current;
+            const totalCost =
+              activeTier.peCost > 0
+                ? activeTier.peCost + conditionImpact.peCostIncrease
+                : 0;
+            const willZero = totalCost > currentPool;
+
+            return (
+              <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-[#18181c] p-5 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-white">
+                      Ativar: {activatingSpec.sourceName}
+                    </h3>
+                    <p className="text-[11px] text-zinc-400">
+                      {barLabel} disponível:{' '}
+                      <strong className="text-white">{currentPool}</strong>
+                      {conditionImpact.peCostIncrease > 0 && (
+                        <span className="ml-2 text-amber-300">
+                          (Alquebrado: +{conditionImpact.peCostIncrease}{' '}
+                          {barLabel})
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActivatingSpec(null)}
+                    className="rounded p-1 text-zinc-400 hover:text-white"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+
+                <div className="mt-4 space-y-4 text-xs">
+                  {activatingSpec.tiers.length > 1 && (
+                    <div className="space-y-1.5">
+                      <label className="block font-bold uppercase text-zinc-400">
+                        Versão / Execução
+                      </label>
+                      <div className="space-y-1.5">
+                        {activatingSpec.tiers.map((tier) => {
+                          const tCost =
+                            tier.peCost > 0
+                              ? tier.peCost + conditionImpact.peCostIncrease
+                              : 0;
+                          const selected = tier.id === activeTier.id;
+                          return (
+                            <button
+                              key={tier.id}
+                              type="button"
+                              onClick={() => setSelectedTierId(tier.id)}
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition ${
+                                selected
+                                  ? 'border-purple-500 bg-purple-600/20 text-white'
+                                  : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'
+                              }`}
+                            >
+                              <div>
+                                <div className="font-bold">{tier.label}</div>
+                                <div className="text-[11px] text-zinc-400">
+                                  {tier.summary}
+                                </div>
+                              </div>
+                              <span className="font-mono-code shrink-0 rounded bg-zinc-800 px-2 py-0.5 text-[11px] font-bold text-purple-300">
+                                {tCost} {barLabel}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {activatingSpec.requiresWeaponTarget && (
+                    <div>
+                      <label className="mb-1 block font-bold uppercase text-zinc-400">
+                        Arma Alvo em Combate
+                      </label>
+                      <CompactSelect
+                        value={selectedTargetWeaponId}
+                        onChange={setSelectedTargetWeaponId}
+                        options={combatTargetWeapons.map((w) => ({
+                          value: w.id,
+                          label: w.label,
+                        }))}
+                        buttonClassName="w-full justify-between rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white"
+                      />
+                    </div>
+                  )}
+
+                  {activatingSpec.requiresElementChoice && (
+                    <div>
+                      <label className="mb-1 block font-bold uppercase text-zinc-400">
+                        Elemento do Ritual
+                      </label>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {['Conhecimento', 'Energia', 'Morte', 'Sangue'].map(
+                          (el) => (
+                            <button
+                              key={el}
+                              type="button"
+                              onClick={() => setSelectedEffectElement(el)}
+                              className={`rounded-lg border px-2.5 py-1.5 font-bold transition ${
+                                selectedEffectElement === el
+                                  ? 'border-purple-500 bg-purple-600/25 text-white'
+                                  : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'
+                              }`}
+                            >
+                              {el}
+                            </button>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {willZero && (
+                    <div className="flex items-center gap-2 rounded-lg border border-amber-500/50 bg-amber-950/40 px-3 py-2 text-[11px] text-amber-200">
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+                      <span>
+                        {barLabel} insuficiente ({currentPool}/{totalCost}). Ao
+                        confirmar, a barra será zerada.
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-5 flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActivatingSpec(null)}
+                    className="rounded px-3.5 py-2 text-xs font-bold text-zinc-300 hover:text-white"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      executeActivateEffect(
+                        activatingSpec,
+                        activeTier,
+                        activatingSpec.requiresWeaponTarget
+                          ? selectedTargetWeaponId
+                          : undefined,
+                        activatingSpec.requiresElementChoice
+                          ? selectedEffectElement
+                          : undefined
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 rounded bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-500"
+                  >
+                    <Zap className="h-3.5 w-3.5" />
+                    Ativar ({totalCost} {barLabel})
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
       )}
 
       {/* Modal Configurações da Ficha */}

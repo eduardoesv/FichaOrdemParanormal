@@ -120,6 +120,11 @@ export interface PassiveBonusSummary {
   ritualDT: number;
   defense: number;
   load: number;
+  meleeDamage: number;
+  meleeExtraDice: number;
+  meleeThreatBonus: number;
+  unarmedDie: string | null;
+  unarmedAgile: boolean;
   label: string;
 }
 
@@ -132,6 +137,11 @@ const EMPTY_PASSIVE: PassiveBonusSummary = {
   ritualDT: 0,
   defense: 0,
   load: 0,
+  meleeDamage: 0,
+  meleeExtraDice: 0,
+  meleeThreatBonus: 0,
+  unarmedDie: null,
+  unarmedAgile: false,
   label: '',
 };
 
@@ -200,6 +210,55 @@ export function getAbilityPassiveBonus(
     return { ...EMPTY_PASSIVE, load: 5, label: '+5 Carga' };
   }
 
+  if (n.includes('mão pesada') || n.includes('mao pesada')) {
+    return {
+      ...EMPTY_PASSIVE,
+      meleeDamage: 2,
+      label: '+2 Dano CaC',
+    };
+  }
+
+  if (n.includes('golpe pesado')) {
+    return {
+      ...EMPTY_PASSIVE,
+      meleeExtraDice: 1,
+      label: '+1 dado CaC',
+    };
+  }
+
+  if (n.includes('técnica letal') || n.includes('tecnica letal')) {
+    // Guerreiro NEX 10% / Nível 2 (OPp37): +2 na margem de ameaça com todos os ataques corpo a corpo
+    return {
+      ...EMPTY_PASSIVE,
+      meleeThreatBonus: 2,
+      label: '+2 Margem CaC',
+    };
+  }
+
+  if (n.includes('artista marcial')) {
+    const { separateLevelAndNex } = getRuleFlags(sheet);
+    const isSurvivor = sheet.className === 'Sobrevivente';
+    const die = isSurvivor
+      ? '1d6'
+      : separateLevelAndNex
+        ? (sheet.level || 1) >= 14
+          ? '1d10'
+          : (sheet.level || 1) >= 7
+            ? '1d8'
+            : '1d6'
+        : (sheet.nex || 5) >= 70
+          ? '1d10'
+          : (sheet.nex || 5) >= 35
+            ? '1d8'
+            : '1d6';
+    return {
+      ...EMPTY_PASSIVE,
+      unarmedDie: die,
+      unarmedAgile: true,
+      label: `Desarmado ${die} (Ágil)`,
+    };
+  }
+
   if (n.includes('durão (estágio 2)') || n.includes('durao (estagio 2)')) {
     const stages = sheet.survivorOrigin
       ? sheet.survivorOrigin.stagesCompleted
@@ -225,6 +284,11 @@ export function sumActivePassiveBonuses(sheet: AgentSheet): PassiveBonusSummary 
     total.ritualDT += b.ritualDT;
     total.defense += b.defense;
     total.load += b.load;
+    total.meleeDamage += b.meleeDamage;
+    total.meleeExtraDice += b.meleeExtraDice;
+    total.meleeThreatBonus += b.meleeThreatBonus;
+    if (b.unarmedDie) total.unarmedDie = b.unarmedDie;
+    if (b.unarmedAgile) total.unarmedAgile = true;
   }
   return total;
 }

@@ -117,6 +117,9 @@ export interface AgentInventoryItem {
   /** 2ª perícia vinculada (modificação Função Adicional) */
   secondarySkillBonusTarget?: string;
   secondarySkillBonusValue?: number;
+  /** Atributo customizado para ataque/dano em Combate (ex: Arma Ágil, Lâmina Paranormal) */
+  attackAttribute?: AttributeKey;
+  addAttrToDamage?: boolean;
   imageUrl?: string;
   modifications?: string[];
   appliedMods?: AppliedItemMod[];
@@ -130,6 +133,41 @@ export interface AgentDescription {
   personality: string;
   history: string;
   objective: string;
+}
+
+export interface ActiveSheetEffect {
+  id: string;
+  sourceId: string;
+  sourceName: string;
+  sourceKind: 'ability' | 'ritual';
+  tierLabel?: string;
+  element?: string;
+  peCost: number;
+  targetWeaponId?: string;
+  grantedWeapon?: {
+    name: string;
+    damage: string;
+    critThreshold: number;
+    critMultiplier: number;
+    damageType: string;
+    grip: string;
+    attackAttribute?: AttributeKey;
+    addAttrToDamage?: boolean;
+  };
+  weaponExtraDamage?: {
+    formula: string;
+    type: string;
+    multiplyOnCrit?: boolean;
+  };
+  weaponAttackBonus?: number;
+  weaponThreatBonus?: number;
+  weaponMultBonus?: number;
+  defenseBonus?: number;
+  allSkillsBonus?: number;
+  attackBonus?: number;
+  meleeDamageBonus?: number;
+  sensoryDiceBonus?: number;
+  notes?: string;
 }
 
 export interface AgentSheet {
@@ -168,6 +206,12 @@ export interface AgentSheet {
   proficienciesText: string;
   skills: AgentSkill[];
   attacks: AgentAttack[];
+  /** Atributo base do Ataque Desarmado (padrão FOR, ou AGI com Artista Marcial, alterável ex: Amaldiçoar Arma) */
+  unarmedAttribute?: AttributeKey;
+  /** IDs das condições/debuffs ativos no agente (ex: ['abalado', 'vulneravel']) */
+  conditions?: string[];
+  /** Efeitos sustentados / de cena ativos (ex: Arma de Sangue, Amaldiçoar Arma, Armadura de Sangue) */
+  activeEffects?: ActiveSheetEffect[];
   abilities: AgentAbility[];
   rituals: AgentRitual[];
   ritualDTMod: number;

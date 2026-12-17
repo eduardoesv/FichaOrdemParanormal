@@ -282,6 +282,7 @@ export function RitualCatalogModal({
 // 2. MODAL ADICIONAR HABILIDADES & PODERES
 // ============================================================
 interface AbilityCatalogModalProps {
+  defaultClassName?: string;
   onAdd: (ability: CatalogAbility) => void;
   onClose: () => void;
 }
@@ -324,10 +325,15 @@ const PARANORMAL_ELEMENTS = [
 ];
 
 export function AbilityCatalogModal({
+  defaultClassName,
   onAdd,
   onClose,
 }: AbilityCatalogModalProps) {
-  const [mainTab, setMainTab] = useState<AbilityMainTab>('Combatente');
+  const initialTab: AbilityMainTab =
+    defaultClassName && CLASS_MAIN_TABS.has(defaultClassName as AbilityMainTab)
+      ? (defaultClassName as AbilityMainTab)
+      : 'Combatente';
+  const [mainTab, setMainTab] = useState<AbilityMainTab>(initialTab);
   const [subTab, setSubTab] = useState<string>('__class_powers__');
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -1086,6 +1092,14 @@ function matchesItemSubtypeForMod(
   const pre = (m.prerequisite || '').toLowerCase();
   const grip = (itemGrip || '').toLowerCase();
   const name = (itemName || '').toLowerCase();
+
+  // Regra oficial (OPp76): Soqueira é item geral/acessório, mas recebe modificações e maldições de armas corpo a corpo
+  if (name.includes('soqueira')) {
+    if (!cat.includes('arma')) return false;
+    if (cat.includes('(fogo)')) return false;
+    if (pre.includes('armas de fogo, bestas ou balestras')) return false;
+    return true;
+  }
 
   if (itemType === 'Arma') {
     if (!cat.includes('arma')) return false;
