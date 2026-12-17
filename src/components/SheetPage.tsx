@@ -763,6 +763,12 @@ export function SheetPage({
   const [itemTypeFilter, setItemTypeFilter] = useState('');
   const [itemSort, setItemSort] = useState<'none' | 'asc' | 'desc'>('none');
 
+  const [skillFilter, setSkillFilter] = useState('');
+  const [skillFilterOpen, setSkillFilterOpen] = useState(false);
+  const [skillAttrFilter, setSkillAttrFilter] = useState<'' | AttributeKey>('');
+  const [skillTrainedOnly, setSkillTrainedOnly] = useState(false);
+  const [editingItemAsWeapon, setEditingItemAsWeapon] = useState(false);
+
   // Expanded accordions
   const [expandedAttackId, setExpandedAttackId] = useState<string | null>(null);
   const [expandedAbilityId, setExpandedAbilityId] = useState<string | null>(null);
@@ -874,7 +880,12 @@ export function SheetPage({
       }
     }
     for (const it of localSheet.inventory) {
-      if (it.type === 'Arma' && it.equipped) {
+      if (
+        it.equipped &&
+        (it.type === 'Arma' ||
+          ((it.type === 'Item Amaldiçoado' || it.type === 'Item Paranormal') &&
+            Boolean(it.damage)))
+      ) {
         list.push({ id: it.id, label: it.name });
       }
     }
@@ -1294,17 +1305,22 @@ export function SheetPage({
             ? 0
             : undefined;
 
+    const hasWeaponFields =
+      it.type === 'Arma' ||
+      Boolean(it.damage || match?.damage || it.proficiency || match?.proficiency);
+    setEditingItemAsWeapon(hasWeaponFields);
     setEditingItem({
       ...it,
       proficiency: it.proficiency || match?.proficiency,
       grip: it.grip || match?.grip,
+      damage: it.damage || match?.damage,
       damageType: formatDamageType(it.damageType || match?.damageType) || undefined,
       defenseBonus: it.defenseBonus ?? match?.defenseBonus,
       skillBonusValue: defaultSkillBonus,
       critThreshold:
-        it.type === 'Arma' ? parsedCrit.threat : it.critThreshold,
+        hasWeaponFields ? parsedCrit.threat : it.critThreshold,
       critMultiplier:
-        it.type === 'Arma' ? parsedCrit.mult : it.critMultiplier,
+        hasWeaponFields ? parsedCrit.mult : it.critMultiplier,
       appliedMods: [...(it.appliedMods ?? [])],
     });
   };
@@ -1362,6 +1378,7 @@ export function SheetPage({
       description: '',
       appliedMods: [],
     };
+    setEditingItemAsWeapon(false);
     setEditingItem(item);
   };
 
@@ -1519,6 +1536,91 @@ export function SheetPage({
   ) => {
     const bar = localSheet[barKey];
     const pct = bar.max > 0 ? Math.min(100, (bar.current / bar.max) * 100) : 0;
+
+    // Quando Vida, Sanidade ou Determinação chegam a 0 -> 3 bolinhas clicáveis + botão CURAR + 0/max
+    if (barKey !== 'pe' && bar.current <= 0) {
+      const trackerKey = barKey;
+      const dots: [boolean, boolean, boolean] =
+        localSheet.zeroTrackers?.[trackerKey] ?? [false, false, false];
+
+      return (
+        <div>
+          <div className="mb-1 text-center text-[11px] font-bold uppercase tracking-widest text-zinc-300">
+            {label}
+          </div>
+          <div className="flex h-10 items-center justify-between gap-2 rounded border border-zinc-700 bg-[#17171c] px-3">
+            {/* 3 bolinhas clicáveis à esquerda */}
+            <div className="flex items-center gap-1.5">
+              {dots.map((filled, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  disabled={readOnly}
+                  onClick={() =>
+                    updateSheet((p) => {
+                      const prevTrackers = p.zeroTrackers ?? {
+                        hp: [false, false, false] as [boolean, boolean, boolean],
+                        san: [false, false, false] as [boolean, boolean, boolean],
+                        pd: [false, false, false] as [boolean, boolean, boolean],
+                      };
+                      const nextDots: [boolean, boolean, boolean] = [
+                        ...prevTrackers[trackerKey],
+                      ];
+                      nextDots[idx] = !nextDots[idx];
+                      return {
+                        ...p,
+                        zeroTrackers: {
+                          ...prevTrackers,
+                          [trackerKey]: nextDots,
+                        },
+                      };
+                    })
+                  }
+                  title={`Turno ${idx + 1} em 0`}
+                  className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-zinc-500 transition hover:border-purple-400"
+                >
+                  {filled && (
+                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-200" />
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Botão CURAR ao centro */}
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={() =>
+                  updateSheet((p) => {
+                    const prevTrackers = p.zeroTrackers ?? {
+                      hp: [false, false, false] as [boolean, boolean, boolean],
+                      san: [false, false, false] as [boolean, boolean, boolean],
+                      pd: [false, false, false] as [boolean, boolean, boolean],
+                    };
+                    return {
+                      ...p,
+                      [barKey]: { ...p[barKey], current: 1 },
+                      zeroTrackers: {
+                        ...prevTrackers,
+                        [trackerKey]: [false, false, false],
+                      },
+                    };
+                  })
+                }
+                className="rounded border border-emerald-500/80 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 transition hover:bg-emerald-600/15"
+              >
+                Curar
+              </button>
+            )}
+
+            {/* 0 / max à direita */}
+            <div className="font-mono-code text-sm font-extrabold text-white">
+              0 / {bar.max}
+            </div>
+          </div>
+        </div>
+      );
+    }
 
     return (
       <div>
@@ -2323,22 +2425,121 @@ export function SheetPage({
         <section
           className={`${
             mobileTab === 'pericias' ? 'block' : 'hidden lg:block'
-          } min-w-0 rounded-xl border border-zinc-800/80 bg-[#151519] p-3 sm:p-3.5 lg:col-span-4`}
+          } min-w-0 space-y-2.5 lg:col-span-4`}
         >
-          <div className="mb-2 text-center text-xs font-extrabold uppercase tracking-[0.18em] text-zinc-200">
-            Perícias
+          {/* Barra de pesquisa + filtro acima da caixa de Perícias */}
+          <div className="space-y-2">
+            <div className="relative flex min-w-0 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
+              <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-zinc-500" />
+              <input
+                type="text"
+                value={skillFilter}
+                onChange={(e) => setSkillFilter(e.target.value)}
+                placeholder="Buscar perícia"
+                className="min-w-0 w-full flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setSkillFilterOpen((v) => !v)}
+                title="Filtrar por atributo ou treinadas"
+                className={`mr-1.5 rounded-md p-1.5 transition ${
+                  skillFilterOpen || skillAttrFilter || skillTrainedOnly
+                    ? 'border border-purple-500/60 bg-purple-600/20 text-purple-300'
+                    : 'text-zinc-400 sm:hover:bg-zinc-800 sm:hover:text-zinc-200'
+                }`}
+              >
+                <Filter className="h-4 w-4" />
+              </button>
+            </div>
+
+            {skillFilterOpen && (
+              <div className="space-y-2 rounded-lg border border-zinc-800 bg-[#18181c] p-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    Filtrar Perícias
+                  </span>
+                  {(skillAttrFilter || skillTrainedOnly) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSkillAttrFilter('');
+                        setSkillTrainedOnly(false);
+                      }}
+                      className="text-[10px] font-bold text-purple-300 hover:underline"
+                    >
+                      Limpar
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {(
+                    ['agi', 'for', 'int', 'pre', 'vig'] as AttributeKey[]
+                  ).map((k) => {
+                    const active = skillAttrFilter === k;
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setSkillAttrFilter(active ? '' : k)}
+                        className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase transition ${
+                          active
+                            ? 'border-purple-500 bg-purple-600/20 text-white'
+                            : 'border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-600'
+                        }`}
+                      >
+                        {ATTR_LABELS[k]}
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => setSkillTrainedOnly((v) => !v)}
+                    className={`rounded border px-2.5 py-1 text-[11px] font-bold transition ${
+                      skillTrainedOnly
+                        ? 'border-purple-500 bg-purple-600/20 text-white'
+                        : 'border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-600'
+                    }`}
+                  >
+                    Treinadas
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          <div className="grid grid-cols-12 items-center border-b border-zinc-800 pb-1.5 text-[10px] font-bold uppercase text-zinc-500">
-            <span className="col-span-5">Perícia</span>
-            <span className="col-span-2 text-center">Dados</span>
-            <span className="col-span-2 text-center">Bônus</span>
-            <span className="col-span-2 text-center">Treino</span>
-            <span className="col-span-1 text-center">Out.</span>
-          </div>
+          <div className="rounded-xl border border-zinc-800/80 bg-[#151519] p-3 sm:p-3.5">
+            <div className="mb-2 text-center text-xs font-extrabold uppercase tracking-[0.18em] text-zinc-200">
+              Perícias
+            </div>
 
-          <div className="divide-y divide-zinc-800/40">
-            {localSheet.skills.map((skill) => {
+            <div className="grid grid-cols-12 items-center border-b border-zinc-800 pb-1.5 text-[10px] font-bold uppercase text-zinc-500">
+              <span className="col-span-5">Perícia</span>
+              <span className="col-span-2 text-center">Dados</span>
+              <span className="col-span-2 text-center">Bônus</span>
+              <span className="col-span-2 text-center">Treino</span>
+              <span className="col-span-1 text-center">Out.</span>
+            </div>
+
+            <div className="divide-y divide-zinc-800/40">
+              {localSheet.skills
+                .filter((sk) => {
+                  if (
+                    skillFilter.trim() &&
+                    !sk.name
+                      .toLowerCase()
+                      .includes(skillFilter.trim().toLowerCase())
+                  ) {
+                    return false;
+                  }
+                  if (skillAttrFilter && sk.attribute !== skillAttrFilter) {
+                    return false;
+                  }
+                  if (skillTrainedOnly && sk.training <= 0) {
+                    return false;
+                  }
+                  return true;
+                })
+                .map((skill) => {
               const itemBonusInfo = equippedItemBonuses.skillBonuses[skill.id];
               const itemBonus = itemBonusInfo?.total ?? 0;
               const effectBonus = activeEffectsSummary.allSkillsBonus;
@@ -2471,9 +2672,10 @@ export function SheetPage({
             })}
           </div>
 
-          <p className="mt-2 text-[10px] italic text-zinc-500">
-            + Penalidade de carga. * Somente treinada.
-          </p>
+            <p className="mt-2 text-[10px] italic text-zinc-500">
+              + Penalidade de carga. * Somente treinada.
+            </p>
+          </div>
         </section>
 
         {/* ================= COLUNA 3: ABAS (COMBATE / HABILIDADES / RITUAIS / INVENTÁRIO / DESCRIÇÃO) ================= */}
@@ -3199,7 +3401,10 @@ export function SheetPage({
                 {localSheet.inventory
                   .filter(
                     (it) =>
-                      it.type === 'Arma' &&
+                      (it.type === 'Arma' ||
+                        ((it.type === 'Item Amaldiçoado' ||
+                          it.type === 'Item Paranormal') &&
+                          Boolean(it.damage))) &&
                       it.equipped &&
                       it.name.toLowerCase().includes(attackFilter.toLowerCase())
                   )
@@ -3911,23 +4116,23 @@ export function SheetPage({
           {activeTab === 'habilidades' && (
             <div className="space-y-3.5">
               <div className="flex items-center gap-2">
-                <div className="relative flex flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
+                <div className="relative flex min-w-0 flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
                   <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-zinc-500" />
                   <input
                     type="text"
                     value={abilityFilter}
                     onChange={(e) => setAbilityFilter(e.target.value)}
                     placeholder="Buscar habilidade"
-                    className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
+                    className="min-w-0 w-full flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setAbilityFilterOpen((v) => !v)}
                     title="Filtrar por categoria"
-                    className={`mr-1.5 rounded-md p-1.5 transition ${
+                    className={`mr-1.5 shrink-0 rounded-md p-1.5 transition ${
                       abilityFilterOpen || abilityCatFilter
                         ? 'border border-purple-500/60 bg-purple-600/20 text-purple-300'
-                        : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                        : 'text-zinc-400 sm:hover:bg-zinc-800 sm:hover:text-zinc-200'
                     }`}
                   >
                     <Filter className="h-4 w-4" />
@@ -4239,25 +4444,25 @@ export function SheetPage({
           {activeTab === 'rituais' && (
             <div className="space-y-3.5">
               <div className="flex items-center gap-2">
-                <div className="relative flex flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
+                <div className="relative flex min-w-0 flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
                   <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-zinc-500" />
                   <input
                     type="text"
                     value={ritualFilter}
                     onChange={(e) => setRitualFilter(e.target.value)}
                     placeholder="Buscar ritual"
-                    className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
+                    className="min-w-0 w-full flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setRitualFilterOpen((v) => !v)}
                     title="Filtrar por elemento e círculo"
-                    className={`mr-1.5 rounded-md p-1.5 transition ${
+                    className={`mr-1.5 shrink-0 rounded-md p-1.5 transition ${
                       ritualFilterOpen ||
                       ritualElemFilter ||
                       ritualCircleFilter > 0
                         ? 'border border-purple-500/60 bg-purple-600/20 text-purple-300'
-                        : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                        : 'text-zinc-400 sm:hover:bg-zinc-800 sm:hover:text-zinc-200'
                     }`}
                   >
                     <Filter className="h-4 w-4" />
@@ -4398,7 +4603,7 @@ export function SheetPage({
                     <span
                       className={`rounded border px-2 py-0.5 ${
                         ritualCapacity.knownCount > ritualCapacity.knownLimit
-                          ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                          ? 'border-purple-500/70 bg-purple-600/10 text-purple-400'
                           : 'border-zinc-700 bg-zinc-900 text-zinc-200'
                       }`}
                     >
@@ -4438,7 +4643,7 @@ export function SheetPage({
                           className={`font-mono-code rounded border px-2.5 py-1 text-sm font-extrabold ${
                             ritualCapacity.knownCount >
                             ritualCapacity.knownLimit
-                              ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                              ? 'border-purple-500/70 bg-purple-600/10 text-purple-400'
                               : 'border-zinc-600 bg-zinc-900 text-white'
                           }`}
                         >
@@ -4474,7 +4679,7 @@ export function SheetPage({
                             key={i}
                             className={`font-mono-code rounded border py-1 text-center text-xs font-bold ${
                               over
-                                ? 'border-rose-500/60 bg-rose-500/15 text-rose-400'
+                                ? 'border-purple-500/70 bg-purple-600/10 text-purple-400'
                                 : 'border-zinc-700 bg-zinc-900 text-white'
                             }`}
                             title={
@@ -4498,7 +4703,7 @@ export function SheetPage({
                           className={`font-mono-code rounded border px-3 py-0.5 text-xs font-extrabold ${
                             ritualCapacity.grimoireCount >
                             ritualCapacity.grimoireLimit
-                              ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                              ? 'border-purple-500/70 bg-purple-600/10 text-purple-400'
                               : 'border-purple-500/50 bg-purple-600/15 text-purple-300'
                           }`}
                         >
@@ -4908,23 +5113,23 @@ export function SheetPage({
           {activeTab === 'inventario' && (
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <div className="relative flex flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
+                <div className="relative flex min-w-0 flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
                   <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-zinc-500" />
                   <input
                     type="text"
                     value={itemFilter}
                     onChange={(e) => setItemFilter(e.target.value)}
                     placeholder="Buscar item"
-                    className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
+                    className="min-w-0 w-full flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setItemFilterOpen((v) => !v)}
                     title="Filtrar por tipo de item"
-                    className={`mr-1.5 rounded-md p-1.5 transition ${
+                    className={`mr-1.5 shrink-0 rounded-md p-1.5 transition ${
                       itemFilterOpen || itemTypeFilter
                         ? 'border border-purple-500/60 bg-purple-600/20 text-purple-300'
-                        : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                        : 'text-zinc-400 sm:hover:bg-zinc-800 sm:hover:text-zinc-200'
                     }`}
                   >
                     <Filter className="h-4 w-4" />
@@ -5040,7 +5245,7 @@ export function SheetPage({
                     <span
                       className={`rounded border px-2 py-0.5 ${
                         currentLoad > maxLoad
-                          ? 'border-rose-500 bg-rose-950/60 text-rose-300'
+                          ? 'border-purple-500/70 bg-purple-600/10 text-purple-400'
                           : 'border-zinc-700 bg-zinc-900 text-zinc-200'
                       }`}
                     >
@@ -5126,7 +5331,7 @@ export function SheetPage({
                             key={idx}
                             className={`font-mono-code col-span-2 rounded border py-1 font-bold ${
                               over
-                                ? 'border-rose-500 bg-rose-950/50 text-rose-300'
+                                ? 'border-purple-500/70 bg-purple-600/10 text-purple-400'
                                 : 'border-zinc-700 bg-zinc-900/70 text-zinc-200'
                             }`}
                           >
@@ -5165,7 +5370,7 @@ export function SheetPage({
                       <div
                         className={`font-mono-code col-span-3 rounded border py-1 text-center font-bold ${
                           currentLoad > maxLoad
-                            ? 'border-rose-500 bg-rose-950/60 text-rose-300'
+                            ? 'border-purple-500/70 bg-purple-600/10 text-purple-400'
                             : 'border-zinc-600 bg-zinc-900 text-white'
                         }`}
                       >
@@ -5968,12 +6173,22 @@ export function SheetPage({
                   </label>
                   <select
                     value={editingItem.type}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const nextType = e.target
+                        .value as AgentInventoryItem['type'];
                       setEditingItem({
                         ...editingItem,
-                        type: e.target.value as AgentInventoryItem['type'],
-                      })
-                    }
+                        type: nextType,
+                      });
+                      if (nextType === 'Arma') {
+                        setEditingItemAsWeapon(true);
+                      } else if (
+                        nextType !== 'Item Amaldiçoado' &&
+                        nextType !== 'Item Paranormal'
+                      ) {
+                        setEditingItemAsWeapon(false);
+                      }
+                    }}
                     className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
                   >
                     <option value="Arma">Arma</option>
@@ -5986,8 +6201,23 @@ export function SheetPage({
                 </div>
               </div>
 
+              {(editingItem.type === 'Item Amaldiçoado' ||
+                editingItem.type === 'Item Paranormal') && (
+                <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-xs text-zinc-200">
+                  <input
+                    type="checkbox"
+                    checked={editingItemAsWeapon}
+                    onChange={(e) => setEditingItemAsWeapon(e.target.checked)}
+                    className="h-4 w-4 accent-purple-600"
+                  />
+                  <span className="font-bold">
+                    Também funciona como Arma (habilita Dano, Crítico, Alcance e aparece em Combate)
+                  </span>
+                </label>
+              )}
+
               {/* Campos específicos de Arma */}
-              {editingItem.type === 'Arma' && (
+              {(editingItem.type === 'Arma' || editingItemAsWeapon) && (
                 <>
                   <div className="grid gap-3 sm:grid-cols-12">
                     <div className="sm:col-span-4">
@@ -6220,8 +6450,16 @@ export function SheetPage({
               )}
 
               {/* Alcance / Defesa / Categoria / Espaços */}
-              <div className="grid grid-cols-3 gap-3">
-                {editingItem.type === 'Arma' ? (
+              <div
+                className={`grid gap-3 ${
+                  (editingItem.type === 'Item Amaldiçoado' ||
+                    editingItem.type === 'Item Paranormal') &&
+                  editingItemAsWeapon
+                    ? 'grid-cols-2 sm:grid-cols-4'
+                    : 'grid-cols-3'
+                }`}
+              >
+                {(editingItem.type === 'Arma' || editingItemAsWeapon) && (
                   <div>
                     <label className="mb-1 block font-bold text-zinc-300">
                       Alcance
@@ -6243,27 +6481,13 @@ export function SheetPage({
                       <option value="Extremo">Extremo</option>
                     </select>
                   </div>
-                ) : editingItem.type === 'Proteção' ? (
+                )}
+                {editingItem.type !== 'Arma' && (
                   <div>
                     <label className="mb-1 block font-bold text-zinc-300">
-                      Defesa (+X)
-                    </label>
-                    <input
-                      type="number"
-                      value={editingItem.defenseBonus ?? 0}
-                      onChange={(e) =>
-                        setEditingItem({
-                          ...editingItem,
-                          defenseBonus: Number(e.target.value) || 0,
-                        })
-                      }
-                      className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
-                    />
-                  </div>
-                ) : (
-                  <div>
-                    <label className="mb-1 block font-bold text-zinc-300">
-                      Defesa (opcional)
+                      {editingItem.type === 'Proteção'
+                        ? 'Defesa (+X)'
+                        : 'Defesa (opcional)'}
                     </label>
                     <input
                       type="number"
@@ -6627,21 +6851,27 @@ export function SheetPage({
                 type="button"
                 disabled={!editingItem.name.trim()}
                 onClick={() => {
-                  const thresh =
-                    editingItem.type === 'Arma'
-                      ? Math.min(20, Math.max(1, Math.trunc(editingItem.critThreshold ?? 20)))
-                      : editingItem.critThreshold;
-                  const mult =
-                    editingItem.type === 'Arma'
-                      ? Math.min(10, Math.max(2, Math.trunc(editingItem.critMultiplier ?? 2)))
-                      : editingItem.critMultiplier;
+                  const isWeaponItem =
+                    editingItem.type === 'Arma' || editingItemAsWeapon;
+                  const thresh = isWeaponItem
+                    ? Math.min(
+                        20,
+                        Math.max(1, Math.trunc(editingItem.critThreshold ?? 20))
+                      )
+                    : editingItem.critThreshold;
+                  const mult = isWeaponItem
+                    ? Math.min(
+                        10,
+                        Math.max(2, Math.trunc(editingItem.critMultiplier ?? 2))
+                      )
+                    : editingItem.critMultiplier;
                   const saved: AgentInventoryItem = {
                     ...editingItem,
                     name: editingItem.name.trim(),
                     critThreshold: thresh,
                     critMultiplier: mult,
                     critical:
-                      editingItem.type === 'Arma' && thresh && mult
+                      isWeaponItem && thresh && mult
                         ? `${thresh}/x${mult}`
                         : editingItem.critical,
                   };
@@ -6671,7 +6901,11 @@ export function SheetPage({
       {/* Modal Melhorias para Itens (Modificações e Maldições) */}
       {editingItem && showModCatalog && (
         <ItemModificationsModal
-          itemType={editingItem.type}
+          itemType={
+            editingItem.type === 'Arma' || editingItemAsWeapon
+              ? 'Arma'
+              : editingItem.type
+          }
           itemGrip={editingItem.grip}
           itemName={editingItem.name}
           onClose={() => setShowModCatalog(false)}
@@ -7687,10 +7921,10 @@ export function SheetPage({
           </div>
         </div>
       )}
-      {/* Navbar Mobile fixa na base da tela estilo Guia de Fichamento */}
+      {/* Navbar Mobile fixa na base da tela estilo Guia de Fichamento (abas apontadas para baixo) */}
       <nav
         aria-label="Guias da ficha"
-        className="no-scrollbar fixed inset-x-0 bottom-0 z-30 flex items-end gap-1 overflow-x-auto border-t-2 border-zinc-700 bg-[#141418]/95 px-2.5 pt-1.5 pb-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden"
+        className="dossier-folder-nav no-scrollbar fixed inset-x-0 bottom-0 z-30 flex items-start gap-1 overflow-x-auto bg-[#141418]/95 px-2.5 pb-1.5 pt-0 backdrop-blur-md lg:hidden"
       >
         {MOBILE_TABS.map((tab) => {
           const isActive = mobileTab === tab.id;
@@ -7710,10 +7944,10 @@ export function SheetPage({
                 }
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`dossier-folder-tab font-typewriter shrink-0 whitespace-nowrap rounded-t border-x border-t-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`dossier-folder-tab font-typewriter shrink-0 whitespace-nowrap rounded-b px-3 text-[11px] font-bold uppercase tracking-wider transition ${
                 isActive
-                  ? 'dossier-folder-tab-active border-x-zinc-600 border-t-purple-500 bg-[#18181c] pb-2 text-white'
-                  : 'border-x-zinc-800 border-t-zinc-800 bg-zinc-900/70 text-zinc-400 hover:text-zinc-200'
+                  ? 'dossier-folder-tab-active border-x border-b-2 border-x-zinc-600 border-b-purple-500 bg-[#18181c] pb-2 pt-2 text-white'
+                  : 'border border-zinc-800 bg-zinc-900/70 py-1.5 text-zinc-400 sm:hover:text-zinc-200'
               }`}
             >
               {tab.label}

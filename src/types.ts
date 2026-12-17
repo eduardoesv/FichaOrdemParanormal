@@ -208,6 +208,12 @@ export interface AgentSheet {
   pe: { current: number; max: number };
   san: { current: number; max: number };
   pd: { current: number; max: number };
+  /** Marcadores de 3 turnos zerados (morrendo / enlouquecendo) para Vida, Sanidade e Determinação */
+  zeroTrackers?: {
+    hp: [boolean, boolean, boolean];
+    san: [boolean, boolean, boolean];
+    pd: [boolean, boolean, boolean];
+  };
   defenseEquip: number;
   defenseOther: number;
   protectionText: string;

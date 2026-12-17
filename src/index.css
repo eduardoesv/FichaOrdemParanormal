@@ -445,24 +445,35 @@ html[data-dossier-theme='dark'] .text-rose-300 {
   color: #ef4444 !important;
 }
 
-/* Guias de fichamento de arquivo (Navbar Mobile) */
+/* Guias de fichamento de arquivo (Navbar Mobile fixa no rodapé — abas apontadas para baixo) */
+html[data-dossier-theme] .dossier-folder-nav {
+  background-color: var(--dossier-desk) !important;
+  border-top: none !important;
+  box-shadow: inset 0 1px 0 var(--dossier-border) !important;
+}
+
 html[data-dossier-theme] .dossier-folder-tab {
-  border-top-left-radius: 5px !important;
-  border-top-right-radius: 5px !important;
-  border-bottom-left-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-left-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
   background-color: var(--dossier-paper-alt) !important;
   color: var(--dossier-ink-muted) !important;
-  border-color: var(--dossier-border-soft) !important;
+  border-left: 1px solid var(--dossier-border-soft) !important;
+  border-right: 1px solid var(--dossier-border-soft) !important;
+  border-bottom: 1px solid var(--dossier-border-soft) !important;
+  border-top: 1px solid var(--dossier-border) !important;
 }
 
 html[data-dossier-theme] .dossier-folder-tab-active {
-  background-color: var(--dossier-card) !important;
+  position: relative;
+  z-index: 2;
+  background-color: var(--dossier-paper) !important;
   color: var(--dossier-ink) !important;
-  border-left-color: var(--dossier-border) !important;
-  border-right-color: var(--dossier-border) !important;
-  border-top-color: var(--dossier-accent) !important;
-  border-bottom: 2px solid var(--dossier-card) !important;
+  border-left: 1.5px solid var(--dossier-border) !important;
+  border-right: 1.5px solid var(--dossier-border) !important;
+  border-bottom: 2.5px solid var(--dossier-accent) !important;
+  border-top: none !important;
 }
 
 /* Esconde a barra de rolagem nativa na navbar de guias mobile mantendo o arraste horizontal */
