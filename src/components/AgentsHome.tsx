@@ -389,7 +389,7 @@ export function AgentsHome({
                   Selecione uma ficha para jogar ou crie um novo personagem.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -401,7 +401,7 @@ export function AgentsHome({
                   type="button"
                   disabled={importingFile}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-bold text-zinc-200 transition hover:border-purple-500/60 hover:text-white disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-bold text-zinc-200 transition hover:border-purple-500/60 hover:text-white disabled:opacity-50"
                 >
                   {importingFile ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -413,7 +413,7 @@ export function AgentsHome({
                 <button
                   type="button"
                   onClick={onOpenCreate}
-                  className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-500"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-purple-500"
                 >
                   <Plus className="h-4 w-4" />
                   Novo Agente
