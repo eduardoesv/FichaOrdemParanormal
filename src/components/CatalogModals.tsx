@@ -84,11 +84,13 @@ export function SourceBadge({ source }: { source?: string }) {
 // ============================================================
 interface RitualCatalogModalProps {
   onAdd: (ritual: CatalogRitual) => void;
+  onCreateCustom?: () => void;
   onClose: () => void;
 }
 
 export function RitualCatalogModal({
   onAdd,
+  onCreateCustom,
   onClose,
 }: RitualCatalogModalProps) {
   const [element, setElement] = useState<string>('Todos');
@@ -148,30 +150,42 @@ export function RitualCatalogModal({
         </div>
 
         <div className="space-y-2.5 border-b border-zinc-800 px-4 py-3 sm:space-y-3 sm:px-5 sm:py-3.5">
-          {/* Filtro de Elementos */}
-          <div className="flex flex-wrap gap-1.5">
-            {elements.map((el) => (
+          {/* Filtro de Elementos + Novo Ritual */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {elements.map((el) => (
+                <button
+                  key={el}
+                  type="button"
+                  onClick={() => setElement(el)}
+                  title={el}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                    element === el
+                      ? 'bg-purple-600 text-white'
+                      : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                  }`}
+                >
+                  {el === 'Todos' ? (
+                    'Todos'
+                  ) : (
+                    <>
+                      <span className="sm:hidden">{abbreviateElement(el)}</span>
+                      <span className="hidden sm:inline">{el}</span>
+                    </>
+                  )}
+                </button>
+              ))}
+            </div>
+            {onCreateCustom && (
               <button
-                key={el}
                 type="button"
-                onClick={() => setElement(el)}
-                title={el}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
-                  element === el
-                    ? 'bg-purple-600 text-white'
-                    : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
-                }`}
+                onClick={onCreateCustom}
+                className="inline-flex shrink-0 items-center gap-1 rounded border border-purple-500 px-3 py-1 text-xs font-bold text-zinc-100 transition hover:bg-purple-600/20"
               >
-                {el === 'Todos' ? (
-                  'Todos'
-                ) : (
-                  <>
-                    <span className="sm:hidden">{abbreviateElement(el)}</span>
-                    <span className="hidden sm:inline">{el}</span>
-                  </>
-                )}
+                <Plus className="h-3.5 w-3.5" />
+                Novo Ritual
               </button>
-            ))}
+            )}
           </div>
 
           {/* Filtro de Círculo */}
@@ -361,6 +375,7 @@ export function RitualCatalogModal({
 interface AbilityCatalogModalProps {
   defaultClassName?: string;
   onAdd: (ability: CatalogAbility) => void;
+  onCreateCustom?: () => void;
   onClose: () => void;
 }
 
@@ -404,6 +419,7 @@ const PARANORMAL_ELEMENTS = [
 export function AbilityCatalogModal({
   defaultClassName,
   onAdd,
+  onCreateCustom,
   onClose,
 }: AbilityCatalogModalProps) {
   const initialTab: AbilityMainTab =
@@ -499,24 +515,36 @@ export function AbilityCatalogModal({
         <div className="space-y-3 border-b border-zinc-800 px-4 py-3 sm:px-5 sm:py-3.5">
           {/* Desktop: guias e subguias sempre abertas */}
           <div className="hidden space-y-3 md:block">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-zinc-800">
-              {ABILITY_MAIN_TABS.map((tab) => {
-                const active = mainTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => handleSelectMainTab(tab)}
-                    className={`border-b-2 pb-2 text-xs font-bold transition ${
-                      active
-                        ? 'border-purple-500 text-white'
-                        : 'border-transparent text-zinc-400 hover:text-zinc-200'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {ABILITY_MAIN_TABS.map((tab) => {
+                  const active = mainTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => handleSelectMainTab(tab)}
+                      className={`border-b-2 pb-2 text-xs font-bold transition ${
+                        active
+                          ? 'border-purple-500 text-white'
+                          : 'border-transparent text-zinc-400 hover:text-zinc-200'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+              {onCreateCustom && (
+                <button
+                  type="button"
+                  onClick={onCreateCustom}
+                  className="mb-1 inline-flex shrink-0 items-center gap-1 rounded border border-purple-500 px-3 py-1 text-xs font-bold text-zinc-100 transition hover:bg-purple-600/20"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Nova Habilidade
+                </button>
+              )}
             </div>
 
             {subTabs.length > 0 && (
@@ -571,9 +599,9 @@ export function AbilityCatalogModal({
             </button>
           </div>
 
-          {/* Resumo do filtro ativo no mobile */}
-          <div className="flex items-center justify-between text-[11px] text-zinc-400 md:hidden">
-            <span>
+          {/* Resumo do filtro ativo + Nova Habilidade no mobile */}
+          <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400 md:hidden">
+            <span className="truncate">
               Filtro:{' '}
               <strong className="text-zinc-200">
                 {mainTab}
@@ -582,9 +610,20 @@ export function AbilityCatalogModal({
                   : ''}
               </strong>
             </span>
-            <span className="font-mono-code text-[10px]">
-              {filtered.length} itens
-            </span>
+            {onCreateCustom ? (
+              <button
+                type="button"
+                onClick={onCreateCustom}
+                className="inline-flex shrink-0 items-center gap-1 rounded border border-purple-500 px-2.5 py-1 text-[11px] font-bold text-zinc-100 hover:bg-purple-600/20"
+              >
+                <Plus className="h-3 w-3" />
+                Nova
+              </button>
+            ) : (
+              <span className="font-mono-code text-[10px]">
+                {filtered.length} itens
+              </span>
+            )}
           </div>
 
           {/* Gaveta de filtros recolhível no mobile com barra de rolagem própria */}
@@ -733,6 +772,7 @@ export function AbilityCatalogModal({
 // ============================================================
 interface EquipmentCatalogModalProps {
   onAddItem: (item: CatalogEquipment) => void;
+  onCreateCustom?: () => void;
   onClose: () => void;
 }
 
@@ -793,6 +833,7 @@ function matchesDamageType(dt: string | undefined, target: string): boolean {
 
 export function EquipmentCatalogModal({
   onAddItem,
+  onCreateCustom,
   onClose,
 }: EquipmentCatalogModalProps) {
   const [itemType, setItemType] = useState<string>('Todos');
@@ -1091,9 +1132,21 @@ export function EquipmentCatalogModal({
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-          {/* Sidebar de Filtros (PC) */}
-          <aside className="hidden w-64 shrink-0 overflow-y-auto border-r border-zinc-800 bg-[#16161c] p-4 md:block">
-            {filterPanelContent}
+          {/* Sidebar de Filtros (PC) + botão Novo Item no rodapé esquerdo */}
+          <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-800 bg-[#16161c] md:flex">
+            <div className="flex-1 overflow-y-auto p-4">{filterPanelContent}</div>
+            {onCreateCustom && (
+              <div className="border-t border-zinc-800 p-3">
+                <button
+                  type="button"
+                  onClick={onCreateCustom}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded border border-purple-500 px-3 py-2 text-xs font-bold text-zinc-100 transition hover:bg-purple-600/20"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Novo Item
+                </button>
+              </div>
+            )}
           </aside>
 
           {/* Coluna Principal: Busca + Filtro Mobile + Lista de Itens */}
@@ -1123,6 +1176,17 @@ export function EquipmentCatalogModal({
                   <Filter className="h-4 w-4" />
                   {activeFilterCount > 0 && <span>{activeFilterCount}</span>}
                 </button>
+                {onCreateCustom && (
+                  <button
+                    type="button"
+                    onClick={onCreateCustom}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-purple-500 px-2.5 py-2 text-xs font-bold text-zinc-100 hover:bg-purple-600/20 md:hidden"
+                    title="Criar item personalizado"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Novo
+                  </button>
+                )}
               </div>
 
               {/* Gaveta de Filtros Mobile com barra própria de rolagem */}

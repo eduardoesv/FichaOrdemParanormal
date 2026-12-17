@@ -1,6 +1,8 @@
 import {
   AlertTriangle,
+  ArrowDownAZ,
   ArrowLeft,
+  ArrowUpZA,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -10,7 +12,9 @@ import {
   ChevronUp,
   Cpu,
   Dices,
+  Filter,
   ImagePlus,
+  Search,
   Settings,
   Share2,
   Shield,
@@ -738,12 +742,26 @@ export function SheetPage({
   const [editingRitual, setEditingRitual] = useState<AgentRitual | null>(null);
   const [showModCatalog, setShowModCatalog] = useState(false);
 
-  // Filters
+  // Filters & sorting
   const [attackFilter, setAttackFilter] = useState('');
   const [freeRollInput, setFreeRollInput] = useState('');
   const [abilityFilter, setAbilityFilter] = useState('');
+  const [abilityFilterOpen, setAbilityFilterOpen] = useState(false);
+  const [abilityCatFilter, setAbilityCatFilter] = useState<
+    '' | 'origem' | 'paranormal' | 'trilha' | 'classe_geral'
+  >('');
+  const [abilitySort, setAbilitySort] = useState<'none' | 'asc' | 'desc'>('none');
+
   const [ritualFilter, setRitualFilter] = useState('');
+  const [ritualFilterOpen, setRitualFilterOpen] = useState(false);
+  const [ritualElemFilter, setRitualElemFilter] = useState('');
+  const [ritualCircleFilter, setRitualCircleFilter] = useState<number>(0);
+  const [ritualSort, setRitualSort] = useState<'none' | 'asc' | 'desc'>('none');
+
   const [itemFilter, setItemFilter] = useState('');
+  const [itemFilterOpen, setItemFilterOpen] = useState(false);
+  const [itemTypeFilter, setItemTypeFilter] = useState('');
+  const [itemSort, setItemSort] = useState<'none' | 'asc' | 'desc'>('none');
 
   // Expanded accordions
   const [expandedAttackId, setExpandedAttackId] = useState<string | null>(null);
@@ -1593,12 +1611,12 @@ export function SheetPage({
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#111114] pb-16 text-zinc-100">
-      {/* Cabeçalho Dossiê (Desktop: completo no topo; Mobile: barra de ações + guias de fichamento + conteúdo da aba Informações) */}
+    <div className="min-h-screen overflow-x-hidden bg-[#111114] pb-24 text-zinc-100 lg:pb-16">
+      {/* Cabeçalho Dossiê (Desktop: completo no topo; Mobile: barra de ações + conteúdo da aba Informações) */}
       <header className="border-b-2 border-zinc-800 bg-[#141418]">
         <div className="mx-auto max-w-[1440px] px-3 py-3 sm:px-6 sm:py-3.5">
           {/* Barra superior de ações (1 linha no mobile: Voltar à esquerda, Compartilhar + Configurações só ícone à direita) */}
-          <div className="mb-3 flex items-center justify-between gap-2">
+          <div className={`${mobileTab === 'informacoes' ? 'mb-3' : 'lg:mb-3'} flex items-center justify-between gap-2`}>
             <button
               type="button"
               onClick={onBack}
@@ -1637,40 +1655,6 @@ export function SheetPage({
               )}
             </div>
           </div>
-
-          {/* Navbar Mobile estilo Guia de Fichamento de Arquivo (único scroll horizontal, sem barra cinza) */}
-          <nav
-            aria-label="Guias da ficha"
-            className="no-scrollbar -mx-3 mb-3 flex items-end gap-1 overflow-x-auto border-b-2 border-zinc-700 px-3 pt-1 lg:hidden"
-          >
-            {MOBILE_TABS.map((tab) => {
-              const isActive = mobileTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setMobileTab(tab.id);
-                    if (
-                      tab.id === 'combate' ||
-                      tab.id === 'inventario' ||
-                      tab.id === 'habilidades' ||
-                      tab.id === 'rituais'
-                    ) {
-                      setActiveTab(tab.id);
-                    }
-                  }}
-                  className={`dossier-folder-tab font-typewriter shrink-0 whitespace-nowrap rounded-t border-x border-t-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
-                    isActive
-                      ? 'dossier-folder-tab-active -mb-[2px] border-x-zinc-600 border-t-purple-500 bg-[#18181c] pb-2 text-white'
-                      : 'border-x-zinc-800 border-t-zinc-800 bg-zinc-900/70 text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
 
           {/* Bloco Principal estilo Documento Oficial (Ref 2) — Desktop sempre visível; Mobile visível na guia Informações */}
           <div
@@ -1917,7 +1901,7 @@ export function SheetPage({
       </header>
 
       {/* Corpo Principal em 3 Colunas no Desktop (lg:grid-cols-12) | Guias Individuais no Mobile */}
-      <main className="mx-auto grid max-w-[1440px] gap-6 px-3 pt-4 sm:px-6 lg:grid-cols-12 lg:pt-5">
+      <main className="mx-auto grid max-w-[1440px] gap-6 px-3 pt-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:pt-5">
         {/* ================= COLUNA 1: ATRIBUTOS, BARRAS E DEFESA ================= */}
         <section
           className={`${
@@ -3927,42 +3911,165 @@ export function SheetPage({
           {activeTab === 'habilidades' && (
             <div className="space-y-3.5">
               <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={abilityFilter}
-                  onChange={(e) => setAbilityFilter(e.target.value)}
-                  placeholder="Filtrar habilidades"
-                  className="flex-1 border-b border-zinc-700 bg-transparent py-1.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
-                />
+                <div className="relative flex flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
+                  <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-zinc-500" />
+                  <input
+                    type="text"
+                    value={abilityFilter}
+                    onChange={(e) => setAbilityFilter(e.target.value)}
+                    placeholder="Buscar habilidade"
+                    className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setAbilityFilterOpen((v) => !v)}
+                    title="Filtrar por categoria"
+                    className={`mr-1.5 rounded-md p-1.5 transition ${
+                      abilityFilterOpen || abilityCatFilter
+                        ? 'border border-purple-500/60 bg-purple-600/20 text-purple-300'
+                        : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                    }`}
+                  >
+                    <Filter className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setAbilitySort((s) =>
+                      s === 'none' ? 'asc' : s === 'asc' ? 'desc' : 'none'
+                    )
+                  }
+                  title={
+                    abilitySort === 'asc'
+                      ? 'Ordenado A–Z (clique para Z–A)'
+                      : abilitySort === 'desc'
+                        ? 'Ordenado Z–A (clique para ordem padrão)'
+                        : 'Ordenar A–Z'
+                  }
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${
+                    abilitySort !== 'none'
+                      ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+                      : 'border-zinc-700 bg-[#18181c] text-zinc-300 hover:border-purple-500'
+                  }`}
+                >
+                  {abilitySort === 'desc' ? (
+                    <ArrowUpZA className="h-4 w-4" />
+                  ) : (
+                    <ArrowDownAZ className="h-4 w-4" />
+                  )}
+                </button>
+
                 {!readOnly && (
                   <button
                     type="button"
                     onClick={() => setShowAbilityCatalog(true)}
-                    className="rounded bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-500"
+                    className="h-9 shrink-0 rounded-lg bg-purple-600 px-3.5 text-xs font-bold text-white hover:bg-purple-500"
                   >
                     Adicionar
                   </button>
                 )}
               </div>
 
-              {!readOnly && (
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={handleAddBlankAbility}
-                    className="rounded border border-purple-500 px-3.5 py-1.5 text-xs font-bold text-zinc-100 hover:bg-purple-600/20"
-                  >
-                    Nova Habilidade
-                  </button>
+              {abilityFilterOpen && (
+                <div className="space-y-2 rounded-lg border border-zinc-800 bg-[#18181c] p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      Categoria
+                    </span>
+                    {abilityCatFilter && (
+                      <button
+                        type="button"
+                        onClick={() => setAbilityCatFilter('')}
+                        className="text-[10px] font-bold text-purple-300 hover:underline"
+                      >
+                        Limpar
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        ['origem', 'Origem'],
+                        ['paranormal', 'Paranormais'],
+                        ['trilha', 'Trilhas'],
+                        ['classe_geral', 'Poderes de classe/gerais'],
+                      ] as const
+                    ).map(([key, label]) => {
+                      const active = abilityCatFilter === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() =>
+                            setAbilityCatFilter(active ? '' : key)
+                          }
+                          className={`rounded-lg border px-2.5 py-2 text-center text-xs font-bold transition ${
+                            active
+                              ? 'border-purple-500 bg-purple-600/20 text-white'
+                              : 'border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-600'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 
               <div className="space-y-2">
-                {localSheet.abilities
-                  .filter((h) =>
-                    h.name.toLowerCase().includes(abilityFilter.toLowerCase())
-                  )
-                  .map((ab) => {
+                {(() => {
+                  const list = localSheet.abilities.filter((h) => {
+                    if (
+                      abilityFilter.trim() &&
+                      !h.name
+                        .toLowerCase()
+                        .includes(abilityFilter.trim().toLowerCase())
+                    ) {
+                      return false;
+                    }
+                    if (abilityCatFilter) {
+                      const cat = (h.category || '').toLowerCase();
+                      const nm = h.name.toLowerCase();
+                      if (
+                        abilityCatFilter === 'origem' &&
+                        !cat.includes('origem') &&
+                        !nm.startsWith('origem')
+                      ) {
+                        return false;
+                      }
+                      if (
+                        abilityCatFilter === 'paranormal' &&
+                        !cat.includes('paranormal')
+                      ) {
+                        return false;
+                      }
+                      if (
+                        abilityCatFilter === 'trilha' &&
+                        !cat.includes('trilha')
+                      ) {
+                        return false;
+                      }
+                      if (abilityCatFilter === 'classe_geral') {
+                        const isOther =
+                          cat.includes('origem') ||
+                          nm.startsWith('origem') ||
+                          cat.includes('paranormal') ||
+                          cat.includes('trilha');
+                        if (isOther) return false;
+                      }
+                    }
+                    return true;
+                  });
+                  if (abilitySort === 'asc') {
+                    list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+                  } else if (abilitySort === 'desc') {
+                    list.sort((a, b) => b.name.localeCompare(a.name, 'pt-BR'));
+                  }
+                  return list;
+                })().map((ab) => {
                     const open = expandedAbilityId === ab.id;
                     const passive = getAbilityPassiveBonus(ab, localSheet);
                     const activatable = getActivatableAbilitySpec(ab);
@@ -4132,23 +4239,140 @@ export function SheetPage({
           {activeTab === 'rituais' && (
             <div className="space-y-3.5">
               <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={ritualFilter}
-                  onChange={(e) => setRitualFilter(e.target.value)}
-                  placeholder="Filtrar rituais"
-                  className="flex-1 border-b border-zinc-700 bg-transparent py-1.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
-                />
+                <div className="relative flex flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
+                  <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-zinc-500" />
+                  <input
+                    type="text"
+                    value={ritualFilter}
+                    onChange={(e) => setRitualFilter(e.target.value)}
+                    placeholder="Buscar ritual"
+                    className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setRitualFilterOpen((v) => !v)}
+                    title="Filtrar por elemento e círculo"
+                    className={`mr-1.5 rounded-md p-1.5 transition ${
+                      ritualFilterOpen ||
+                      ritualElemFilter ||
+                      ritualCircleFilter > 0
+                        ? 'border border-purple-500/60 bg-purple-600/20 text-purple-300'
+                        : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                    }`}
+                  >
+                    <Filter className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setRitualSort((s) =>
+                      s === 'none' ? 'asc' : s === 'asc' ? 'desc' : 'none'
+                    )
+                  }
+                  title={
+                    ritualSort === 'asc'
+                      ? 'Ordenado A–Z (clique para Z–A)'
+                      : ritualSort === 'desc'
+                        ? 'Ordenado Z–A (clique para ordem padrão)'
+                        : 'Ordenar A–Z'
+                  }
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${
+                    ritualSort !== 'none'
+                      ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+                      : 'border-zinc-700 bg-[#18181c] text-zinc-300 hover:border-purple-500'
+                  }`}
+                >
+                  {ritualSort === 'desc' ? (
+                    <ArrowUpZA className="h-4 w-4" />
+                  ) : (
+                    <ArrowDownAZ className="h-4 w-4" />
+                  )}
+                </button>
+
                 {!readOnly && (
                   <button
                     type="button"
                     onClick={() => setShowRitualCatalog(true)}
-                    className="rounded bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-500"
+                    className="h-9 shrink-0 rounded-lg bg-purple-600 px-3.5 text-xs font-bold text-white hover:bg-purple-500"
                   >
                     Adicionar
                   </button>
                 )}
               </div>
+
+              {ritualFilterOpen && (
+                <div className="space-y-2.5 rounded-lg border border-zinc-800 bg-[#18181c] p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      Elemento
+                    </span>
+                    {(ritualElemFilter || ritualCircleFilter > 0) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRitualElemFilter('');
+                          setRitualCircleFilter(0);
+                        }}
+                        className="text-[10px] font-bold text-purple-300 hover:underline"
+                      >
+                        Limpar
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {['Conhecimento', 'Energia', 'Morte', 'Sangue', 'Medo'].map(
+                      (el) => {
+                        const active = ritualElemFilter === el;
+                        return (
+                          <button
+                            key={el}
+                            type="button"
+                            title={el}
+                            onClick={() =>
+                              setRitualElemFilter(active ? '' : el)
+                            }
+                            className={`rounded border px-2.5 py-1 text-xs font-bold transition ${
+                              active
+                                ? 'border-purple-500 bg-purple-600/20 text-white'
+                                : 'border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-600'
+                            }`}
+                          >
+                            {abbreviateElement(el)}
+                          </button>
+                        );
+                      }
+                    )}
+                  </div>
+                  <div>
+                    <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      Círculo
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[1, 2, 3, 4].map((c) => {
+                        const active = ritualCircleFilter === c;
+                        return (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() =>
+                              setRitualCircleFilter(active ? 0 : c)
+                            }
+                            className={`rounded border px-2.5 py-1 text-xs font-bold transition ${
+                              active
+                                ? 'border-purple-500 bg-purple-600/20 text-white'
+                                : 'border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-600'
+                            }`}
+                          >
+                            {c}º Circ.
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Bloco de Capacidade de Rituais (recolhível) */}
               <div className="rounded-lg border border-zinc-800 bg-[#1a1a1f] text-xs">
@@ -4293,22 +4517,37 @@ export function SheetPage({
                 )}
               </div>
 
-              {!readOnly && (
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={handleAddBlankRitual}
-                    className="rounded border border-purple-500 px-3.5 py-1.5 text-xs font-bold text-zinc-100 hover:bg-purple-600/20"
-                  >
-                    Novo Ritual
-                  </button>
-                </div>
-              )}
-
               {(() => {
-                const matchingRituals = localSheet.rituals.filter((r) =>
-                  r.name.toLowerCase().includes(ritualFilter.toLowerCase())
-                );
+                const matchingRituals = localSheet.rituals.filter((r) => {
+                  if (
+                    ritualFilter.trim() &&
+                    !r.name
+                      .toLowerCase()
+                      .includes(ritualFilter.trim().toLowerCase())
+                  ) {
+                    return false;
+                  }
+                  if (
+                    ritualElemFilter &&
+                    r.element !== ritualElemFilter &&
+                    r.element !== 'Varia'
+                  ) {
+                    return false;
+                  }
+                  if (ritualCircleFilter > 0 && r.circle !== ritualCircleFilter) {
+                    return false;
+                  }
+                  return true;
+                });
+                if (ritualSort === 'asc') {
+                  matchingRituals.sort((a, b) =>
+                    a.name.localeCompare(b.name, 'pt-BR')
+                  );
+                } else if (ritualSort === 'desc') {
+                  matchingRituals.sort((a, b) =>
+                    b.name.localeCompare(a.name, 'pt-BR')
+                  );
+                }
                 const knownList = ritualCapacity.hasGrimoire
                   ? matchingRituals.filter((r) => !r.inGrimoire)
                   : matchingRituals;
@@ -4669,23 +4908,113 @@ export function SheetPage({
           {activeTab === 'inventario' && (
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={itemFilter}
-                  onChange={(e) => setItemFilter(e.target.value)}
-                  placeholder="Filtrar itens"
-                  className="flex-1 border-b border-zinc-700 bg-transparent py-1.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
-                />
+                <div className="relative flex flex-1 items-center rounded-lg border border-zinc-700 bg-[#18181c] focus-within:border-purple-500">
+                  <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-zinc-500" />
+                  <input
+                    type="text"
+                    value={itemFilter}
+                    onChange={(e) => setItemFilter(e.target.value)}
+                    placeholder="Buscar item"
+                    className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-zinc-500 outline-none sm:text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setItemFilterOpen((v) => !v)}
+                    title="Filtrar por tipo de item"
+                    className={`mr-1.5 rounded-md p-1.5 transition ${
+                      itemFilterOpen || itemTypeFilter
+                        ? 'border border-purple-500/60 bg-purple-600/20 text-purple-300'
+                        : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                    }`}
+                  >
+                    <Filter className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setItemSort((s) =>
+                      s === 'none' ? 'asc' : s === 'asc' ? 'desc' : 'none'
+                    )
+                  }
+                  title={
+                    itemSort === 'asc'
+                      ? 'Ordenado A–Z (clique para Z–A)'
+                      : itemSort === 'desc'
+                        ? 'Ordenado Z–A (clique para ordem padrão)'
+                        : 'Ordenar A–Z'
+                  }
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition ${
+                    itemSort !== 'none'
+                      ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+                      : 'border-zinc-700 bg-[#18181c] text-zinc-300 hover:border-purple-500'
+                  }`}
+                >
+                  {itemSort === 'desc' ? (
+                    <ArrowUpZA className="h-4 w-4" />
+                  ) : (
+                    <ArrowDownAZ className="h-4 w-4" />
+                  )}
+                </button>
+
                 {!readOnly && (
                   <button
                     type="button"
                     onClick={() => setShowEquipCatalog(true)}
-                    className="rounded bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-500"
+                    className="h-9 shrink-0 rounded-lg bg-purple-600 px-3.5 text-xs font-bold text-white hover:bg-purple-500"
                   >
                     Adicionar
                   </button>
                 )}
               </div>
+
+              {itemFilterOpen && (
+                <div className="space-y-2 rounded-lg border border-zinc-800 bg-[#18181c] p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      Tipo de Item
+                    </span>
+                    {itemTypeFilter && (
+                      <button
+                        type="button"
+                        onClick={() => setItemTypeFilter('')}
+                        className="text-[10px] font-bold text-purple-300 hover:underline"
+                      >
+                        Limpar
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                    {(
+                      [
+                        'Arma',
+                        'Munição',
+                        'Proteção',
+                        'Geral',
+                        'Item Paranormal',
+                        'Item Amaldiçoado',
+                      ] as AgentInventoryItem['type'][]
+                    ).map((t) => {
+                      const active = itemTypeFilter === t;
+                      return (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setItemTypeFilter(active ? '' : t)}
+                          className={`rounded-lg border px-2 py-1.5 text-center text-xs font-bold transition ${
+                            active
+                              ? 'border-purple-500 bg-purple-600/20 text-white'
+                              : 'border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-600'
+                          }`}
+                        >
+                          {t}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               {/* Prestígio / Patente / Limites / Carga (recolhível) */}
               <div className="rounded-xl border border-zinc-800 bg-[#17171c] text-xs">
@@ -4847,24 +5176,29 @@ export function SheetPage({
                 )}
               </div>
 
-              {!readOnly && (
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={handleAddBlankItem}
-                    className="rounded border border-purple-500 px-3.5 py-1.5 text-xs font-bold text-zinc-100 hover:bg-purple-600/20"
-                  >
-                    Novo Item
-                  </button>
-                </div>
-              )}
-
               <div className="space-y-2">
-                {localSheet.inventory
-                  .filter((it) =>
-                    it.name.toLowerCase().includes(itemFilter.toLowerCase())
-                  )
-                  .map((it) => {
+                {(() => {
+                  const list = localSheet.inventory.filter((it) => {
+                    if (
+                      itemFilter.trim() &&
+                      !it.name
+                        .toLowerCase()
+                        .includes(itemFilter.trim().toLowerCase())
+                    ) {
+                      return false;
+                    }
+                    if (itemTypeFilter && it.type !== itemTypeFilter) {
+                      return false;
+                    }
+                    return true;
+                  });
+                  if (itemSort === 'asc') {
+                    list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+                  } else if (itemSort === 'desc') {
+                    list.sort((a, b) => b.name.localeCompare(a.name, 'pt-BR'));
+                  }
+                  return list;
+                })().map((it) => {
                     const open = expandedItemId === it.id;
                     const effSpaces = getEffectiveItemSpaces(it);
                     const effDef = getItemDefenseBonus(it);
@@ -5275,7 +5609,7 @@ export function SheetPage({
 
       {/* Toast flutuante de Rolagem de Dados */}
       {rollToast && (
-        <div className="fixed bottom-5 right-5 z-50 w-72 rounded-xl border border-purple-500/50 bg-[#16161c]/95 p-4 shadow-2xl backdrop-blur-md">
+        <div className="fixed bottom-16 right-3 z-50 w-72 rounded-xl border border-purple-500/50 bg-[#16161c]/95 p-4 shadow-2xl backdrop-blur-md lg:bottom-5 lg:right-5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="text-xs font-bold text-purple-300">
@@ -5324,6 +5658,10 @@ export function SheetPage({
       {showRitualCatalog && (
         <RitualCatalogModal
           onAdd={handleAddCatalogRitual}
+          onCreateCustom={() => {
+            setShowRitualCatalog(false);
+            handleAddBlankRitual();
+          }}
           onClose={() => setShowRitualCatalog(false)}
         />
       )}
@@ -5331,12 +5669,20 @@ export function SheetPage({
         <AbilityCatalogModal
           defaultClassName={localSheet.className}
           onAdd={handleAddCatalogAbility}
+          onCreateCustom={() => {
+            setShowAbilityCatalog(false);
+            handleAddBlankAbility();
+          }}
           onClose={() => setShowAbilityCatalog(false)}
         />
       )}
       {showEquipCatalog && (
         <EquipmentCatalogModal
           onAddItem={handleAddCatalogEquip}
+          onCreateCustom={() => {
+            setShowEquipCatalog(false);
+            handleAddBlankItem();
+          }}
           onClose={() => setShowEquipCatalog(false)}
         />
       )}
@@ -7341,6 +7687,40 @@ export function SheetPage({
           </div>
         </div>
       )}
+      {/* Navbar Mobile fixa na base da tela estilo Guia de Fichamento */}
+      <nav
+        aria-label="Guias da ficha"
+        className="no-scrollbar fixed inset-x-0 bottom-0 z-30 flex items-end gap-1 overflow-x-auto border-t-2 border-zinc-700 bg-[#141418]/95 px-2.5 pt-1.5 pb-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden"
+      >
+        {MOBILE_TABS.map((tab) => {
+          const isActive = mobileTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setMobileTab(tab.id);
+                if (
+                  tab.id === 'combate' ||
+                  tab.id === 'inventario' ||
+                  tab.id === 'habilidades' ||
+                  tab.id === 'rituais'
+                ) {
+                  setActiveTab(tab.id);
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`dossier-folder-tab font-typewriter shrink-0 whitespace-nowrap rounded-t border-x border-t-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
+                isActive
+                  ? 'dossier-folder-tab-active border-x-zinc-600 border-t-purple-500 bg-[#18181c] pb-2 text-white'
+                  : 'border-x-zinc-800 border-t-zinc-800 bg-zinc-900/70 text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }
