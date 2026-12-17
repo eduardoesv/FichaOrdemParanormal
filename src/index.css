@@ -464,3 +464,12 @@ html[data-dossier-theme] .dossier-folder-tab-active {
   border-top-color: var(--dossier-accent) !important;
   border-bottom: 2px solid var(--dossier-card) !important;
 }
+
+/* Esconde a barra de rolagem nativa na navbar de guias mobile mantendo o arraste horizontal */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

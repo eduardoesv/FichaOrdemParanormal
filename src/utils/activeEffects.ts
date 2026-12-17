@@ -183,8 +183,8 @@ export function getActivatableRitualSpec(
 ): ActivatableSpec | null {
   const n = rit.name.toLowerCase();
   const basePe = RITUAL_BASE_PE[rit.circle] ?? 1;
-  const discExtra = parseExtraPeCost(rit.discente);
-  const verdExtra = parseExtraPeCost(rit.verdadeiro);
+  const discExtra = rit.discenteCost ?? parseExtraPeCost(rit.discente);
+  const verdExtra = rit.verdadeiroCost ?? parseExtraPeCost(rit.verdadeiro);
 
   // 1. Amaldiçoar Arma (OPp134) — escolhe arma ativa em Combate + elemento!
   if (n.includes('amaldiçoar arma') || n.includes('amaldicoar arma')) {

@@ -21,6 +21,46 @@ const ELEMENT_COLORS: Record<string, string> = {
   Varia: 'bg-indigo-500/25 text-indigo-300 border-indigo-400/40',
 };
 
+export function abbreviateElement(el?: string): string {
+  const n = (el || '').trim().toLowerCase();
+  if (n.startsWith('san')) return 'SAN';
+  if (n.startsWith('mor')) return 'MOR';
+  if (n.startsWith('con')) return 'CON';
+  if (n.startsWith('ene')) return 'ENE';
+  if (n.startsWith('med')) return 'MED';
+  if (n.startsWith('var')) return 'VAR';
+  return (el || '').slice(0, 3).toUpperCase();
+}
+
+export function splitRitualEnhancement(
+  kind: 'Discente' | 'Verdadeiro',
+  text: string,
+  customCost?: number,
+  usePD = false
+): { prefix: string; body: string } {
+  const res = usePD ? 'PD' : 'PE';
+  const trimmed = text.trim();
+  const match = trimmed.match(
+    /^(Discente|Verdadeiro)\s*(?:\(\s*\+?\s*(\d+)\s*P[ED]\s*\))?\s*:?\s*([\s\S]*)$/i
+  );
+  if (match) {
+    const cost =
+      typeof customCost === 'number' && Number.isFinite(customCost)
+        ? customCost
+        : match[2]
+          ? parseInt(match[2], 10)
+          : undefined;
+    const prefix =
+      cost !== undefined ? `${kind} (+${cost} ${res}):` : `${kind}:`;
+    return { prefix, body: match[3].trim() };
+  }
+  const prefix =
+    typeof customCost === 'number' && Number.isFinite(customCost)
+      ? `${kind} (+${customCost} ${res}):`
+      : `${kind}:`;
+  return { prefix, body: trimmed };
+}
+
 export function SourceBadge({ source }: { source?: string }) {
   if (!source) return null;
   let style = 'border-zinc-700/80 bg-zinc-800/80 text-zinc-300';
@@ -107,7 +147,7 @@ export function RitualCatalogModal({
           </button>
         </div>
 
-        <div className="space-y-3 border-b border-zinc-800 px-5 py-3.5">
+        <div className="space-y-2.5 border-b border-zinc-800 px-4 py-3 sm:space-y-3 sm:px-5 sm:py-3.5">
           {/* Filtro de Elementos */}
           <div className="flex flex-wrap gap-1.5">
             {elements.map((el) => (
@@ -115,13 +155,21 @@ export function RitualCatalogModal({
                 key={el}
                 type="button"
                 onClick={() => setElement(el)}
+                title={el}
                 className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                   element === el
                     ? 'bg-purple-600 text-white'
                     : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
                 }`}
               >
-                {el}
+                {el === 'Todos' ? (
+                  'Todos'
+                ) : (
+                  <>
+                    <span className="sm:hidden">{abbreviateElement(el)}</span>
+                    <span className="hidden sm:inline">{el}</span>
+                  </>
+                )}
               </button>
             ))}
           </div>
@@ -133,13 +181,13 @@ export function RitualCatalogModal({
                 key={c}
                 type="button"
                 onClick={() => setCircle(c)}
-                className={`rounded border px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                className={`rounded border px-2 py-0.5 text-[11px] font-semibold transition sm:px-2.5 ${
                   circle === c
                     ? 'border-purple-500 bg-purple-600/20 text-purple-300'
                     : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white'
                 }`}
               >
-                {c === 0 ? 'Todos' : `${c}º Círculo`}
+                {c === 0 ? 'Todos' : `${c}º Circ.`}
               </button>
             ))}
           </div>
@@ -158,7 +206,7 @@ export function RitualCatalogModal({
         </div>
 
         {/* Lista */}
-        <div className="flex-1 space-y-2 overflow-y-auto p-5">
+        <div className="flex-1 space-y-2 overflow-y-auto p-3.5 sm:p-5">
           {filtered.map((r) => {
             const open = expandedId === r.id;
             const elemStyle =
@@ -168,11 +216,11 @@ export function RitualCatalogModal({
                 key={r.id}
                 className="overflow-hidden rounded-lg border border-zinc-800 bg-[#1a1a1f]"
               >
-                <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
                   <button
                     type="button"
                     onClick={() => setExpandedId(open ? null : r.id)}
-                    className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2 text-left sm:gap-2.5"
                   >
                     {open ? (
                       <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
@@ -183,11 +231,13 @@ export function RitualCatalogModal({
                       {r.name}
                     </span>
                     <span
-                      className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${elemStyle}`}
+                      className={`hidden shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase sm:inline-flex ${elemStyle}`}
                     >
-                      {r.element} {r.circle}
+                      {abbreviateElement(r.element)} {r.circle}º
                     </span>
-                    <SourceBadge source={r.source} />
+                    <span className="hidden sm:inline-flex">
+                      <SourceBadge source={r.source} />
+                    </span>
                   </button>
 
                   <button
@@ -202,6 +252,15 @@ export function RitualCatalogModal({
 
                 {open && (
                   <div className="border-t border-purple-500/40 px-4 py-3.5 text-xs text-zinc-300">
+                    {/* Tags visíveis no mobile dentro da descrição recolhida */}
+                    <div className="mb-2.5 flex flex-wrap items-center gap-1.5 sm:hidden">
+                      <span
+                        className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${elemStyle}`}
+                      >
+                        {abbreviateElement(r.element)} {r.circle}º Circ.
+                      </span>
+                      <SourceBadge source={r.source} />
+                    </div>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div className="space-y-1">
                         <div>
@@ -250,16 +309,36 @@ export function RitualCatalogModal({
                     <p className="mt-3 whitespace-pre-line leading-relaxed text-zinc-200">
                       {r.description}
                     </p>
-                    {r.discente && (
-                      <p className="mt-2 whitespace-pre-line leading-relaxed text-purple-200/90">
-                        {r.discente}
-                      </p>
-                    )}
-                    {r.verdadeiro && (
-                      <p className="mt-2 whitespace-pre-line leading-relaxed text-purple-300">
-                        {r.verdadeiro}
-                      </p>
-                    )}
+                    {r.discente &&
+                      (() => {
+                        const { prefix, body } = splitRitualEnhancement(
+                          'Discente',
+                          r.discente
+                        );
+                        return (
+                          <p className="mt-2 whitespace-pre-line leading-relaxed text-zinc-200">
+                            <strong className="font-bold text-purple-400">
+                              {prefix}
+                            </strong>{' '}
+                            {body}
+                          </p>
+                        );
+                      })()}
+                    {r.verdadeiro &&
+                      (() => {
+                        const { prefix, body } = splitRitualEnhancement(
+                          'Verdadeiro',
+                          r.verdadeiro
+                        );
+                        return (
+                          <p className="mt-2 whitespace-pre-line leading-relaxed text-zinc-200">
+                            <strong className="font-bold text-purple-400">
+                              {prefix}
+                            </strong>{' '}
+                            {body}
+                          </p>
+                        );
+                      })()}
                   </div>
                 )}
               </div>
@@ -335,6 +414,7 @@ export function AbilityCatalogModal({
   const [subTab, setSubTab] = useState<string>('__class_powers__');
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const subTabs = useMemo(() => {
     if (CLASS_MAIN_TABS.has(mainTab)) {
@@ -416,67 +496,160 @@ export function AbilityCatalogModal({
           </button>
         </div>
 
-        <div className="space-y-3 border-b border-zinc-800 px-5 py-3.5">
-          {/* Guias principais (estilo CRIS) */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-zinc-800">
-            {ABILITY_MAIN_TABS.map((tab) => {
-              const active = mainTab === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => handleSelectMainTab(tab)}
-                  className={`border-b-2 pb-2 text-xs font-bold transition ${
-                    active
-                      ? 'border-purple-500 text-white'
-                      : 'border-transparent text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Subguias (Trilhas da classe ou Elementos paranormais) */}
-          {subTabs.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {subTabs.map((st) => {
-                const active = subTab === st.id;
+        <div className="space-y-3 border-b border-zinc-800 px-4 py-3 sm:px-5 sm:py-3.5">
+          {/* Desktop: guias e subguias sempre abertas */}
+          <div className="hidden space-y-3 md:block">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-zinc-800">
+              {ABILITY_MAIN_TABS.map((tab) => {
+                const active = mainTab === tab;
                 return (
                   <button
-                    key={st.id}
+                    key={tab}
                     type="button"
-                    onClick={() => {
-                      setSubTab(st.id);
-                      setExpandedId(null);
-                    }}
-                    className={`rounded border px-2.5 py-1 text-[11px] font-bold transition ${
+                    onClick={() => handleSelectMainTab(tab)}
+                    className={`border-b-2 pb-2 text-xs font-bold transition ${
                       active
-                        ? 'border-purple-500 bg-purple-600/20 text-purple-300'
-                        : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                        ? 'border-purple-500 text-white'
+                        : 'border-transparent text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
-                    {st.label}
+                    {tab}
                   </button>
                 );
               })}
             </div>
-          )}
 
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar poder ou habilidade..."
-              className="w-full rounded-lg border border-zinc-800 bg-[#1b1b20] py-2 pl-9 pr-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
-            />
+            {subTabs.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {subTabs.map((st) => {
+                  const active = subTab === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => {
+                        setSubTab(st.id);
+                        setExpandedId(null);
+                      }}
+                      className={`rounded border px-2.5 py-1 text-[11px] font-bold transition ${
+                        active
+                          ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+                          : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
+
+          {/* Barra de busca + botão de filtro recolhível no Mobile */}
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Buscar poder ou habilidade..."
+                className="w-full rounded-lg border border-zinc-800 bg-[#1b1b20] py-2 pl-9 pr-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              title="Filtrar categoria e trilha"
+              className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition md:hidden ${
+                mobileFiltersOpen
+                  ? 'border-purple-500 bg-purple-600 text-white'
+                  : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-purple-500'
+              }`}
+            >
+              <Filter className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Resumo do filtro ativo no mobile */}
+          <div className="flex items-center justify-between text-[11px] text-zinc-400 md:hidden">
+            <span>
+              Filtro:{' '}
+              <strong className="text-zinc-200">
+                {mainTab}
+                {subTabs.length > 0
+                  ? ` · ${subTabs.find((s) => s.id === subTab)?.label ?? subTab}`
+                  : ''}
+              </strong>
+            </span>
+            <span className="font-mono-code text-[10px]">
+              {filtered.length} itens
+            </span>
+          </div>
+
+          {/* Gaveta de filtros recolhível no mobile com barra de rolagem própria */}
+          {mobileFiltersOpen && (
+            <div className="max-h-[42vh] space-y-3 overflow-y-auto rounded-lg border border-zinc-800 bg-[#18181c] p-3 md:hidden">
+              <div>
+                <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  Categoria
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {ABILITY_MAIN_TABS.map((tab) => {
+                    const active = mainTab === tab;
+                    return (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => handleSelectMainTab(tab)}
+                        className={`rounded border px-2.5 py-1 text-xs font-bold transition ${
+                          active
+                            ? 'border-purple-500 bg-purple-600 text-white'
+                            : 'border-zinc-700 bg-zinc-900 text-zinc-300'
+                        }`}
+                      >
+                        {tab}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {subTabs.length > 0 && (
+                <div>
+                  <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    {mainTab === 'Paranormal' ? 'Elemento' : 'Trilha / Poderes'}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {subTabs.map((st) => {
+                      const active = subTab === st.id;
+                      return (
+                        <button
+                          key={st.id}
+                          type="button"
+                          onClick={() => {
+                            setSubTab(st.id);
+                            setExpandedId(null);
+                            setMobileFiltersOpen(false);
+                          }}
+                          className={`rounded border px-2.5 py-1 text-[11px] font-bold transition ${
+                            active
+                              ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+                              : 'border-zinc-800 bg-zinc-900 text-zinc-400'
+                          }`}
+                        >
+                          {st.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        <div className="flex-1 space-y-2 overflow-y-auto p-5">
+        <div className="flex-1 space-y-2 overflow-y-auto p-3.5 sm:p-5">
           {filtered.map((h) => {
             const open = expandedId === h.id;
             return (
@@ -484,11 +657,11 @@ export function AbilityCatalogModal({
                 key={h.id}
                 className="overflow-hidden rounded-lg border border-zinc-800 bg-[#1a1a1f]"
               >
-                <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
                   <button
                     type="button"
                     onClick={() => setExpandedId(open ? null : h.id)}
-                    className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2 text-left sm:gap-2.5"
                   >
                     {open ? (
                       <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
@@ -498,15 +671,17 @@ export function AbilityCatalogModal({
                     <span className="truncate text-sm font-bold text-white">
                       {h.name}
                     </span>
-                    <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
+                    <span className="hidden shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300 sm:inline-flex">
                       {h.category}
                     </span>
                     {h.element && (
-                      <span className="shrink-0 rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
-                        {h.element}
+                      <span className="hidden shrink-0 rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 sm:inline-flex">
+                        {abbreviateElement(h.element)}
                       </span>
                     )}
-                    <SourceBadge source={h.source} />
+                    <span className="hidden sm:inline-flex">
+                      <SourceBadge source={h.source} />
+                    </span>
                   </button>
 
                   <button
@@ -521,6 +696,18 @@ export function AbilityCatalogModal({
 
                 {open && (
                   <div className="border-t border-purple-500/30 px-4 py-3 text-xs leading-relaxed text-zinc-300">
+                    {/* Tags visíveis no mobile dentro da descrição recolhida */}
+                    <div className="mb-2 flex flex-wrap items-center gap-1.5 sm:hidden">
+                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
+                        {h.category}
+                      </span>
+                      {h.element && (
+                        <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                          {abbreviateElement(h.element)}
+                        </span>
+                      )}
+                      <SourceBadge source={h.source} />
+                    </div>
                     {h.prerequisite && (
                       <p className="mb-1.5 font-semibold text-amber-300">
                         Pré-requisito: {h.prerequisite}

@@ -73,6 +73,8 @@ export interface AgentRitual {
   description: string;
   discente: string;
   verdadeiro: string;
+  discenteCost?: number;
+  verdadeiroCost?: number;
   normalRoll: string;
   discenteRoll: string;
   verdadeiroRoll: string;

@@ -71,10 +71,12 @@ import { AttributePentagram } from './AttributePentagram';
 import { CompactSelect } from './CompactSelect';
 import {
   AbilityCatalogModal,
+  abbreviateElement,
   EquipmentCatalogModal,
   ItemModificationsModal,
   RitualCatalogModal,
   SourceBadge,
+  splitRitualEnhancement,
 } from './CatalogModals';
 
 type RightTab = 'combate' | 'habilidades' | 'rituais' | 'inventario' | 'descricao';
@@ -732,6 +734,8 @@ export function SheetPage({
   const [copiedLink, setCopiedLink] = useState(false);
   const [editingAbility, setEditingAbility] = useState<AgentAbility | null>(null);
   const [editingItem, setEditingItem] = useState<AgentInventoryItem | null>(null);
+  const [editingAttack, setEditingAttack] = useState<AgentAttack | null>(null);
+  const [editingRitual, setEditingRitual] = useState<AgentRitual | null>(null);
   const [showModCatalog, setShowModCatalog] = useState(false);
 
   // Filters
@@ -973,11 +977,19 @@ export function SheetPage({
     const base = baseByCircle[rit.circle] ?? 1;
     let extra = 0;
     if (tier === 'discente') {
-      const m = (rit.discente || '').match(/\+(\d+)\s*P[ED]/i);
-      extra = m ? parseInt(m[1], 10) : 2;
+      if (typeof rit.discenteCost === 'number' && Number.isFinite(rit.discenteCost)) {
+        extra = rit.discenteCost;
+      } else {
+        const m = (rit.discente || '').match(/\+(\d+)\s*P[ED]/i);
+        extra = m ? parseInt(m[1], 10) : 2;
+      }
     } else if (tier === 'verdadeiro') {
-      const m = (rit.verdadeiro || '').match(/\+(\d+)\s*P[ED]/i);
-      extra = m ? parseInt(m[1], 10) : 5;
+      if (typeof rit.verdadeiroCost === 'number' && Number.isFinite(rit.verdadeiroCost)) {
+        extra = rit.verdadeiroCost;
+      } else {
+        const m = (rit.verdadeiro || '').match(/\+(\d+)\s*P[ED]/i);
+        extra = m ? parseInt(m[1], 10) : 5;
+      }
     }
     return base + extra + conditionImpact.peCostIncrease;
   };
@@ -1321,31 +1333,18 @@ export function SheetPage({
     setShowEquipCatalog(false);
   };
 
-  const handleAddBlankItem = (type: AgentInventoryItem['type']) => {
+  const handleAddBlankItem = () => {
     const item: AgentInventoryItem = {
       id: crypto.randomUUID(),
-      name: `Novo ${type}`,
-      type,
+      name: '',
+      type: 'Geral',
       category: '0',
       spaces: 1,
-      equipped: type === 'Arma' || type === 'Proteção',
-      proficiency: type === 'Arma' ? 'Simples' : undefined,
-      grip: type === 'Arma' ? 'Corpo a Corpo – Uma Mão' : undefined,
-      damage: type === 'Arma' ? '1d6' : undefined,
-      critical: type === 'Arma' ? '20/x2' : undefined,
-      critThreshold: type === 'Arma' ? 20 : undefined,
-      critMultiplier: type === 'Arma' ? 2 : undefined,
-      damageType: type === 'Arma' ? 'Corte' : undefined,
-      defenseBonus: type === 'Proteção' ? 5 : undefined,
+      equipped: false,
       description: '',
       appliedMods: [],
     };
-    updateSheet((prev) => ({
-      ...prev,
-      inventory: [...prev.inventory, item],
-    }));
-    setExpandedItemId(item.id);
-    setEditingItem({ ...item });
+    setEditingItem(item);
   };
 
   const handleAddModToEditingItem = (
@@ -1437,37 +1436,45 @@ export function SheetPage({
   };
 
   const handleAddBlankAttack = () => {
-    const atk: AgentAttack = {
+    setEditingAttack({
       id: crypto.randomUUID(),
-      name: 'Novo Ataque',
+      name: '',
       skillId: 'luta',
       attackBonus: 0,
       damage: '1d8',
       critical: '20/x2',
       range: 'Corpo a corpo',
-      damageType: 'C',
+      damageType: 'Corte',
       notes: '',
-    };
-    updateSheet((prev) => ({ ...prev, attacks: [...prev.attacks, atk] }));
-    setExpandedAttackId(atk.id);
+    });
   };
 
   const handleAddBlankAbility = () => {
-    const ab: AgentAbility = {
+    setEditingAbility({
       id: crypto.randomUUID(),
-      name: 'Nova Habilidade',
+      name: '',
       category: 'Personalizada',
       cost: '',
       description: '',
-    };
-    updateSheet((prev) => ({ ...prev, abilities: [...prev.abilities, ab] }));
-    setExpandedAbilityId(ab.id);
+    });
+  };
+
+  const openRitualEditor = (rit: AgentRitual) => {
+    const discMatch = (rit.discente || '').match(/\+(\d+)\s*P[ED]/i);
+    const verdMatch = (rit.verdadeiro || '').match(/\+(\d+)\s*P[ED]/i);
+    setEditingRitual({
+      ...rit,
+      discenteCost:
+        rit.discenteCost ?? (discMatch ? parseInt(discMatch[1], 10) : undefined),
+      verdadeiroCost:
+        rit.verdadeiroCost ?? (verdMatch ? parseInt(verdMatch[1], 10) : undefined),
+    });
   };
 
   const handleAddBlankRitual = () => {
-    const rit: AgentRitual = {
+    setEditingRitual({
       id: crypto.randomUUID(),
-      name: 'Novo Ritual',
+      name: '',
       element: 'Conhecimento',
       circle: 1,
       execution: 'padrão',
@@ -1478,12 +1485,12 @@ export function SheetPage({
       description: '',
       discente: '',
       verdadeiro: '',
+      discenteCost: 2,
+      verdadeiroCost: 5,
       normalRoll: '',
       discenteRoll: '',
       verdadeiroRoll: '',
-    };
-    updateSheet((prev) => ({ ...prev, rituals: [...prev.rituals, rit] }));
-    setExpandedRitualId(rit.id);
+    });
   };
 
   const renderResourceBar = (
@@ -1631,10 +1638,10 @@ export function SheetPage({
             </div>
           </div>
 
-          {/* Navbar Mobile estilo Guia de Fichamento de Arquivo (único scroll horizontal) */}
+          {/* Navbar Mobile estilo Guia de Fichamento de Arquivo (único scroll horizontal, sem barra cinza) */}
           <nav
             aria-label="Guias da ficha"
-            className="-mx-3 mb-3 flex items-end gap-1 overflow-x-auto border-b-2 border-zinc-700 px-3 pt-1 lg:hidden"
+            className="no-scrollbar -mx-3 mb-3 flex items-end gap-1 overflow-x-auto border-b-2 border-zinc-700 px-3 pt-1 lg:hidden"
           >
             {MOBILE_TABS.map((tab) => {
               const isActive = mobileTab === tab.id;
@@ -2216,7 +2223,7 @@ export function SheetPage({
           </div>
 
           {/* Condições / Debuffs Ativos */}
-          <div className="rounded-lg border border-zinc-800/90 bg-[#1a1a1f]/70 p-2.5">
+          <div className="rounded-lg border border-zinc-800 bg-[#17171c] p-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <AlertTriangle
@@ -2778,7 +2785,7 @@ export function SheetPage({
                       key={cardKey}
                       className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-3">
+                      <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
                         <button
                           type="button"
                           onClick={() =>
@@ -2832,7 +2839,7 @@ export function SheetPage({
                           </div>
                         </button>
 
-                        <div className="flex flex-wrap items-center gap-1">
+                        <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0">
                           <button
                             type="button"
                             onClick={() =>
@@ -3022,7 +3029,7 @@ export function SheetPage({
                         key={cardKey}
                         className="rounded-lg border border-purple-500/40 bg-[#1a1a1f]"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-3">
+                        <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
                           <button
                             type="button"
                             onClick={() =>
@@ -3069,7 +3076,7 @@ export function SheetPage({
                             </div>
                           </button>
 
-                          <div className="flex flex-wrap items-center gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0">
                             <button
                               type="button"
                               onClick={() =>
@@ -3321,7 +3328,7 @@ export function SheetPage({
                         key={cardKey}
                         className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-3">
+                        <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
                           <button
                             type="button"
                             onClick={() =>
@@ -3343,7 +3350,7 @@ export function SheetPage({
                                   Equipada
                                 </span>
                                 {mods.length > 0 && (
-                                  <span className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-[9px] font-bold text-zinc-300">
+                                  <span className="whitespace-nowrap rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-[9px] font-bold text-zinc-300">
                                     {mods.length}{' '}
                                     {mods.length === 1 ? 'melhoria' : 'melhorias'}
                                   </span>
@@ -3375,7 +3382,7 @@ export function SheetPage({
                             </div>
                           </button>
 
-                          <div className="flex flex-wrap items-center gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0">
                             <button
                               type="button"
                               onClick={() =>
@@ -3613,7 +3620,7 @@ export function SheetPage({
                         key={atk.id}
                         className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
                       >
-                        <div className="flex items-center justify-between gap-2 px-3.5 py-3">
+                        <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
                           <button
                             type="button"
                             onClick={() =>
@@ -3651,7 +3658,7 @@ export function SheetPage({
                             </div>
                           </button>
 
-                          <div className="flex items-center gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0">
                             <button
                               type="button"
                               onClick={() =>
@@ -4327,10 +4334,12 @@ export function SheetPage({
                             <span className="truncate text-sm font-bold text-white">
                               {rit.name}
                             </span>
-                            <span className="shrink-0 rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-300">
-                              {rit.element} {rit.circle}º
+                            <span className="hidden shrink-0 rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-300 sm:inline-flex">
+                              {abbreviateElement(rit.element)} {rit.circle}º
                             </span>
-                            <SourceBadge source={rit.source} />
+                            <span className="hidden sm:inline-flex">
+                              <SourceBadge source={rit.source} />
+                            </span>
                           </button>
 
                           {activatable && !readOnly && (
@@ -4490,6 +4499,13 @@ export function SheetPage({
 
                       {open && (
                         <div className="space-y-2 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-300">
+                          {/* Tags no mobile dentro da descrição recolhida */}
+                          <div className="flex flex-wrap items-center gap-1.5 sm:hidden">
+                            <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-300">
+                              {abbreviateElement(rit.element)} {rit.circle}º Circ.
+                            </span>
+                            <SourceBadge source={rit.source} />
+                          </div>
                           <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
                             <div className="space-y-0.5">
                               <div>
@@ -4536,18 +4552,42 @@ export function SheetPage({
                           <p className="whitespace-pre-line leading-relaxed text-zinc-200">
                             {rit.description}
                           </p>
-                          {rit.discente && (
-                            <p className="whitespace-pre-line leading-relaxed text-purple-200/90">
-                              {rit.discente}
-                            </p>
-                          )}
-                          {rit.verdadeiro && (
-                            <p className="whitespace-pre-line leading-relaxed text-purple-300">
-                              {rit.verdadeiro}
-                            </p>
-                          )}
+                          {rit.discente &&
+                            (() => {
+                              const { prefix, body } = splitRitualEnhancement(
+                                'Discente',
+                                rit.discente,
+                                rit.discenteCost,
+                                ruleFlags.useDetermination
+                              );
+                              return (
+                                <p className="whitespace-pre-line leading-relaxed text-zinc-200">
+                                  <strong className="font-bold text-purple-400">
+                                    {prefix}
+                                  </strong>{' '}
+                                  {body}
+                                </p>
+                              );
+                            })()}
+                          {rit.verdadeiro &&
+                            (() => {
+                              const { prefix, body } = splitRitualEnhancement(
+                                'Verdadeiro',
+                                rit.verdadeiro,
+                                rit.verdadeiroCost,
+                                ruleFlags.useDetermination
+                              );
+                              return (
+                                <p className="whitespace-pre-line leading-relaxed text-zinc-200">
+                                  <strong className="font-bold text-purple-400">
+                                    {prefix}
+                                  </strong>{' '}
+                                  {body}
+                                </p>
+                              );
+                            })()}
                           {!readOnly && (
-                            <div className="flex justify-end pt-1">
+                            <div className="flex items-center justify-between pt-1">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -4558,10 +4598,16 @@ export function SheetPage({
                                     ),
                                   }))
                                 }
-                                className="inline-flex items-center gap-1 text-rose-400 hover:underline"
+                                className="text-xs font-semibold text-rose-400 hover:underline"
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
-                                Remover ritual
+                                Remover
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => openRitualEditor(rit)}
+                                className="text-xs font-semibold text-emerald-400 hover:underline"
+                              >
+                                Editar
                               </button>
                             </div>
                           )}
@@ -4790,33 +4836,14 @@ export function SheetPage({
               </div>
 
               {!readOnly && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-[10px] font-bold uppercase text-zinc-400">
-                    Novo
-                  </span>
-                  {(
-                    [
-                      'Arma',
-                      'Munição',
-                      'Proteção',
-                      'Geral',
-                      'Item Paranormal',
-                      'Item Amaldiçoado',
-                    ] as AgentInventoryItem['type'][]
-                  ).map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => handleAddBlankItem(t)}
-                      className="rounded border border-purple-500/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 hover:bg-purple-600/20"
-                    >
-                      {t === 'Item Amaldiçoado'
-                        ? 'Item Amald.'
-                        : t === 'Item Paranormal'
-                          ? 'Item Paran.'
-                          : t}
-                    </button>
-                  ))}
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={handleAddBlankItem}
+                    className="rounded border border-purple-500 px-3.5 py-1.5 text-xs font-bold text-zinc-100 hover:bg-purple-600/20"
+                  >
+                    Novo Item
+                  </button>
                 </div>
               )}
 
@@ -5507,18 +5534,23 @@ export function SheetPage({
                 type="button"
                 disabled={!editingAbility.name.trim()}
                 onClick={() => {
-                  updateSheet((p) => ({
-                    ...p,
-                    abilities: p.abilities.map((a) =>
-                      a.id === editingAbility.id
-                        ? {
-                            ...a,
-                            name: editingAbility.name.trim(),
-                            description: editingAbility.description,
-                          }
-                        : a
-                    ),
-                  }));
+                  updateSheet((p) => {
+                    const exists = p.abilities.some(
+                      (a) => a.id === editingAbility.id
+                    );
+                    const saved: AgentAbility = {
+                      ...editingAbility,
+                      name: editingAbility.name.trim(),
+                    };
+                    return {
+                      ...p,
+                      abilities: exists
+                        ? p.abilities.map((a) =>
+                            a.id === saved.id ? saved : a
+                          )
+                        : [...p.abilities, saved],
+                    };
+                  });
                   setEditingAbility(null);
                 }}
                 className="rounded bg-purple-600 px-5 py-2 text-xs font-bold text-white hover:bg-purple-500 disabled:opacity-50"
@@ -6255,12 +6287,17 @@ export function SheetPage({
                         ? `${thresh}/x${mult}`
                         : editingItem.critical,
                   };
-                  updateSheet((p) => ({
-                    ...p,
-                    inventory: p.inventory.map((it) =>
-                      it.id === saved.id ? saved : it
-                    ),
-                  }));
+                  updateSheet((p) => {
+                    const exists = p.inventory.some((it) => it.id === saved.id);
+                    return {
+                      ...p,
+                      inventory: exists
+                        ? p.inventory.map((it) =>
+                            it.id === saved.id ? saved : it
+                          )
+                        : [...p.inventory, saved],
+                    };
+                  });
                   setEditingItem(null);
                   setShowModCatalog(false);
                 }}
@@ -6282,6 +6319,500 @@ export function SheetPage({
           onClose={() => setShowModCatalog(false)}
           onAddMod={handleAddModToEditingItem}
         />
+      )}
+
+      {/* Modal Novo Ataque */}
+      {editingAttack && (
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setEditingAttack(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-lg rounded-xl border border-zinc-800 bg-[#18181c] p-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <h3 className="text-base font-bold text-white">Novo Ataque</h3>
+              <button
+                type="button"
+                onClick={() => setEditingAttack(null)}
+                className="rounded p-1 text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="mt-4 space-y-3 text-xs">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Nome*
+                  </label>
+                  <input
+                    type="text"
+                    value={editingAttack.name}
+                    onChange={(e) =>
+                      setEditingAttack({ ...editingAttack, name: e.target.value })
+                    }
+                    placeholder="Ex: Golpe Especial"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Perícia
+                  </label>
+                  <select
+                    value={editingAttack.skillId}
+                    onChange={(e) =>
+                      setEditingAttack({
+                        ...editingAttack,
+                        skillId: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  >
+                    <option value="luta">Luta</option>
+                    <option value="pontaria">Pontaria</option>
+                    <option value="ocultismo">Ocultismo</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Dano*
+                  </label>
+                  <input
+                    type="text"
+                    value={editingAttack.damage}
+                    onChange={(e) =>
+                      setEditingAttack({
+                        ...editingAttack,
+                        damage: e.target.value,
+                      })
+                    }
+                    placeholder="1d8"
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Crítico*
+                  </label>
+                  <input
+                    type="text"
+                    value={editingAttack.critical}
+                    onChange={(e) =>
+                      setEditingAttack({
+                        ...editingAttack,
+                        critical: e.target.value,
+                      })
+                    }
+                    placeholder="20/x2"
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Bônus Atq
+                  </label>
+                  <input
+                    type="number"
+                    value={editingAttack.attackBonus}
+                    onChange={(e) =>
+                      setEditingAttack({
+                        ...editingAttack,
+                        attackBonus: Number(e.target.value) || 0,
+                      })
+                    }
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-center text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="mb-1 block font-bold text-zinc-300">
+                  Observações
+                </label>
+                <textarea
+                  rows={3}
+                  value={editingAttack.notes}
+                  onChange={(e) =>
+                    setEditingAttack({ ...editingAttack, notes: e.target.value })
+                  }
+                  placeholder="Efeitos especiais, alcance, condições..."
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-200 outline-none focus:border-purple-500"
+                />
+              </div>
+            </div>
+            <div className="mt-5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setEditingAttack(null)}
+                className="rounded border border-zinc-700 px-4 py-2 text-xs font-bold text-zinc-300 hover:bg-zinc-800"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={!editingAttack.name.trim()}
+                onClick={() => {
+                  const saved = {
+                    ...editingAttack,
+                    name: editingAttack.name.trim(),
+                  };
+                  updateSheet((p) => ({
+                    ...p,
+                    attacks: [...p.attacks, saved],
+                  }));
+                  setEditingAttack(null);
+                }}
+                className="rounded bg-purple-600 px-5 py-2 text-xs font-bold text-white hover:bg-purple-500 disabled:opacity-50"
+              >
+                Salvar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Novo / Editar Ritual */}
+      {editingRitual && (
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setEditingRitual(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4"
+        >
+          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#18181c] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
+              <h3 className="text-base font-bold text-white">
+                {localSheet.rituals.some((r) => r.id === editingRitual.id)
+                  ? 'Editar Ritual'
+                  : 'Novo Ritual'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditingRitual(null)}
+                className="rounded p-1 text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4 text-xs">
+              <div className="grid gap-3 sm:grid-cols-12">
+                <div className="sm:col-span-6">
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Nome*
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.name}
+                    onChange={(e) =>
+                      setEditingRitual({ ...editingRitual, name: e.target.value })
+                    }
+                    placeholder="Nome do ritual"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div className="sm:col-span-4">
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Elemento
+                  </label>
+                  <select
+                    value={editingRitual.element}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        element: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  >
+                    <option value="Conhecimento">Conhecimento</option>
+                    <option value="Energia">Energia</option>
+                    <option value="Morte">Morte</option>
+                    <option value="Sangue">Sangue</option>
+                    <option value="Medo">Medo</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Círculo
+                  </label>
+                  <select
+                    value={editingRitual.circle}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        circle: Number(e.target.value) || 1,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  >
+                    {[1, 2, 3, 4].map((c) => (
+                      <option key={c} value={c}>
+                        {c}º
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Execução
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.execution}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        execution: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Alcance
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.range}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        range: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Alvo
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.target}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        target: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Duração
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.duration}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        duration: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Rolagem Normal
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.normalRoll}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        normalRoll: e.target.value,
+                      })
+                    }
+                    placeholder="ex: 3d6 (opcional)"
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Rolagem Discente
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.discenteRoll}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        discenteRoll: e.target.value,
+                      })
+                    }
+                    placeholder="opcional"
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Rolagem Verdadeiro
+                  </label>
+                  <input
+                    type="text"
+                    value={editingRitual.verdadeiroRoll}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        verdadeiroRoll: e.target.value,
+                      })
+                    }
+                    placeholder="opcional"
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="mb-1 block font-bold text-zinc-300">
+                  Descrição
+                </label>
+                <textarea
+                  rows={4}
+                  value={editingRitual.description}
+                  onChange={(e) =>
+                    setEditingRitual({
+                      ...editingRitual,
+                      description: e.target.value,
+                    })
+                  }
+                  placeholder="Efeito do ritual..."
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-200 outline-none focus:border-purple-500"
+                />
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="font-bold text-zinc-300">
+                      Discente (opcional)
+                    </label>
+                    <div className="flex items-center gap-1">
+                      <span className="text-[10px] font-bold text-zinc-400">
+                        Custo +{ruleFlags.useDetermination ? 'PD' : 'PE'}:
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        max={20}
+                        step={1}
+                        value={editingRitual.discenteCost ?? ''}
+                        onChange={(e) =>
+                          setEditingRitual({
+                            ...editingRitual,
+                            discenteCost:
+                              e.target.value === ''
+                                ? undefined
+                                : Math.max(0, Math.trunc(Number(e.target.value) || 0)),
+                          })
+                        }
+                        placeholder="2"
+                        className="font-mono-code w-12 rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-center text-xs text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                  </div>
+                  <textarea
+                    rows={3}
+                    value={editingRitual.discente}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        discente: e.target.value,
+                      })
+                    }
+                    placeholder="Descrição do efeito Discente..."
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-zinc-200 outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="font-bold text-zinc-300">
+                      Verdadeiro (opcional)
+                    </label>
+                    <div className="flex items-center gap-1">
+                      <span className="text-[10px] font-bold text-zinc-400">
+                        Custo +{ruleFlags.useDetermination ? 'PD' : 'PE'}:
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        max={20}
+                        step={1}
+                        value={editingRitual.verdadeiroCost ?? ''}
+                        onChange={(e) =>
+                          setEditingRitual({
+                            ...editingRitual,
+                            verdadeiroCost:
+                              e.target.value === ''
+                                ? undefined
+                                : Math.max(0, Math.trunc(Number(e.target.value) || 0)),
+                          })
+                        }
+                        placeholder="5"
+                        className="font-mono-code w-12 rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-center text-xs text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                  </div>
+                  <textarea
+                    rows={3}
+                    value={editingRitual.verdadeiro}
+                    onChange={(e) =>
+                      setEditingRitual({
+                        ...editingRitual,
+                        verdadeiro: e.target.value,
+                      })
+                    }
+                    placeholder="Descrição do efeito Verdadeiro..."
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-zinc-200 outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 border-t border-zinc-800 px-5 py-3">
+              <button
+                type="button"
+                onClick={() => setEditingRitual(null)}
+                className="rounded px-4 py-2 text-xs font-bold text-zinc-300 hover:text-white"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={!editingRitual.name.trim()}
+                onClick={() => {
+                  const saved: AgentRitual = {
+                    ...editingRitual,
+                    name: editingRitual.name.trim(),
+                  };
+                  updateSheet((p) => {
+                    const exists = p.rituals.some((r) => r.id === saved.id);
+                    return {
+                      ...p,
+                      rituals: exists
+                        ? p.rituals.map((r) => (r.id === saved.id ? saved : r))
+                        : [...p.rituals, saved],
+                    };
+                  });
+                  setEditingRitual(null);
+                }}
+                className="rounded bg-purple-600 px-5 py-2 text-xs font-bold text-white hover:bg-purple-500 disabled:opacity-50"
+              >
+                Salvar
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Modal Condições / Debuffs */}
