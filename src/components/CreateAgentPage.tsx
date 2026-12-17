@@ -97,6 +97,7 @@ export function CreateAgentPage({
 
   const [className, setClassName] = useState(CLASSES[0]?.name ?? 'Combatente');
   const [trailName, setTrailName] = useState('');
+  const [trailsSectionOpen, setTrailsSectionOpen] = useState(false);
   const [trailAbilitiesOpen, setTrailAbilitiesOpen] = useState(false);
 
   const [useDetermination, setUseDetermination] = useState(false);
@@ -236,15 +237,15 @@ export function CreateAgentPage({
       {/* Header fixo */}
       <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#141418]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="relative flex w-full items-center justify-center lg:w-auto lg:justify-start lg:gap-3">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onCancel}
-              className="absolute left-0 inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-purple-500/60 hover:text-white lg:static"
+              className="inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-purple-500/60 hover:text-white"
             >
               Cancelar
             </button>
-            <div className="text-center lg:text-left">
+            <div>
               <h1 className="text-base font-extrabold text-white sm:text-lg">
                 Criar Novo Agente
               </h1>
@@ -769,114 +770,150 @@ export function CreateAgentPage({
               })}
             </div>
 
-            {/* Trilha opcional */}
-            <div className="space-y-2 border-t border-zinc-800 pt-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                Trilha de {selectedClassObj.name} (opcional — geralmente
-                escolhida{' '}
-                {isSurvivor
-                  ? 'no Estágio 2'
-                  : separateLevelAndNex
-                    ? 'no Nível 2'
-                    : 'em NEX 10%'}
-                )
-              </div>
-              <div className="flex flex-wrap gap-1.5">
+            {/* Trilha opcional (seção recolhível para mobile e desktop) */}
+            <div className="border-t border-zinc-800 pt-3">
+              <div className="overflow-hidden rounded-lg border border-zinc-800 bg-[#121216]">
                 <button
                   type="button"
-                  onClick={() => {
-                    setTrailName('');
-                    setTrailAbilitiesOpen(false);
-                  }}
-                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
-                    trailName === ''
-                      ? 'border-purple-500 bg-purple-600 text-white'
-                      : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700'
-                  }`}
+                  onClick={() => setTrailsSectionOpen((v) => !v)}
+                  className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left transition hover:bg-zinc-900/70"
                 >
-                  Sem trilha ainda
-                </button>
-                {selectedClassObj.trails.map((t) => {
-                  const active = trailName === t.name;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => {
-                        setTrailName(t.name);
-                        setTrailAbilitiesOpen(false);
-                      }}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
-                        active
-                          ? 'border-purple-500 bg-purple-600 text-white'
-                          : 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-700'
-                      }`}
-                    >
-                      <span>{t.name}</span>
-                      <span className="font-mono-code text-[10px] opacity-80">
-                        {t.source}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {selectedTrailAbilities.length > 0 && (
-                <div className="mt-2 overflow-hidden rounded-lg border border-zinc-800 bg-[#121216]">
-                  <button
-                    type="button"
-                    onClick={() => setTrailAbilitiesOpen((v) => !v)}
-                    className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-zinc-900/70"
-                  >
-                    <div className="flex min-w-0 items-center gap-2">
-                      {trailAbilitiesOpen ? (
-                        <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
-                      ) : (
-                        <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
-                      )}
-                      <span className="shrink-0 whitespace-nowrap text-sm font-bold text-white">
-                        Habilidades
-                      </span>
-                      <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">
-                        {trailName} ({selectedTrailAbilities.length})
-                      </span>
+                  <div className="flex min-w-0 items-center gap-2">
+                    {trailsSectionOpen ? (
+                      <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                    )}
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-200">
+                        Trilha de {selectedClassObj.name}
+                      </div>
+                      <div className="text-[10px] text-zinc-400">
+                        Opcional — geralmente escolhida{' '}
+                        {isSurvivor
+                          ? 'no Estágio 2'
+                          : separateLevelAndNex
+                            ? 'no Nível 2'
+                            : 'em NEX 10%'}
+                      </div>
                     </div>
-                    <SourceBadge
-                      source={
-                        selectedClassObj.trails.find((t) => t.name === trailName)
-                          ?.source
-                      }
-                    />
-                  </button>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded border px-2 py-0.5 text-[10px] font-bold ${
+                      trailName
+                        ? 'border-purple-500/60 bg-purple-600/20 text-purple-300'
+                        : 'border-zinc-700 bg-zinc-900 text-zinc-400'
+                    }`}
+                  >
+                    {trailName || 'Sem trilha'}
+                  </span>
+                </button>
 
-                  {trailAbilitiesOpen && (
-                    <div className="max-h-72 space-y-2.5 overflow-y-auto border-t border-purple-500/30 px-4 py-3 text-xs">
-                      {selectedTrailAbilities.map((ab) => {
-                        const rules = {
-                          useDetermination,
-                          separateLevelAndNex,
-                        };
-                        const displayName = formatAbilityName(ab.name, rules);
-                        const displayDesc = formatAbilityDescription(
-                          ab,
-                          rules
-                        ).text;
+                {trailsSectionOpen && (
+                  <div className="space-y-3 border-t border-zinc-800 p-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTrailName('');
+                          setTrailAbilitiesOpen(false);
+                        }}
+                        className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                          trailName === ''
+                            ? 'border-purple-500 bg-purple-600 text-white'
+                            : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700'
+                        }`}
+                      >
+                        Sem trilha ainda
+                      </button>
+                      {selectedClassObj.trails.map((t) => {
+                        const active = trailName === t.name;
                         return (
-                          <div
-                            key={ab.id}
-                            className="whitespace-pre-line leading-relaxed text-zinc-300"
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => {
+                              setTrailName(t.name);
+                              setTrailAbilitiesOpen(false);
+                            }}
+                            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                              active
+                                ? 'border-purple-500 bg-purple-600 text-white'
+                                : 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-700'
+                            }`}
                           >
-                            <span className="font-bold text-purple-300">
-                              {displayName}:{' '}
+                            <span>{t.name}</span>
+                            <span className="font-mono-code text-[10px] opacity-80">
+                              {t.source}
                             </span>
-                            {displayDesc}
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
-                  )}
-                </div>
-              )}
+
+                    {selectedTrailAbilities.length > 0 && (
+                      <div className="overflow-hidden rounded-lg border border-zinc-800 bg-[#17171c]">
+                        <button
+                          type="button"
+                          onClick={() => setTrailAbilitiesOpen((v) => !v)}
+                          className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-zinc-900/70"
+                        >
+                          <div className="flex min-w-0 items-center gap-2">
+                            {trailAbilitiesOpen ? (
+                              <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                            )}
+                            <span className="shrink-0 whitespace-nowrap text-sm font-bold text-white">
+                              Habilidades
+                            </span>
+                            <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">
+                              {trailName} ({selectedTrailAbilities.length})
+                            </span>
+                          </div>
+                          <SourceBadge
+                            source={
+                              selectedClassObj.trails.find(
+                                (t) => t.name === trailName
+                              )?.source
+                            }
+                          />
+                        </button>
+
+                        {trailAbilitiesOpen && (
+                          <div className="max-h-72 space-y-2.5 overflow-y-auto border-t border-purple-500/30 px-4 py-3 text-xs">
+                            {selectedTrailAbilities.map((ab) => {
+                              const rules = {
+                                useDetermination,
+                                separateLevelAndNex,
+                              };
+                              const displayName = formatAbilityName(
+                                ab.name,
+                                rules
+                              );
+                              const displayDesc = formatAbilityDescription(
+                                ab,
+                                rules
+                              ).text;
+                              return (
+                                <div
+                                  key={ab.id}
+                                  className="whitespace-pre-line leading-relaxed text-zinc-300"
+                                >
+                                  <span className="font-bold text-purple-300">
+                                    {displayName}:{' '}
+                                  </span>
+                                  {displayDesc}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </section>
