@@ -63,6 +63,20 @@ html[data-dossier-theme='dark'] {
   input[type='number'] {
     -moz-appearance: textfield;
   }
+
+  /* Tailwind v4 mudou o padrão de <button> para cursor: default; restauramos a mãozinha globalmente */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
 }
 
 /* ============================================================================

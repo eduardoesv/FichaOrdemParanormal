@@ -408,7 +408,7 @@ export function AgentsHome({
                   ) : (
                     <Upload className="h-4 w-4 text-purple-400" />
                   )}
-                  Subir Ficha (.json)
+                  Subir Ficha
                 </button>
                 <button
                   type="button"
@@ -458,130 +458,149 @@ export function AgentsHome({
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {sheets.map((sheet) => (
-                  <div
-                    key={sheet.id}
-                    className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#18181c] p-5 transition hover:border-purple-500/50"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onSelectSheet(sheet.id)}
-                      className="text-left"
+                {sheets.map((sheet) => {
+                  const sepLvl = Boolean(
+                    sheet.separateLevelAndNex ?? sheet.useHorrorRules
+                  );
+
+                  return (
+                    <div
+                      key={sheet.id}
+                      className="group flex flex-col justify-between overflow-hidden rounded-xl border-2 border-zinc-800 bg-[#18181c] transition hover:border-purple-500/70"
                     >
-                      <div className="flex items-center gap-3.5">
-                        {sheet.avatarUrl ? (
-                          <img
-                            src={sheet.avatarUrl}
-                            alt={sheet.name}
-                            className="h-14 w-14 shrink-0 rounded-xl object-cover ring-1 ring-white/10"
-                          />
-                        ) : (
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-zinc-500">
-                            <User className="h-7 w-7" />
+                      {/* Cabeçalho de Dossiê (DOC. Nº AG-XXXXXX + Patente) */}
+                      <div className="flex items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/60 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em]">
+                        <span className="font-mono-code text-zinc-400">
+                          DOC. Nº{' '}
+                          <strong className="text-zinc-200">
+                            {sheet.agentCode || 'AG-000000'}
+                          </strong>
+                        </span>
+                        <span className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-[9px] tracking-wider text-zinc-300">
+                          {sheet.className === 'Sobrevivente'
+                            ? `Estágio ${sheet.stage ?? 1}`
+                            : sheet.rank || 'Recruta'}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-1 flex-col gap-3.5 p-4 text-left">
+                        <div className="flex items-start gap-3.5">
+                          {/* Foto 3x4 estilo pasta confidencial */}
+                          <div className="relative h-24 w-[74px] shrink-0 overflow-hidden rounded border border-zinc-700 bg-zinc-900">
+                            {sheet.avatarUrl ? (
+                              <img
+                                src={sheet.avatarUrl}
+                                alt={sheet.name}
+                                className="h-full w-full object-cover object-top"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center text-zinc-500">
+                                <User className="h-7 w-7" />
+                              </div>
+                            )}
                           </div>
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <h3 className="truncate text-base font-extrabold text-white group-hover:text-purple-300">
-                            {sheet.name}
-                          </h3>
-                          <p className="truncate text-xs text-zinc-400">
-                            {sheet.className}
-                            {sheet.trailName ? ` (${sheet.trailName})` : ''}
-                            {sheet.origin ? ` • ${sheet.origin}` : ''}
-                          </p>
-                          <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
-                            {sheet.className === 'Sobrevivente' ? (
-                              <span className="rounded bg-purple-500/20 px-1.5 py-0.5 text-purple-200">
-                                Estágio {sheet.stage ?? 1}
-                              </span>
-                            ) : (
-                              <>
-                                {(sheet.separateLevelAndNex ?? sheet.useHorrorRules) && (
-                                  <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-300">
-                                    Nív {sheet.level}
-                                  </span>
-                                )}
-                                <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-purple-300">
-                                  NEX {sheet.nex}%
+
+                          <div className="min-w-0 flex-1 space-y-1.5">
+                            <div>
+                              <h3 className="font-typewriter truncate text-lg font-extrabold leading-tight text-white">
+                                {sheet.name}
+                              </h3>
+                              <p className="mt-0.5 truncate text-xs text-zinc-400">
+                                <strong className="text-zinc-200">
+                                  {sheet.className}
+                                </strong>
+                                {sheet.trailName ? ` · ${sheet.trailName}` : ''}
+                              </p>
+                              {sheet.origin && (
+                                <p className="truncate text-[11px] text-zinc-500">
+                                  Origem: {sheet.origin}
+                                </p>
+                              )}
+                            </div>
+
+                            {/* Badges de NEX / Nível / Estágio */}
+                            <div className="flex flex-wrap gap-1.5 pt-0.5 text-[10px] font-bold">
+                              {sheet.className === 'Sobrevivente' ? (
+                                <span className="rounded border border-purple-500/40 bg-purple-600/15 px-1.5 py-0.5 text-purple-300">
+                                  ESTÁGIO {sheet.stage ?? 1}
                                 </span>
-                              </>
-                            )}
-                            <span className="rounded bg-red-500/15 px-1.5 py-0.5 text-red-300">
-                              PV {sheet.hp.current}/{sheet.hp.max}
-                            </span>
-                            {(sheet.useDetermination ?? sheet.useHorrorRules) ? (
-                              <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-cyan-300">
-                                PD {sheet.pd.current}/{sheet.pd.max}
-                              </span>
-                            ) : (
-                              <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">
-                                PE {sheet.pe.current}/{sheet.pe.max}
-                              </span>
-                            )}
+                              ) : (
+                                <>
+                                  {sepLvl && (
+                                    <span className="rounded border border-cyan-500/40 bg-cyan-500/15 px-1.5 py-0.5 text-cyan-300">
+                                      NÍV {sheet.level}
+                                    </span>
+                                  )}
+                                  <span className="rounded border border-purple-500/40 bg-purple-600/15 px-1.5 py-0.5 text-purple-300">
+                                    NEX {sheet.nex}%
+                                  </span>
+                                </>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </button>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-zinc-800/80 pt-3">
-                      <button
-                        type="button"
-                        onClick={() => onSelectSheet(sheet.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-400 hover:text-purple-300"
-                      >
-                        <BookOpen className="h-3.5 w-3.5" />
-                        Abrir Ficha
-                      </button>
+                      <div className="flex items-center justify-between border-t border-zinc-800/80 bg-zinc-900/40 px-3 py-2">
+                        <button
+                          type="button"
+                          onClick={() => onSelectSheet(sheet.id)}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-bold uppercase tracking-wider text-purple-400 transition hover:bg-purple-600/20 hover:text-purple-300"
+                        >
+                          <BookOpen className="h-3.5 w-3.5" />
+                          Abrir Ficha
+                        </button>
 
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => downloadSheetJson(sheet)}
-                          title="Baixar ficha (.json)"
-                          className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-800 hover:text-zinc-200"
-                        >
-                          <Download className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleShareCopy(sheet)}
-                          title={
-                            copiedId === sheet.id
-                              ? 'Link copiado!'
-                              : 'Compartilhar link para outra pessoa copiar esta ficha'
-                          }
-                          className={`rounded-lg p-1.5 transition ${
-                            copiedId === sheet.id
-                              ? 'bg-emerald-500/15 text-emerald-400'
-                              : 'text-zinc-500 hover:bg-zinc-800 hover:text-purple-300'
-                          }`}
-                        >
-                          {copiedId === sheet.id ? (
-                            <Check className="h-3.5 w-3.5" />
-                          ) : (
-                            <Share2 className="h-3.5 w-3.5" />
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onDuplicateSheet(sheet)}
-                          title="Duplicar ficha"
-                          className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-800 hover:text-zinc-200"
-                        >
-                          <Copy className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onDeleteSheet(sheet)}
-                          title="Excluir ficha"
-                          className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-rose-500/15 hover:text-rose-400"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => downloadSheetJson(sheet)}
+                            title="Baixar ficha"
+                            className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-purple-600/20 hover:text-purple-300"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleShareCopy(sheet)}
+                            title={
+                              copiedId === sheet.id
+                                ? 'Link copiado!'
+                                : 'Compartilhar link para outra pessoa copiar esta ficha'
+                            }
+                            className={`rounded-lg p-1.5 transition ${
+                              copiedId === sheet.id
+                                ? 'bg-emerald-500/15 text-emerald-400'
+                                : 'text-zinc-500 hover:bg-purple-600/20 hover:text-purple-300'
+                            }`}
+                          >
+                            {copiedId === sheet.id ? (
+                              <Check className="h-3.5 w-3.5" />
+                            ) : (
+                              <Share2 className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onDuplicateSheet(sheet)}
+                            title="Duplicar ficha"
+                            className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-purple-600/20 hover:text-purple-300"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onDeleteSheet(sheet)}
+                            title="Excluir ficha"
+                            className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-rose-500/15 hover:text-rose-400"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
