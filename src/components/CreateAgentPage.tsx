@@ -236,16 +236,15 @@ export function CreateAgentPage({
       {/* Header fixo */}
       <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#141418]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="relative flex w-full items-center justify-center lg:w-auto lg:justify-start lg:gap-3">
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-purple-500/60 hover:text-white"
+              className="absolute left-0 inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-purple-500/60 hover:text-white lg:static"
             >
-              <ArrowLeft className="h-4 w-4" />
               Cancelar
             </button>
-            <div>
+            <div className="text-center lg:text-left">
               <h1 className="text-base font-extrabold text-white sm:text-lg">
                 Criar Novo Agente
               </h1>
@@ -457,7 +456,6 @@ export function CreateAgentPage({
               </label>
               <input
                 type="text"
-                autoFocus
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
