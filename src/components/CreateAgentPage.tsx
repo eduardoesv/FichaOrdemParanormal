@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   ChevronDown,
   ChevronUp,
@@ -49,6 +50,12 @@ const NEX_STEPS = [
 ];
 const LEVEL_STEPS = Array.from({ length: 20 }, (_, i) => i + 1);
 const STAGE_STEPS = [1, 2, 3, 4, 5];
+const MOBILE_CREATE_STEPS = [
+  'Informações',
+  'Origem',
+  'Classe e Trilha',
+  'Atributos',
+] as const;
 
 function snapNexToStep(val: number): number {
   let closest = NEX_STEPS[0];
@@ -107,6 +114,12 @@ export function CreateAgentPage({
   });
 
   const [creating, setCreating] = useState(false);
+  const [mobileStep, setMobileStep] = useState<number>(0);
+
+  const goToMobileStep = (next: number) => {
+    setMobileStep(Math.max(0, Math.min(MOBILE_CREATE_STEPS.length - 1, next)));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const isSurvivor = className === 'Sobrevivente';
   const selectedClassObj =
@@ -218,7 +231,7 @@ export function CreateAgentPage({
   return (
     <form
       onSubmit={handleSubmit}
-      className="min-h-screen bg-[#111114] pb-16 text-zinc-100"
+      className="min-h-screen overflow-x-hidden bg-[#111114] pb-24 text-zinc-100 lg:pb-16"
     >
       {/* Header fixo */}
       <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#141418]/95 backdrop-blur-md">
@@ -251,7 +264,7 @@ export function CreateAgentPage({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 lg:flex">
             <button
               type="button"
               onClick={onCancel}
@@ -274,10 +287,39 @@ export function CreateAgentPage({
             </button>
           </div>
         </div>
+
+        {/* Indicador de Etapas (somente Mobile) */}
+        <div className="border-t border-zinc-800/80 px-4 py-2 lg:hidden">
+          <div className="mb-1.5 flex items-center justify-between text-[11px]">
+            <span className="font-typewriter font-bold uppercase tracking-wider text-purple-300">
+              {mobileStep + 1}. {MOBILE_CREATE_STEPS[mobileStep]}
+            </span>
+            <span className="font-mono-code text-[10px] text-zinc-400">
+              Etapa {mobileStep + 1} de {MOBILE_CREATE_STEPS.length}
+            </span>
+          </div>
+          <div className="grid grid-cols-4 gap-1.5">
+            {MOBILE_CREATE_STEPS.map((stepLabel, idx) => (
+              <button
+                key={stepLabel}
+                type="button"
+                onClick={() => goToMobileStep(idx)}
+                title={stepLabel}
+                className={`h-1.5 rounded-full transition ${
+                  idx <= mobileStep ? 'bg-purple-500' : 'bg-zinc-800'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </header>
 
-      {/* Faixa isolada de Regras Opcionais (separada do resto da ficha) */}
-      <div className="border-b border-zinc-800/90 bg-[#17171d]">
+      {/* Faixa isolada de Regras Opcionais (Desktop sempre visível; Mobile na etapa 1 Informações) */}
+      <div
+        className={`${
+          mobileStep === 0 ? 'block' : 'hidden lg:block'
+        } border-b border-zinc-800/90 bg-[#17171d]`}
+      >
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-zinc-400">
             Regras Opcionais da Mesa
@@ -322,10 +364,14 @@ export function CreateAgentPage({
         </div>
       </div>
 
-      {/* Corpo em 3 Colunas (Tela Cheia) */}
-      <main className="mx-auto grid max-w-[1440px] gap-6 px-4 pt-6 sm:px-6 lg:grid-cols-12">
-        {/* ================= COLUNA 1: FOTO + INFOS ================= */}
-        <section className="space-y-4 lg:col-span-3">
+      {/* Corpo em 3 Colunas (Desktop) | Etapas Individuais (Mobile) */}
+      <main className="mx-auto grid max-w-[1440px] gap-6 px-4 pt-5 sm:px-6 lg:grid-cols-12 lg:pt-6">
+        {/* ================= COLUNA 1: FOTO + INFOS (Etapa 0 no mobile) ================= */}
+        <section
+          className={`${
+            mobileStep === 0 ? 'block' : 'hidden lg:block'
+          } min-w-0 space-y-4 lg:col-span-3`}
+        >
           {/* Card Foto */}
           <div className="rounded-xl border border-zinc-800 bg-[#17171c] p-4">
             <div className="mb-2.5 flex items-center justify-between">
@@ -415,7 +461,7 @@ export function CreateAgentPage({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ex: Yuta, Arthur, Joui..."
+                placeholder="Ex: Thiago, Arthur, Joui..."
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
               />
             </div>
@@ -507,10 +553,18 @@ export function CreateAgentPage({
           </div>
         </section>
 
-        {/* ================= COLUNA 2: ORIGEM + CLASSE & TRILHA ================= */}
-        <section className="space-y-6 lg:col-span-6">
+        {/* ================= COLUNA 2: ORIGEM (Etapa 1) + CLASSE & TRILHA (Etapa 2) ================= */}
+        <section
+          className={`${
+            mobileStep === 1 || mobileStep === 2 ? 'block' : 'hidden lg:block'
+          } min-w-0 space-y-6 lg:col-span-6`}
+        >
           {/* BLOCO ORIGEM */}
-          <div className="space-y-3 rounded-xl border border-zinc-800 bg-[#17171c] p-4">
+          <div
+            className={`${
+              mobileStep === 1 ? 'block' : 'hidden lg:block'
+            } space-y-3 rounded-xl border border-zinc-800 bg-[#17171c] p-4`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-xs font-extrabold uppercase tracking-widest text-purple-400">
@@ -576,10 +630,12 @@ export function CreateAgentPage({
                           <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
                         )}
                         {/* Nome NUNCA é encurtado */}
-                        <span className="shrink-0 whitespace-nowrap text-sm font-bold text-white">
+                        <span className="text-sm font-bold leading-snug text-white">
                           {o.name}
                         </span>
-                        <SourceBadge source={o.source} />
+                        <span className="hidden sm:inline-flex">
+                          <SourceBadge source={o.source} />
+                        </span>
                         {/* Apenas o resumo de perícias/descrição trunca se faltar espaço */}
                         {!isOpen && (o.trainedSkills || o.description) && (
                           <span className="hidden min-w-0 flex-1 truncate text-[11px] text-zinc-500 sm:block">
@@ -607,6 +663,9 @@ export function CreateAgentPage({
 
                     {isOpen && (
                       <div className="space-y-2 border-t border-purple-500/30 px-4 py-3 text-xs leading-relaxed text-zinc-300">
+                        <div className="sm:hidden">
+                          <SourceBadge source={o.source} />
+                        </div>
                         {o.description && <p>{o.description}</p>}
                         {o.trainedSkills && (
                           <p>
@@ -639,7 +698,11 @@ export function CreateAgentPage({
           </div>
 
           {/* BLOCO CLASSE & TRILHA */}
-          <div className="space-y-4 rounded-xl border border-zinc-800 bg-[#17171c] p-4">
+          <div
+            className={`${
+              mobileStep === 2 ? 'block' : 'hidden lg:block'
+            } space-y-4 rounded-xl border border-zinc-800 bg-[#17171c] p-4`}
+          >
             <h2 className="text-xs font-extrabold uppercase tracking-widest text-purple-400">
               Classe e Trilha
             </h2>
@@ -820,8 +883,12 @@ export function CreateAgentPage({
           </div>
         </section>
 
-        {/* ================= COLUNA 3: ATRIBUTOS ================= */}
-        <section className="space-y-4 lg:col-span-3">
+        {/* ================= COLUNA 3: ATRIBUTOS (Etapa 3 no mobile) ================= */}
+        <section
+          className={`${
+            mobileStep === 3 ? 'block' : 'hidden lg:block'
+          } min-w-0 space-y-4 lg:col-span-3`}
+        >
           <div className="rounded-xl border border-zinc-800 bg-[#17171c] p-4">
             <div className="mb-1 flex items-center justify-between">
               <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-purple-400">
@@ -956,6 +1023,49 @@ export function CreateAgentPage({
           </div>
         </section>
       </main>
+
+      {/* Rodapé fixo Mobile com Voltar / Avançar / Criar Ficha */}
+      <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-[#141418]/95 px-4 py-3 backdrop-blur-md lg:hidden">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() =>
+              mobileStep === 0 ? onCancel() : goToMobileStep(mobileStep - 1)
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-200 hover:border-purple-500"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {mobileStep === 0 ? 'Cancelar' : 'Voltar'}
+          </button>
+
+          {mobileStep < MOBILE_CREATE_STEPS.length - 1 ? (
+            <button
+              type="button"
+              onClick={() => goToMobileStep(mobileStep + 1)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600 px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-purple-500"
+            >
+              Avançar
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={creating || !name.trim() || remainingPoints < 0}
+              title={
+                !name.trim()
+                  ? 'Preencha o nome do personagem na etapa 1 (Informações)'
+                  : remainingPoints < 0
+                    ? 'Reduza os atributos até não ter pontos negativos'
+                    : undefined
+              }
+              className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-purple-500 disabled:opacity-50"
+            >
+              {creating && <Loader2 className="h-4 w-4 animate-spin" />}
+              Criar Ficha
+            </button>
+          )}
+        </div>
+      </footer>
     </form>
   );
 }
