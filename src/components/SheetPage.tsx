@@ -3993,9 +3993,11 @@ export function SheetPage({
                             <span className="truncate text-sm font-bold text-white">
                               {formatAbilityName(ab.name, ruleFlags)}
                             </span>
-                            <SourceBadge source={ab.source} />
+                            <span className="hidden sm:inline-flex">
+                              <SourceBadge source={ab.source} />
+                            </span>
                             {formatted.adapted && (
-                              <span className="shrink-0 rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-[10px] font-bold text-zinc-300">
+                              <span className="hidden shrink-0 rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-[10px] font-bold text-zinc-300 sm:inline-flex">
                                 Adaptada
                               </span>
                             )}
@@ -4071,6 +4073,16 @@ export function SheetPage({
 
                         {open && (
                           <div className="space-y-3 border-t border-purple-500/40 px-4 py-3 text-xs text-zinc-200">
+                            {(ab.source || formatted.adapted) && (
+                              <div className="flex flex-wrap items-center gap-1.5 sm:hidden">
+                                <SourceBadge source={ab.source} />
+                                {formatted.adapted && (
+                                  <span className="rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-[10px] font-bold text-zinc-300">
+                                    Adaptada
+                                  </span>
+                                )}
+                              </div>
+                            )}
                             <p className="whitespace-pre-line text-[13px] leading-relaxed">
                               {formatted.text || 'Sem descrição.'}
                             </p>
