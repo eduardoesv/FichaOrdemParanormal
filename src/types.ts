@@ -81,19 +81,45 @@ export interface AgentRitual {
   inGrimoire?: boolean;
 }
 
+export interface AppliedItemMod {
+  id: string;
+  name: string;
+  kind: 'modificacao' | 'maldicao';
+  category: string;
+  element?: string;
+  description: string;
+  source?: string;
+  active?: boolean;
+  /** Delta numérico aplicado pela automação (usado para reverter com exatidão) */
+  appliedDelta?: number;
+}
+
 export interface AgentInventoryItem {
   id: string;
   name: string;
   type: 'Arma' | 'Munição' | 'Proteção' | 'Geral' | 'Item Amaldiçoado';
+  proficiency?: string;
+  grip?: string;
   category: '0' | 'I' | 'II' | 'III' | 'IV';
   spaces: number;
   equipped: boolean;
   damage?: string;
+  secondaryDamage?: string;
   critical?: string;
+  critThreshold?: number;
+  critMultiplier?: number;
   range?: string;
   damageType?: string;
   defenseBonus?: number;
+  /** Perícia vinculada (Vestimenta, Utensílio, Kit de Perícia, etc.) */
+  skillBonusTarget?: string;
+  skillBonusValue?: number;
+  /** 2ª perícia vinculada (modificação Função Adicional) */
+  secondarySkillBonusTarget?: string;
+  secondarySkillBonusValue?: number;
+  imageUrl?: string;
   modifications?: string[];
+  appliedMods?: AppliedItemMod[];
   description: string;
   source?: string;
 }

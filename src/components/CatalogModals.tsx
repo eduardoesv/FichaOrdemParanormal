@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Plus, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Filter, Plus, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   CLASSES,
@@ -538,77 +538,356 @@ export function AbilityCatalogModal({
 }
 
 // ============================================================
-// 3. MODAL ADICIONAR EQUIPAMENTOS / ARMAS / MODIFICAÇÕES / MALDIÇÕES
+// 3. MODAL ADICIONAR EQUIPAMENTOS & ITENS (COM FILTROS CONTEXTUAIS)
 // ============================================================
 interface EquipmentCatalogModalProps {
   onAddItem: (item: CatalogEquipment) => void;
-  onAddModAsAbilityOrNote?: (mod: CatalogModOrCurse) => void;
   onClose: () => void;
+}
+
+const EQUIP_TYPES: Array<CatalogEquipment['type']> = [
+  'Arma',
+  'Munição',
+  'Proteção',
+  'Geral',
+  'Item Amaldiçoado',
+];
+const EQUIP_CATEGORIES: Array<CatalogEquipment['category']> = ['0', 'I', 'II', 'III', 'IV'];
+const SPACE_BUCKETS = ['0', '0.5', '1', '2', '3+', 'Negativo'] as const;
+const WEAPON_PROFS = ['Simples', 'Tática', 'Pesada'] as const;
+const WEAPON_SUBTYPES = ['Corpo a Corpo', 'Fogo', 'Disparo', 'Arremesso'] as const;
+const WEAPON_GRIPS = ['Leve', 'Uma Mão', 'Duas Mãos'] as const;
+const WEAPON_RANGES = ['Corpo a Corpo', 'Curto', 'Médio', 'Longo', 'Extremo'] as const;
+const WEAPON_DAMAGE_TYPES = ['Corte', 'Impacto', 'Perfuração', 'Balístico', 'Fogo', 'Energia'] as const;
+const CURSED_ELEMENTS = ['Conhecimento', 'Energia', 'Morte', 'Sangue', 'Medo', 'Varia'] as const;
+
+function matchesSpaceBucket(spaces: number, bucket: string): boolean {
+  if (bucket === 'Negativo') return spaces < 0;
+  if (bucket === '0') return spaces === 0;
+  if (bucket === '0.5') return spaces > 0 && spaces < 1;
+  if (bucket === '1') return spaces === 1;
+  if (bucket === '2') return spaces === 2;
+  if (bucket === '3+') return spaces >= 3;
+  return true;
+}
+
+function matchesWeaponSubtype(grip: string | undefined, subtype: string): boolean {
+  const g = (grip ?? '').toLowerCase();
+  if (subtype === 'Corpo a Corpo') return g.includes('corpo a corpo');
+  if (subtype === 'Fogo') return g.includes('fogo');
+  if (subtype === 'Disparo') return g.includes('disparo');
+  if (subtype === 'Arremesso') return g.includes('arremesso');
+  return true;
+}
+
+function matchesWeaponGrip(grip: string | undefined, target: string): boolean {
+  const g = (grip ?? '').toLowerCase();
+  if (target === 'Leve') return g.includes('leve');
+  if (target === 'Uma Mão') return g.includes('uma mão') || g.includes('arremesso');
+  if (target === 'Duas Mãos') return g.includes('duas mãos');
+  return true;
+}
+
+function matchesDamageType(dt: string | undefined, target: string): boolean {
+  const d = (dt ?? '').toUpperCase();
+  if (target === 'Corte') return d === 'C' || d.startsWith('C ') || d.includes('CORTE');
+  if (target === 'Impacto') return d === 'I' || d.startsWith('I ') || d.includes('IMPACTO');
+  if (target === 'Perfuração') return d === 'P' || d.startsWith('P ') || d.includes('PERFURA');
+  if (target === 'Balístico') return d === 'B' || d.startsWith('B ') || d.includes('BALÍST');
+  if (target === 'Fogo') return d.includes('FOGO');
+  if (target === 'Energia') return d.includes('ENERGIA') || d.includes('ELETRICIDADE');
+  return true;
 }
 
 export function EquipmentCatalogModal({
   onAddItem,
   onClose,
 }: EquipmentCatalogModalProps) {
-  const [tab, setTab] = useState<string>('Todos');
+  const [itemType, setItemType] = useState<string>('Todos');
+  const [category, setCategory] = useState<string>('');
+  const [spaceBucket, setSpaceBucket] = useState<string>('');
+  const [proficiency, setProficiency] = useState<string>('');
+  const [weaponSubtype, setWeaponSubtype] = useState<string>('');
+  const [weaponGrip, setWeaponGrip] = useState<string>('');
+  const [weaponRange, setWeaponRange] = useState<string>('');
+  const [damageType, setDamageType] = useState<string>('');
+  const [element, setElement] = useState<string>('');
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const tabs = [
-    'Todos',
-    'Arma',
-    'Munição',
-    'Proteção',
-    'Geral',
-    'Item Amaldiçoado',
-    'Modificações & Maldições',
-  ];
+  const handleSelectType = (next: string) => {
+    setItemType(next);
+    // Limpa subfiltros que não pertencem ao novo tipo
+    if (next !== 'Arma') {
+      setProficiency('');
+      setWeaponSubtype('');
+      setWeaponGrip('');
+      setWeaponRange('');
+      setDamageType('');
+    }
+    if (next !== 'Item Amaldiçoado') {
+      setElement('');
+    }
+  };
+
+  const clearAllFilters = () => {
+    setItemType('Todos');
+    setCategory('');
+    setSpaceBucket('');
+    setProficiency('');
+    setWeaponSubtype('');
+    setWeaponGrip('');
+    setWeaponRange('');
+    setDamageType('');
+    setElement('');
+  };
+
+  const activeFilterCount = [
+    itemType !== 'Todos' ? itemType : '',
+    category,
+    spaceBucket,
+    proficiency,
+    weaponSubtype,
+    weaponGrip,
+    weaponRange,
+    damageType,
+    element,
+  ].filter(Boolean).length;
 
   const filteredEquip = useMemo(() => {
-    if (tab === 'Modificações & Maldições') return [];
     const q = search.trim().toLowerCase();
     return EQUIPAMENTOS.filter((e) => {
-      if (tab !== 'Todos' && e.type !== tab) return false;
+      if (itemType !== 'Todos' && e.type !== itemType) return false;
+      if (category && e.category !== category) return false;
+      if (spaceBucket && !matchesSpaceBucket(e.spaces, spaceBucket)) return false;
+
+      if (itemType === 'Arma') {
+        if (proficiency && e.proficiency !== proficiency) return false;
+        if (weaponSubtype && !matchesWeaponSubtype(e.grip, weaponSubtype)) return false;
+        if (weaponGrip && !matchesWeaponGrip(e.grip, weaponGrip)) return false;
+        if (weaponRange) {
+          if (weaponRange === 'Corpo a Corpo') {
+            if (e.range) return false;
+          } else if (e.range !== weaponRange) {
+            return false;
+          }
+        }
+        if (damageType && !matchesDamageType(e.damageType, damageType)) return false;
+      }
+
+      if (itemType === 'Item Amaldiçoado' && element && e.element !== element) {
+        return false;
+      }
+
       if (
         q &&
         !e.name.toLowerCase().includes(q) &&
         !e.description.toLowerCase().includes(q) &&
         !(e.element ?? '').toLowerCase().includes(q) &&
         !(e.proficiency ?? '').toLowerCase().includes(q) &&
+        !(e.grip ?? '').toLowerCase().includes(q) &&
         !e.source.toLowerCase().includes(q)
       ) {
         return false;
       }
       return true;
     });
-  }, [tab, search]);
+  }, [
+    itemType,
+    category,
+    spaceBucket,
+    proficiency,
+    weaponSubtype,
+    weaponGrip,
+    weaponRange,
+    damageType,
+    element,
+    search,
+  ]);
 
-  const filteredMods = useMemo(() => {
-    if (tab !== 'Modificações & Maldições') return [];
-    const q = search.trim().toLowerCase();
-    return MODIFICACOES.filter(
-      (m) =>
-        !q ||
-        m.name.toLowerCase().includes(q) ||
-        m.category.toLowerCase().includes(q) ||
-        m.element.toLowerCase().includes(q) ||
-        m.prerequisite.toLowerCase().includes(q) ||
-        m.description.toLowerCase().includes(q) ||
-        m.source.toLowerCase().includes(q)
-    );
-  }, [tab, search]);
+  const toggleVal = (cur: string, next: string, setter: (v: string) => void) => {
+    setter(cur === next ? '' : next);
+  };
+
+  const renderFilterChip = (
+    label: string,
+    active: boolean,
+    onClick: () => void
+  ) => (
+    <button
+      key={label}
+      type="button"
+      onClick={onClick}
+      className={`rounded border px-2 py-1 text-[11px] font-bold transition ${
+        active
+          ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+          : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  const filterPanelContent = (
+    <div className="space-y-4 text-xs">
+      <div className="flex items-center justify-between">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-300">
+          Filtros {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
+        </span>
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={clearAllFilters}
+            className="text-[11px] font-bold text-rose-400 hover:underline"
+          >
+            Limpar
+          </button>
+        )}
+      </div>
+
+      {/* Sempre visível: Tipo de Item */}
+      <div>
+        <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+          Tipo de Item
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {renderFilterChip('Todos', itemType === 'Todos', () =>
+            handleSelectType('Todos')
+          )}
+          {EQUIP_TYPES.map((t) =>
+            renderFilterChip(t, itemType === t, () => handleSelectType(t))
+          )}
+        </div>
+      </div>
+
+      {/* Sempre visível: Categoria */}
+      <div>
+        <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+          Categoria
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {EQUIP_CATEGORIES.map((c) =>
+            renderFilterChip(c, category === c, () =>
+              toggleVal(category, c, setCategory)
+            )
+          )}
+        </div>
+      </div>
+
+      {/* Sempre visível: Espaços */}
+      <div>
+        <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+          Espaços
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {SPACE_BUCKETS.map((sb) =>
+            renderFilterChip(sb, spaceBucket === sb, () =>
+              toggleVal(spaceBucket, sb, setSpaceBucket)
+            )
+          )}
+        </div>
+      </div>
+
+      {/* Subfiltros contextuais para Arma */}
+      {itemType === 'Arma' && (
+        <>
+          <div className="border-t border-zinc-800 pt-3">
+            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              Proficiência
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {WEAPON_PROFS.map((p) =>
+                renderFilterChip(p, proficiency === p, () =>
+                  toggleVal(proficiency, p, setProficiency)
+                )
+              )}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              Tipo de Arma
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {WEAPON_SUBTYPES.map((st) =>
+                renderFilterChip(st, weaponSubtype === st, () =>
+                  toggleVal(weaponSubtype, st, setWeaponSubtype)
+                )
+              )}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              Empunhadura
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {WEAPON_GRIPS.map((g) =>
+                renderFilterChip(g, weaponGrip === g, () =>
+                  toggleVal(weaponGrip, g, setWeaponGrip)
+                )
+              )}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              Alcance
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {WEAPON_RANGES.map((r) =>
+                renderFilterChip(r, weaponRange === r, () =>
+                  toggleVal(weaponRange, r, setWeaponRange)
+                )
+              )}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              Tipo de Dano
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {WEAPON_DAMAGE_TYPES.map((d) =>
+                renderFilterChip(d, damageType === d, () =>
+                  toggleVal(damageType, d, setDamageType)
+                )
+              )}
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Subfiltro contextual para Item Amaldiçoado */}
+      {itemType === 'Item Amaldiçoado' && (
+        <div className="border-t border-zinc-800 pt-3">
+          <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            Elemento
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {CURSED_ELEMENTS.map((el) =>
+              renderFilterChip(el, element === el, () =>
+                toggleVal(element, el, setElement)
+              )
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <div
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4"
     >
-      <div className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#141418] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-          <h2 className="text-lg font-bold text-white">
-            Adicionar Equipamentos & Itens
+      <div className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#141418] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
+          <h2 className="text-base font-bold text-white sm:text-lg">
+            Adicionar Equipamentos & Itens ({filteredEquip.length})
           </h2>
           <button
             type="button"
@@ -619,88 +898,51 @@ export function EquipmentCatalogModal({
           </button>
         </div>
 
-        <div className="space-y-3 border-b border-zinc-800 px-5 py-3.5">
-          <div className="flex flex-wrap gap-1.5">
-            {tabs.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTab(t)}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
-                  tab === t
-                    ? 'bg-purple-600 text-white'
-                    : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+        <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+          {/* Sidebar de Filtros (PC) */}
+          <aside className="hidden w-64 shrink-0 overflow-y-auto border-r border-zinc-800 bg-[#16161c] p-4 md:block">
+            {filterPanelContent}
+          </aside>
 
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar arma, proteção, item, modificação ou maldição..."
-              className="w-full rounded-lg border border-zinc-800 bg-[#1b1b20] py-2 pl-9 pr-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
-            />
-          </div>
-        </div>
+          {/* Coluna Principal: Busca + Filtro Mobile + Lista de Itens */}
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div className="border-b border-zinc-800 px-4 py-3">
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Buscar arma, proteção, munição ou item..."
+                    className="w-full rounded-lg border border-zinc-800 bg-[#1b1b20] py-2 pl-9 pr-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileFiltersOpen((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition md:hidden ${
+                    mobileFiltersOpen || activeFilterCount > 0
+                      ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+                      : 'border-zinc-700 bg-zinc-900 text-zinc-300'
+                  }`}
+                  title="Filtros"
+                >
+                  <Filter className="h-4 w-4" />
+                  {activeFilterCount > 0 && <span>{activeFilterCount}</span>}
+                </button>
+              </div>
 
-        <div className="flex-1 space-y-2 overflow-y-auto p-5">
-          {tab === 'Modificações & Maldições'
-            ? filteredMods.map((m) => {
-                const open = expandedId === m.id;
-                return (
-                  <div
-                    key={m.id}
-                    className="overflow-hidden rounded-lg border border-zinc-800 bg-[#1a1a1f]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setExpandedId(open ? null : m.id)}
-                      className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
-                    >
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        {open ? (
-                          <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
-                        )}
-                        <span className="truncate text-sm font-bold text-white">
-                          {m.name}
-                        </span>
-                        <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
-                          {m.category}
-                        </span>
-                        {m.element && (
-                          <span
-                            className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
-                              ELEMENT_COLORS[m.element] ?? ELEMENT_COLORS.Varia
-                            }`}
-                          >
-                            {m.element}
-                          </span>
-                        )}
-                        <SourceBadge source={m.source} />
-                      </div>
-                    </button>
-                    {open && (
-                      <div className="border-t border-purple-500/30 px-4 py-3 text-xs leading-relaxed text-zinc-300">
-                        {m.prerequisite && (
-                          <p className="mb-1.5 font-semibold text-amber-300">
-                            Aplicação / Pré-requisito: {m.prerequisite}
-                          </p>
-                        )}
-                        <p className="whitespace-pre-line">{m.description}</p>
-                      </div>
-                    )}
-                  </div>
-                );
-              })
-            : filteredEquip.map((eq) => {
+              {/* Gaveta de Filtros Mobile com barra própria de rolagem */}
+              {mobileFiltersOpen && (
+                <div className="mt-3 max-h-64 overflow-y-auto rounded-lg border border-zinc-800 bg-[#16161c] p-3 md:hidden">
+                  {filterPanelContent}
+                </div>
+              )}
+            </div>
+
+            <div className="flex-1 space-y-2 overflow-y-auto p-4">
+              {filteredEquip.map((eq) => {
                 const open = expandedId === eq.id;
                 return (
                   <div
@@ -737,46 +979,45 @@ export function EquipmentCatalogModal({
                             )}
                             <SourceBadge source={eq.source} />
                           </div>
-                          <div className="mt-0.5 flex flex-wrap gap-2 text-[11px] text-zinc-400">
-                            <span>
-                              <strong className="text-purple-400">Cat:</strong>{' '}
-                              {eq.category}
-                            </span>
-                            <span>
-                              <strong className="text-purple-400">Espaços:</strong>{' '}
-                              {eq.spaces}
-                            </span>
-                            {eq.proficiency && (
+                          <div className="mt-0.5 flex flex-wrap gap-2.5 text-[11px] text-zinc-400">
+                            {eq.defenseBonus !== undefined && (
                               <span>
-                                <strong className="text-purple-400">Prof:</strong>{' '}
-                                {eq.proficiency}
+                                <strong className="text-purple-400">Defesa:</strong> +
+                                {eq.defenseBonus}
                               </span>
                             )}
+                            <span>
+                              <strong className="text-purple-400">Categoria:</strong>{' '}
+                              {eq.category}
+                            </span>
                             {eq.damage && (
                               <span>
                                 <strong className="text-purple-400">Dano:</strong>{' '}
                                 {eq.damage}
-                                {eq.damageType ? ` (${eq.damageType})` : ''}
                               </span>
                             )}
                             {eq.critical && (
                               <span>
-                                <strong className="text-purple-400">Crít:</strong>{' '}
+                                <strong className="text-purple-400">Crítico:</strong>{' '}
                                 {eq.critical}
                               </span>
                             )}
                             {eq.range && (
                               <span>
-                                <strong className="text-purple-400">Alc:</strong>{' '}
+                                <strong className="text-purple-400">Alcance:</strong>{' '}
                                 {eq.range}
                               </span>
                             )}
-                            {eq.defenseBonus !== undefined && (
+                            {eq.damageType && (
                               <span>
-                                <strong className="text-purple-400">Def:</strong> +
-                                {eq.defenseBonus}
+                                <strong className="text-purple-400">Tipo:</strong>{' '}
+                                {eq.damageType}
                               </span>
                             )}
+                            <span>
+                              <strong className="text-purple-400">Espaços:</strong>{' '}
+                              {eq.spaces}
+                            </span>
                           </div>
                         </div>
                       </button>
@@ -793,9 +1034,14 @@ export function EquipmentCatalogModal({
 
                     {open && (
                       <div className="border-t border-purple-500/30 px-4 py-3 text-xs leading-relaxed text-zinc-300">
-                        {eq.grip && (
-                          <p className="mb-1.5 text-[11px] font-semibold text-zinc-400">
-                            Empunhadura: {eq.grip}
+                        {(eq.proficiency || eq.grip) && (
+                          <p className="mb-1.5 text-[11px] font-semibold italic text-zinc-400">
+                            {[
+                              eq.proficiency ? `Armas ${eq.proficiency}` : '',
+                              eq.grip ?? '',
+                            ]
+                              .filter(Boolean)
+                              .join(' — ')}
                           </p>
                         )}
                         <p className="whitespace-pre-line">
@@ -806,6 +1052,309 @@ export function EquipmentCatalogModal({
                   </div>
                 );
               })}
+              {filteredEquip.length === 0 && (
+                <p className="py-10 text-center text-xs text-zinc-500">
+                  Nenhum equipamento encontrado com os filtros atuais.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// 4. MODAL MELHORIAS PARA ITENS (MODIFICAÇÕES & MALDIÇÕES — ESTILO CRIS)
+// ============================================================
+interface ItemModificationsModalProps {
+  itemType: CatalogEquipment['type'];
+  itemGrip?: string;
+  itemName?: string;
+  onAddMod: (mod: CatalogModOrCurse, kind: 'modificacao' | 'maldicao') => void;
+  onClose: () => void;
+}
+
+function matchesItemSubtypeForMod(
+  m: CatalogModOrCurse,
+  itemType: CatalogEquipment['type'],
+  itemGrip?: string,
+  itemName?: string
+): boolean {
+  const cat = m.category.toLowerCase();
+  const pre = (m.prerequisite || '').toLowerCase();
+  const grip = (itemGrip || '').toLowerCase();
+  const name = (itemName || '').toLowerCase();
+
+  if (itemType === 'Arma') {
+    if (!cat.includes('arma')) return false;
+
+    const isFirearm = grip.includes('fogo');
+    const isMelee = grip.includes('corpo a corpo');
+    const isDisparo = grip.includes('disparo');
+    const isArremesso = grip.includes('arremesso');
+    const hasGrip = Boolean(grip);
+
+    // Modificações exclusivas de Armas de Fogo
+    if (cat.includes('(fogo)')) {
+      return hasGrip ? isFirearm : true;
+    }
+
+    // Modificações exclusivas de Corpo a Corpo e Disparo
+    if (cat.includes('(corpo a corpo e disparo)')) {
+      if (hasGrip && isFirearm) return false;
+      if (pre.includes('uma mão ou leves')) {
+        if (hasGrip && !(isMelee && (grip.includes('uma mão') || grip.includes('leve')))) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // Pré-requisitos específicos (ex: Empuxo, Carregador Rápido)
+    if (pre.includes('apenas armas corpo a corpo')) {
+      return hasGrip ? isMelee : true;
+    }
+    if (pre.includes('armas de fogo, bestas ou balestras')) {
+      if (!hasGrip && !name) return true;
+      return isFirearm || name.includes('besta') || name.includes('balestra');
+    }
+
+    // Demais modificações/maldições gerais de Arma (Discreta, Tática, Maldições de Arma)
+    if (hasGrip && !isFirearm && !isMelee && !isDisparo && !isArremesso) {
+      return true;
+    }
+    return true;
+  }
+
+  if (itemType === 'Proteção') {
+    if (!cat.includes('prote')) return false;
+    if (pre.includes('apenas proteções pesadas') && name.includes('leve')) {
+      return false;
+    }
+    if (pre.includes('apenas proteções pesadas') && name.includes('escudo')) {
+      return false;
+    }
+    if (pre.includes('apenas proteções leves') && name.includes('pesada')) {
+      return false;
+    }
+    return true;
+  }
+
+  if (itemType === 'Munição') {
+    return cat.includes('muni');
+  }
+
+  // Geral / Item Amaldiçoado
+  if (name.includes('granada')) return cat.includes('granada');
+  if (name.includes('drone')) return cat.includes('drone');
+  if (name.includes('cicatrizante') || name.includes('medicamento')) {
+    return cat.includes('medic');
+  }
+  if (name.includes('câmera de aura') || name.includes('camera de aura')) {
+    return cat.includes('item paranormal') || cat.includes('acess');
+  }
+
+  return (
+    cat.includes('acess') ||
+    cat.includes('geral') ||
+    cat.includes('item paranormal')
+  );
+}
+
+export function ItemModificationsModal({
+  itemType,
+  itemGrip,
+  itemName,
+  onAddMod,
+  onClose,
+}: ItemModificationsModalProps) {
+  const [modTab, setModTab] = useState<'modificacao' | 'maldicao'>('modificacao');
+  const [search, setSearch] = useState('');
+  const [showAllCategories, setShowAllCategories] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return MODIFICACOES.filter((m) => {
+      const isCurse =
+        m.category.toLowerCase().includes('maldi') || Boolean(m.element);
+      if (modTab === 'maldicao' && !isCurse) return false;
+      if (modTab === 'modificacao' && isCurse) return false;
+
+      if (
+        !showAllCategories &&
+        !matchesItemSubtypeForMod(m, itemType, itemGrip, itemName)
+      ) {
+        return false;
+      }
+
+      if (
+        q &&
+        !m.name.toLowerCase().includes(q) &&
+        !m.description.toLowerCase().includes(q) &&
+        !m.category.toLowerCase().includes(q) &&
+        !m.element.toLowerCase().includes(q) &&
+        !m.source.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [modTab, search, showAllCategories, itemType, itemGrip, itemName]);
+
+  return (
+    <div
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+    >
+      <div className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#141418] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
+          <div>
+            <h3 className="text-base font-bold text-white">Melhorias para itens</h3>
+            {itemName && (
+              <p className="text-[11px] text-zinc-400">
+                Compatíveis com <strong className="text-zinc-200">{itemName}</strong>
+                {itemGrip ? ` (${itemGrip})` : ''}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="space-y-3 border-b border-zinc-800 px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex overflow-hidden rounded border border-purple-500/60">
+              <button
+                type="button"
+                onClick={() => {
+                  setModTab('modificacao');
+                  setExpandedId(null);
+                }}
+                className={`px-4 py-1.5 text-xs font-bold transition ${
+                  modTab === 'modificacao'
+                    ? 'bg-purple-600 text-white'
+                    : 'bg-zinc-900 text-zinc-300 hover:text-white'
+                }`}
+              >
+                Modificações
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setModTab('maldicao');
+                  setExpandedId(null);
+                }}
+                className={`px-4 py-1.5 text-xs font-bold transition ${
+                  modTab === 'maldicao'
+                    ? 'bg-purple-600 text-white'
+                    : 'bg-zinc-900 text-zinc-300 hover:text-white'
+                }`}
+              >
+                Maldições
+              </button>
+            </div>
+
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-zinc-400">
+              <input
+                type="checkbox"
+                checked={showAllCategories}
+                onChange={(e) => setShowAllCategories(e.target.checked)}
+                className="h-3.5 w-3.5 accent-purple-500"
+              />
+              Mostrar todas as categorias
+            </label>
+          </div>
+
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Buscar modificação ou maldição..."
+              className="w-full rounded-lg border border-zinc-800 bg-[#1b1b20] py-2 pl-9 pr-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-purple-500"
+            />
+          </div>
+        </div>
+
+        <div className="flex-1 space-y-2 overflow-y-auto p-4">
+          {filtered.map((m) => {
+            const isOpen = expandedId === m.id;
+            return (
+              <div
+                key={m.id}
+                className="rounded-lg border border-zinc-800 border-l-2 border-l-purple-500 bg-[#1a1a1f]"
+              >
+                <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId(isOpen ? null : m.id)}
+                    className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                  >
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                    )}
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <strong className="text-sm text-white">{m.name}</strong>
+                        <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
+                          {m.category}
+                        </span>
+                        {m.element && (
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                              ELEMENT_COLORS[m.element] ?? ELEMENT_COLORS.Varia
+                            }`}
+                          >
+                            {m.element}
+                          </span>
+                        )}
+                        <SourceBadge source={m.source} />
+                      </div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onAddMod(m, modTab)}
+                    className="shrink-0 rounded bg-purple-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-purple-500"
+                  >
+                    Adicionar
+                  </button>
+                </div>
+
+                {isOpen && (
+                  <div className="border-t border-zinc-800/80 px-3.5 py-2.5">
+                    {m.prerequisite && (
+                      <p className="mb-1.5 text-[11px] font-semibold text-amber-300">
+                        Pré-requisito: {m.prerequisite}
+                      </p>
+                    )}
+                    <p className="whitespace-pre-line text-xs leading-relaxed text-zinc-300">
+                      {m.description}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          {filtered.length === 0 && (
+            <p className="py-8 text-center text-xs text-zinc-500">
+              Nenhuma melhoria encontrada para este tipo de item. Marque
+              &ldquo;Mostrar todas as categorias&rdquo; para ver a lista completa.
+            </p>
+          )}
         </div>
       </div>
     </div>

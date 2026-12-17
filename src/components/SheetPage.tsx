@@ -25,6 +25,7 @@ import {
   RANK_PRESETS,
   type CatalogAbility,
   type CatalogEquipment,
+  type CatalogModOrCurse,
   type CatalogRitual,
 } from '../data/catalog';
 import type {
@@ -34,6 +35,7 @@ import type {
   AgentRank,
   AgentRitual,
   AgentSheet,
+  AppliedItemMod,
   AttributeKey,
   CreditLimit,
   RollToastEntry,
@@ -59,6 +61,7 @@ import { CompactSelect } from './CompactSelect';
 import {
   AbilityCatalogModal,
   EquipmentCatalogModal,
+  ItemModificationsModal,
   RitualCatalogModal,
   SourceBadge,
 } from './CatalogModals';
@@ -100,6 +103,445 @@ const STAGE_OPTIONS = [1, 2, 3, 4, 5].map((st) => ({
   value: String(st),
   label: String(st),
 }));
+
+const ITEM_CATEGORY_ORDER: AgentInventoryItem['category'][] = [
+  '0',
+  'I',
+  'II',
+  'III',
+  'IV',
+];
+
+const DAMAGE_TYPE_LABELS: Record<string, string> = {
+  B: 'Balístico',
+  C: 'Corte',
+  I: 'Impacto',
+  P: 'Perfuração',
+};
+
+const DAMAGE_TYPE_OPTIONS = [
+  'Balístico',
+  'Conhecimento',
+  'Corte',
+  'Eletricidade',
+  'Energia',
+  'Fogo',
+  'Frio',
+  'Impacto',
+  'Medo',
+  'Mental',
+  'Morte',
+  'Perfuração',
+  'Químico',
+  'Sangue',
+];
+
+function bumpItemCategory(
+  cat: AgentInventoryItem['category'],
+  delta: number
+): AgentInventoryItem['category'] {
+  const idx = ITEM_CATEGORY_ORDER.indexOf(cat);
+  const safeIdx = idx === -1 ? 0 : idx;
+  const next = Math.max(0, Math.min(ITEM_CATEGORY_ORDER.length - 1, safeIdx + delta));
+  return ITEM_CATEGORY_ORDER[next];
+}
+
+function formatDamageType(dt?: string): string {
+  if (!dt) return '';
+  return DAMAGE_TYPE_LABELS[dt.trim().toUpperCase()] ?? dt;
+}
+
+function formatItemSubtitle(it: AgentInventoryItem): string {
+  const parts: string[] = [];
+  if (it.proficiency) {
+    const p = it.proficiency.trim();
+    if (p === 'Simples') parts.push('Armas Simples');
+    else if (p === 'Tática') parts.push('Armas Táticas');
+    else if (p === 'Pesada') parts.push('Armas Pesadas');
+    else parts.push(p);
+  }
+  if (it.grip) {
+    parts.push(it.grip.replace(/–/g, '-'));
+  }
+  return parts.join(' - ');
+}
+
+function getActiveItemMods(it: AgentInventoryItem): AppliedItemMod[] {
+  return (it.appliedMods ?? []).filter((m) => m.active !== false);
+}
+
+function getEffectiveItemSpaces(it: AgentInventoryItem): number {
+  return it.spaces;
+}
+
+function adjustDamageDice(formula: string, deltaDice: number): string {
+  const clean = (formula || '').trim();
+  if (!clean || deltaDice === 0) return clean;
+  return clean.replace(/^(\d+)d(\d+)/i, (_, n, d) => {
+    const next = Math.max(1, Number(n) + deltaDice);
+    return `${next}d${d}`;
+  });
+}
+
+function adjustDamageFlat(formula: string, deltaFlat: number): string {
+  const clean = (formula || '').trim();
+  if (!clean || deltaFlat === 0) return clean;
+  const match = clean.match(/^(.*?)([+-]\s*\d+)$/);
+  if (match) {
+    const base = match[1].trim();
+    const current = parseInt(match[2].replace(/\s+/g, ''), 10);
+    const next = current + deltaFlat;
+    if (next === 0) return base;
+    return next > 0 ? `${base}+${next}` : `${base}${next}`;
+  }
+  return deltaFlat > 0 ? `${clean}+${deltaFlat}` : `${clean}${deltaFlat}`;
+}
+
+function applyModEffectToItem(
+  item: AgentInventoryItem,
+  mod: AppliedItemMod
+): { item: AgentInventoryItem; appliedDelta?: number } {
+  const lower = mod.name.trim().toLowerCase();
+  const next = { ...item };
+
+  if (lower.includes('perigosa') || lower.includes('mira laser')) {
+    const prevThresh = next.critThreshold ?? parseCriticalInfo(next.critical).threat;
+    const mult = next.critMultiplier ?? parseCriticalInfo(next.critical).mult;
+    const nextThresh = Math.max(1, prevThresh - 2);
+    const delta = prevThresh - nextThresh;
+    next.critThreshold = nextThresh;
+    next.critMultiplier = mult;
+    next.critical = `${nextThresh}/x${mult}`;
+    return { item: next, appliedDelta: delta };
+  }
+
+  if (lower.includes('predadora')) {
+    const prevThresh = next.critThreshold ?? parseCriticalInfo(next.critical).threat;
+    const mult = next.critMultiplier ?? parseCriticalInfo(next.critical).mult;
+    const margin = Math.max(1, 21 - prevThresh);
+    const nextThresh = Math.max(1, prevThresh - margin);
+    const delta = prevThresh - nextThresh;
+    next.critThreshold = nextThresh;
+    next.critMultiplier = mult;
+    next.critical = `${nextThresh}/x${mult}`;
+    return { item: next, appliedDelta: delta };
+  }
+
+  if (lower.includes('calibre grosso')) {
+    if (next.damage) next.damage = adjustDamageDice(next.damage, 1);
+    if (next.secondaryDamage) {
+      next.secondaryDamage = adjustDamageDice(next.secondaryDamage, 1);
+    }
+    return { item: next, appliedDelta: 1 };
+  }
+
+  if (lower.includes('cruel')) {
+    if (next.damage) next.damage = adjustDamageFlat(next.damage, 2);
+    if (next.secondaryDamage) {
+      next.secondaryDamage = adjustDamageFlat(next.secondaryDamage, 2);
+    }
+    return { item: next, appliedDelta: 2 };
+  }
+
+  if (lower.startsWith('discret')) {
+    const prevSpaces = next.spaces;
+    const nextSpaces = prevSpaces > 0 ? Math.max(0, prevSpaces - 1) : prevSpaces;
+    next.spaces = nextSpaces;
+    return { item: next, appliedDelta: prevSpaces - nextSpaces };
+  }
+
+  if (lower.includes('reforçada') || lower.includes('reforcada')) {
+    next.defenseBonus = (next.defenseBonus ?? 0) + 2;
+    next.spaces = next.spaces + 1;
+    return { item: next, appliedDelta: 2 };
+  }
+
+  if (
+    lower.includes('cinética') ||
+    lower.includes('cinetica') ||
+    lower.includes('letárgica') ||
+    lower.includes('letargica') ||
+    lower.includes('repulsora')
+  ) {
+    next.defenseBonus = (next.defenseBonus ?? 0) + 2;
+    return { item: next, appliedDelta: 2 };
+  }
+
+  if (lower === 'defesa') {
+    next.defenseBonus = (next.defenseBonus ?? 0) + 5;
+    return { item: next, appliedDelta: 5 };
+  }
+
+  if (lower.includes('aprimorad')) {
+    const prevVal = next.skillBonusValue ?? 2;
+    const nextVal = Math.max(5, prevVal);
+    const delta = nextVal - prevVal;
+    next.skillBonusValue = nextVal;
+    return { item: next, appliedDelta: delta || 3 };
+  }
+
+  if (lower.includes('função adicional') || lower.includes('funcao adicional')) {
+    if (next.secondarySkillBonusValue === undefined) {
+      next.secondarySkillBonusValue = 2;
+    }
+    return { item: next, appliedDelta: 2 };
+  }
+
+  return { item: next };
+}
+
+function revertModEffectFromItem(
+  item: AgentInventoryItem,
+  mod: AppliedItemMod
+): AgentInventoryItem {
+  const lower = mod.name.trim().toLowerCase();
+  const next = { ...item };
+  const delta = mod.appliedDelta;
+
+  if (
+    lower.includes('perigosa') ||
+    lower.includes('mira laser') ||
+    lower.includes('predadora')
+  ) {
+    const step = delta ?? 2;
+    const prevThresh = next.critThreshold ?? parseCriticalInfo(next.critical).threat;
+    const mult = next.critMultiplier ?? parseCriticalInfo(next.critical).mult;
+    const nextThresh = Math.min(20, prevThresh + step);
+    next.critThreshold = nextThresh;
+    next.critMultiplier = mult;
+    next.critical = `${nextThresh}/x${mult}`;
+    return next;
+  }
+
+  if (lower.includes('calibre grosso')) {
+    const step = delta ?? 1;
+    if (next.damage) next.damage = adjustDamageDice(next.damage, -step);
+    if (next.secondaryDamage) {
+      next.secondaryDamage = adjustDamageDice(next.secondaryDamage, -step);
+    }
+    return next;
+  }
+
+  if (lower.includes('cruel')) {
+    const step = delta ?? 2;
+    if (next.damage) next.damage = adjustDamageFlat(next.damage, -step);
+    if (next.secondaryDamage) {
+      next.secondaryDamage = adjustDamageFlat(next.secondaryDamage, -step);
+    }
+    return next;
+  }
+
+  if (lower.startsWith('discret')) {
+    next.spaces = next.spaces + (delta ?? 1);
+    return next;
+  }
+
+  if (lower.includes('reforçada') || lower.includes('reforcada')) {
+    next.defenseBonus = Math.max(0, (next.defenseBonus ?? 0) - (delta ?? 2));
+    next.spaces = Math.max(0, next.spaces - 1);
+    return next;
+  }
+
+  if (
+    lower.includes('cinética') ||
+    lower.includes('cinetica') ||
+    lower.includes('letárgica') ||
+    lower.includes('letargica') ||
+    lower.includes('repulsora')
+  ) {
+    next.defenseBonus = Math.max(0, (next.defenseBonus ?? 0) - (delta ?? 2));
+    return next;
+  }
+
+  if (lower === 'defesa') {
+    next.defenseBonus = Math.max(0, (next.defenseBonus ?? 0) - (delta ?? 5));
+    return next;
+  }
+
+  if (lower.includes('aprimorad')) {
+    const step = delta ?? 3;
+    next.skillBonusValue = Math.max(0, (next.skillBonusValue ?? 5) - step);
+    return next;
+  }
+
+  if (lower.includes('função adicional') || lower.includes('funcao adicional')) {
+    next.secondarySkillBonusValue = undefined;
+    next.secondarySkillBonusTarget = undefined;
+    return next;
+  }
+
+  return next;
+}
+
+interface ExtraDamageEntry {
+  formula: string;
+  type: string;
+  multiplyOnCrit: boolean;
+  source: string;
+}
+
+function itemSupportsSkillBonus(it: AgentInventoryItem): boolean {
+  const lower = it.name.toLowerCase();
+  if (
+    lower.includes('vestimenta') ||
+    lower.includes('utensílio') ||
+    lower.includes('utensilio') ||
+    lower.includes('kit de per')
+  ) {
+    return true;
+  }
+  if (it.skillBonusTarget || (it.skillBonusValue ?? 0) > 0) return true;
+  if (it.type === 'Geral' || it.type === 'Item Amaldiçoado') return true;
+  return (it.appliedMods ?? []).some((m) => {
+    const ml = m.name.toLowerCase();
+    return (
+      ml.includes('aprimorad') ||
+      ml.includes('função adicional') ||
+      ml.includes('funcao adicional') ||
+      ml.includes('instrumental')
+    );
+  });
+}
+
+function parseCriticalInfo(
+  critStr?: string,
+  threatBonus = 0,
+  explicitThreshold?: number,
+  explicitMultiplier?: number
+): {
+  threat: number;
+  mult: number;
+  display: string;
+} {
+  let threat = 20;
+  let mult = 2;
+
+  if (
+    typeof explicitThreshold === 'number' &&
+    Number.isFinite(explicitThreshold) &&
+    explicitThreshold >= 1
+  ) {
+    threat = Math.trunc(explicitThreshold);
+    mult =
+      typeof explicitMultiplier === 'number' &&
+      Number.isFinite(explicitMultiplier) &&
+      explicitMultiplier >= 2
+        ? Math.trunc(explicitMultiplier)
+        : 2;
+  } else {
+    const raw = (critStr || '20/x2').trim();
+    const fullMatch = raw.match(/^(\d+)\s*\/\s*[x×](\d+)$/i);
+    const threatOnlyMatch = raw.match(/^(\d+)$/);
+    const multOnlyMatch = raw.match(/^[x×](\d+)$/i);
+
+    if (fullMatch) {
+      threat = Number(fullMatch[1]);
+      mult = Number(fullMatch[2]);
+    } else if (threatOnlyMatch) {
+      threat = Number(threatOnlyMatch[1]);
+    } else if (multOnlyMatch) {
+      mult = Number(multOnlyMatch[1]);
+    }
+
+    if (
+      typeof explicitMultiplier === 'number' &&
+      Number.isFinite(explicitMultiplier) &&
+      explicitMultiplier >= 2
+    ) {
+      mult = Math.trunc(explicitMultiplier);
+    }
+  }
+
+  const effThreat = Math.max(1, threat - threatBonus);
+  const display =
+    effThreat === 20 && mult > 2 ? `x${mult}` : `${effThreat}/x${mult}`;
+
+  return { threat: effThreat, mult, display };
+}
+
+function buildCriticalDamageFormula(formula: string, mult: number): string {
+  const clean = formula.trim();
+  if (!clean) return '';
+  return clean.replace(/^(\d+)d(\d+)/i, (_, n, d) => `${Number(n) * mult}d${d}`);
+}
+
+function computeWeaponCombatStats(it: AgentInventoryItem) {
+  const activeMods = getActiveItemMods(it);
+  let attackBonus = 0;
+  const extraDamages: ExtraDamageEntry[] = [];
+
+  for (const mod of activeMods) {
+    const lower = mod.name.toLowerCase();
+    if (lower.includes('certeira') || lower.includes('alongada')) {
+      attackBonus += 2;
+    }
+    if (lower.includes('lancinante')) {
+      extraDamages.push({
+        formula: '1d8',
+        type: 'Sangue',
+        multiplyOnCrit: true,
+        source: mod.name,
+      });
+    }
+    if (lower.includes('erosiva')) {
+      extraDamages.push({
+        formula: '1d8',
+        type: 'Morte',
+        multiplyOnCrit: false,
+        source: mod.name,
+      });
+    }
+  }
+
+  const gripLower = (it.grip || '').toLowerCase();
+  const isRanged =
+    gripLower.includes('fogo') ||
+    gripLower.includes('disparo') ||
+    gripLower.includes('arremesso') ||
+    (Boolean(it.range) && !gripLower.includes('corpo a corpo'));
+
+  const skillId = isRanged ? 'pontaria' : 'luta';
+  const effectiveDamage = (it.damage || '1d4').trim();
+  const effectiveSecondary = (it.secondaryDamage || '').trim();
+  const crit = parseCriticalInfo(
+    it.critical,
+    0,
+    it.critThreshold,
+    it.critMultiplier
+  );
+
+  // Fórmula de dano total (base + extras de maldições)
+  const extraDamageRollSuffix = extraDamages
+    .map((e) => `+${e.formula}`)
+    .join('');
+  const totalDamageFormula = `${effectiveDamage}${extraDamageRollSuffix}`;
+  const totalSecondaryFormula = effectiveSecondary
+    ? `${effectiveSecondary}${extraDamageRollSuffix}`
+    : '';
+
+  // Fórmula de dano crítico (multiplica dados base + extras que multiplicam no crítico, ex: Lancinante)
+  const critBase = buildCriticalDamageFormula(effectiveDamage, crit.mult);
+  const critExtraSuffix = extraDamages
+    .map((e) =>
+      e.multiplyOnCrit
+        ? `+${buildCriticalDamageFormula(e.formula, crit.mult)}`
+        : `+${e.formula}`
+    )
+    .join('');
+  const critDamage = `${critBase}${critExtraSuffix}`;
+
+  return {
+    skillId,
+    attackBonus,
+    effectiveDamage,
+    effectiveSecondary,
+    extraDamages,
+    totalDamageFormula,
+    totalSecondaryFormula,
+    crit,
+    critDamage,
+  };
+}
 
 function SkillOtherInput({
   value,
@@ -159,6 +601,8 @@ export function SheetPage({
   const [rollToast, setRollToast] = useState<RollToastEntry | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [editingAbility, setEditingAbility] = useState<AgentAbility | null>(null);
+  const [editingItem, setEditingItem] = useState<AgentInventoryItem | null>(null);
+  const [showModCatalog, setShowModCatalog] = useState(false);
 
   // Filters
   const [attackFilter, setAttackFilter] = useState('');
@@ -227,11 +671,57 @@ export function SheetPage({
     const lower = it.name.trim().toLowerCase();
     const match = EQUIPAMENTOS.find((e) => e.name.toLowerCase() === lower);
     if (match?.defenseBonus) return match.defenseBonus;
-    if (lower.includes('proteção pesada') || lower.includes('protecao pesada')) return 10;
-    if (lower.includes('proteção leve') || lower.includes('protecao leve')) return 5;
+    if (lower.includes('proteção pesada') || lower.includes('protecao pesada')) {
+      return 10;
+    }
+    if (lower.includes('proteção leve') || lower.includes('protecao leve')) {
+      return 5;
+    }
     if (lower.includes('escudo')) return 2;
     return 0;
   };
+
+  const equippedItemBonuses = useMemo(() => {
+    const skillBonuses: Record<string, { total: number; sources: string[] }> = {};
+    let ritualDTBonus = 0;
+
+    const addSkill = (skillId: string | undefined, value: number, label: string) => {
+      if (!skillId || !value) return;
+      if (!skillBonuses[skillId]) {
+        skillBonuses[skillId] = { total: 0, sources: [] };
+      }
+      skillBonuses[skillId].total += value;
+      skillBonuses[skillId].sources.push(`${label} (${value > 0 ? `+${value}` : value})`);
+    };
+
+    for (const it of localSheet.inventory) {
+      if (!it.equipped) continue;
+      if (it.skillBonusTarget && it.skillBonusValue) {
+        addSkill(it.skillBonusTarget, it.skillBonusValue, it.name);
+      }
+      if (it.secondarySkillBonusTarget && it.secondarySkillBonusValue) {
+        addSkill(
+          it.secondarySkillBonusTarget,
+          it.secondarySkillBonusValue,
+          `${it.name} (Função Adicional)`
+        );
+      }
+      for (const mod of getActiveItemMods(it)) {
+        const ml = mod.name.toLowerCase();
+        if (ml.includes('sombria')) {
+          addSkill('furtividade', 5, `${it.name} · Sombria`);
+        }
+        if (ml.includes('lépida') || ml.includes('lepida')) {
+          addSkill('atletismo', 10, `${it.name} · Lépida`);
+        }
+        if (ml.includes('potência') || ml.includes('potencia')) {
+          ritualDTBonus += 1;
+        }
+      }
+    }
+
+    return { skillBonuses, ritualDTBonus };
+  }, [localSheet.inventory]);
 
   const equippedDefenseBonus = useMemo(
     () =>
@@ -253,22 +743,24 @@ export function SheetPage({
 
   const fortitudeSkill = localSheet.skills.find((s) => s.id === 'fortitude');
   const reflexosSkill = localSheet.skills.find((s) => s.id === 'reflexos');
-  const blockTotal = fortitudeSkill
-    ? fortitudeSkill.training + fortitudeSkill.other
-    : 0;
+  const blockTotal =
+    (fortitudeSkill ? fortitudeSkill.training + fortitudeSkill.other : 0) +
+    (equippedItemBonuses.skillBonuses['fortitude']?.total ?? 0);
   const dodgeTotal =
     defenseTotal +
-    (reflexosSkill ? reflexosSkill.training + reflexosSkill.other : 0);
+    (reflexosSkill ? reflexosSkill.training + reflexosSkill.other : 0) +
+    (equippedItemBonuses.skillBonuses['reflexos']?.total ?? 0);
 
   // DT de Rituais usa o limite base de PE/turno (sem bônus como Dedicação/Encarar a Morte)
-  // + PRE + mod manual + bônus passivos de DT (ex: Graduado NEX 65% - Rituais Eficientes +5)
+  // + PRE + mod manual + bônus passivos de DT (ex: Graduado NEX 65% - Rituais Eficientes +5) + Maldição Potência
   const basePeForDT = Math.max(1, localSheet.pePerTurn - passives.pePerTurn);
   const ritualDT =
     10 +
     basePeForDT +
     localSheet.attributes.pre +
     localSheet.ritualDTMod +
-    passives.ritualDT;
+    passives.ritualDT +
+    equippedItemBonuses.ritualDTBonus;
 
   const ritualCapacity = useMemo(
     () => computeRitualCapacity(localSheet),
@@ -276,13 +768,27 @@ export function SheetPage({
   );
 
   const currentLoad = useMemo(
-    () => localSheet.inventory.reduce((sum, item) => sum + item.spaces, 0),
+    () =>
+      localSheet.inventory.reduce(
+        (sum, item) => sum + Math.max(0, getEffectiveItemSpaces(item)),
+        0
+      ),
+    [localSheet.inventory]
+  );
+  const equippedLoadBonus = useMemo(
+    () =>
+      localSheet.inventory.reduce(
+        (sum, item) =>
+          sum + (item.equipped && item.spaces < 0 ? Math.abs(item.spaces) : 0),
+        0
+      ),
     [localSheet.inventory]
   );
   const maxLoad =
     Math.max(2, localSheet.attributes.for * 5) +
     localSheet.loadMod +
-    passives.load;
+    passives.load +
+    equippedLoadBonus;
 
   const categoryCounts = useMemo<[number, number, number, number]>(() => {
     const counts: [number, number, number, number] = [0, 0, 0, 0];
@@ -377,52 +883,82 @@ export function SheetPage({
     setShowAbilityCatalog(false);
   };
 
+  const openItemEditor = (it: AgentInventoryItem) => {
+    const match = EQUIPAMENTOS.find(
+      (e) => e.name.toLowerCase() === it.name.trim().toLowerCase()
+    );
+    const parsedCrit = parseCriticalInfo(
+      it.critical ?? match?.critical,
+      0,
+      it.critThreshold,
+      it.critMultiplier
+    );
+    const lower = it.name.toLowerCase();
+    const defaultSkillBonus =
+      it.skillBonusValue !== undefined
+        ? it.skillBonusValue
+        : lower.includes('vestimenta') ||
+            lower.includes('utensílio') ||
+            lower.includes('utensilio')
+          ? 2
+          : lower.includes('kit de per')
+            ? 0
+            : undefined;
+
+    setEditingItem({
+      ...it,
+      proficiency: it.proficiency || match?.proficiency,
+      grip: it.grip || match?.grip,
+      damageType: formatDamageType(it.damageType || match?.damageType) || undefined,
+      defenseBonus: it.defenseBonus ?? match?.defenseBonus,
+      skillBonusValue: defaultSkillBonus,
+      critThreshold:
+        it.type === 'Arma' ? parsedCrit.threat : it.critThreshold,
+      critMultiplier:
+        it.type === 'Arma' ? parsedCrit.mult : it.critMultiplier,
+      appliedMods: [...(it.appliedMods ?? [])],
+    });
+  };
+
   const handleAddCatalogEquip = (eq: CatalogEquipment) => {
+    const parsedCrit =
+      eq.type === 'Arma' ? parseCriticalInfo(eq.critical) : null;
+    const lower = eq.name.toLowerCase();
+    const defaultSkillBonus =
+      lower.includes('vestimenta') ||
+      lower.includes('utensílio') ||
+      lower.includes('utensilio')
+        ? 2
+        : lower.includes('kit de per')
+          ? 0
+          : undefined;
+
     const newItem: AgentInventoryItem = {
       id: crypto.randomUUID(),
       name: eq.name,
       type: eq.type,
       category: eq.category,
       spaces: eq.spaces,
-      equipped: eq.type === 'Arma' || eq.type === 'Proteção',
+      equipped: eq.type === 'Arma' || eq.type === 'Proteção' || eq.spaces < 0,
+      proficiency: eq.proficiency,
+      grip: eq.grip,
       damage: eq.damage,
       critical: eq.critical,
+      critThreshold: parsedCrit?.threat,
+      critMultiplier: parsedCrit?.mult,
       range: eq.range,
-      damageType: eq.damageType,
+      damageType: formatDamageType(eq.damageType) || undefined,
       defenseBonus: eq.defenseBonus,
+      skillBonusValue: defaultSkillBonus,
       description: eq.description,
       source: eq.source,
+      appliedMods: [],
     };
 
-    updateSheet((prev) => {
-      const isWeaponLike =
-        (eq.type === 'Arma' || eq.type === 'Item Amaldiçoado') &&
-        Boolean(eq.damage) &&
-        eq.damage !== 'Conforme granada';
-      const isMelee = Boolean(eq.grip?.includes('Corpo a Corpo'));
-      const nextAttacks = isWeaponLike
-        ? [
-            ...prev.attacks,
-            {
-              id: crypto.randomUUID(),
-              name: eq.name,
-              skillId: isMelee ? 'luta' : eq.range ? 'pontaria' : 'luta',
-              attackBonus: 0,
-              damage: eq.damage!,
-              critical: eq.critical || '20/x2',
-              range: eq.range || 'Corpo a corpo',
-              damageType: eq.damageType || '',
-              notes: eq.description,
-            },
-          ]
-        : prev.attacks;
-
-      return {
-        ...prev,
-        inventory: [...prev.inventory, newItem],
-        attacks: nextAttacks,
-      };
-    });
+    updateSheet((prev) => ({
+      ...prev,
+      inventory: [...prev.inventory, newItem],
+    }));
     setShowEquipCatalog(false);
   };
 
@@ -433,14 +969,112 @@ export function SheetPage({
       type,
       category: '0',
       spaces: 1,
-      equipped: false,
+      equipped: type === 'Arma' || type === 'Proteção',
+      proficiency: type === 'Arma' ? 'Simples' : undefined,
+      grip: type === 'Arma' ? 'Corpo a Corpo – Uma Mão' : undefined,
+      damage: type === 'Arma' ? '1d6' : undefined,
+      critical: type === 'Arma' ? '20/x2' : undefined,
+      critThreshold: type === 'Arma' ? 20 : undefined,
+      critMultiplier: type === 'Arma' ? 2 : undefined,
+      damageType: type === 'Arma' ? 'Corte' : undefined,
+      defenseBonus: type === 'Proteção' ? 5 : undefined,
       description: '',
+      appliedMods: [],
     };
     updateSheet((prev) => ({
       ...prev,
       inventory: [...prev.inventory, item],
     }));
     setExpandedItemId(item.id);
+    setEditingItem({ ...item });
+  };
+
+  const handleAddModToEditingItem = (
+    mod: CatalogModOrCurse,
+    kind: 'modificacao' | 'maldicao'
+  ) => {
+    setEditingItem((prev) => {
+      if (!prev) return prev;
+      const existing = prev.appliedMods ?? [];
+      const hadMaldicao = existing.some((m) => m.kind === 'maldicao');
+      const catDelta = kind === 'maldicao' ? (hadMaldicao ? 1 : 2) : 1;
+
+      const baseApplied: AppliedItemMod = {
+        id: crypto.randomUUID(),
+        name: mod.name,
+        kind,
+        category: mod.category,
+        element: mod.element,
+        description: mod.description,
+        source: mod.source,
+        active: true,
+      };
+      const { item: updatedItem, appliedDelta } = applyModEffectToItem(
+        prev,
+        baseApplied
+      );
+      const applied: AppliedItemMod = {
+        ...baseApplied,
+        appliedDelta,
+      };
+      return {
+        ...updatedItem,
+        category: bumpItemCategory(updatedItem.category, catDelta),
+        appliedMods: [...existing, applied],
+      };
+    });
+    setShowModCatalog(false);
+  };
+
+  const handleRemoveModFromEditingItem = (modId: string) => {
+    setEditingItem((prev) => {
+      if (!prev) return prev;
+      const existing = prev.appliedMods ?? [];
+      const target = existing.find((m) => m.id === modId);
+      if (!target) return prev;
+      const remaining = existing.filter((m) => m.id !== modId);
+      const stillHasMaldicao = remaining.some((m) => m.kind === 'maldicao');
+      const catDelta =
+        target.kind === 'maldicao' ? (stillHasMaldicao ? -1 : -2) : -1;
+      const reverted =
+        target.active !== false
+          ? revertModEffectFromItem(prev, target)
+          : prev;
+      return {
+        ...reverted,
+        category: bumpItemCategory(reverted.category, catDelta),
+        appliedMods: remaining,
+      };
+    });
+  };
+
+  const handleToggleModActiveOnEditingItem = (modId: string) => {
+    setEditingItem((prev) => {
+      if (!prev) return prev;
+      const existing = prev.appliedMods ?? [];
+      const target = existing.find((m) => m.id === modId);
+      if (!target) return prev;
+      const nextActive = target.active === false;
+      if (nextActive) {
+        const { item: updatedItem, appliedDelta } = applyModEffectToItem(
+          prev,
+          target
+        );
+        return {
+          ...updatedItem,
+          appliedMods: existing.map((m) =>
+            m.id === modId ? { ...m, active: true, appliedDelta } : m
+          ),
+        };
+      }
+      const reverted = revertModEffectFromItem(prev, target);
+      return {
+        ...reverted,
+        appliedMods: existing.map((m) =>
+          m.id === modId ? { ...m, active: false } : m
+        ),
+      };
+    });
   };
 
   const handleAddBlankAttack = () => {
@@ -1187,7 +1821,9 @@ export function SheetPage({
 
           <div className="divide-y divide-zinc-800/40">
             {localSheet.skills.map((skill) => {
-              const totalBonus = skill.training + skill.other;
+              const itemBonusInfo = equippedItemBonuses.skillBonuses[skill.id];
+              const itemBonus = itemBonusInfo?.total ?? 0;
+              const totalBonus = skill.training + skill.other + itemBonus;
               const attrVal = localSheet.attributes[skill.attribute];
               const colorClass = TRAINING_COLOR[skill.training];
 
@@ -1208,7 +1844,11 @@ export function SheetPage({
                       )
                     }
                     className={`col-span-5 flex items-center gap-1.5 truncate text-left font-medium transition hover:text-purple-300 ${colorClass}`}
-                    title={`Rolar ${skill.name}`}
+                    title={
+                      itemBonusInfo
+                        ? `Rolar ${skill.name} · Itens: ${itemBonusInfo.sources.join(', ')}`
+                        : `Rolar ${skill.name}`
+                    }
                   >
                     <Dices className="h-3.5 w-3.5 shrink-0 opacity-75" />
                     <span className="truncate">
@@ -1245,7 +1885,14 @@ export function SheetPage({
                   </div>
 
                   <div
-                    className={`font-mono-code col-span-2 text-center font-bold ${colorClass}`}
+                    title={
+                      itemBonusInfo
+                        ? `Inclui bônus de item: ${itemBonusInfo.sources.join(', ')}`
+                        : undefined
+                    }
+                    className={`font-mono-code col-span-2 text-center font-bold ${
+                      itemBonus !== 0 ? 'text-purple-300 underline decoration-dotted' : colorClass
+                    }`}
                   >
                     ({totalBonus >= 0 ? `+${totalBonus}` : totalBonus})
                   </div>
@@ -1383,6 +2030,255 @@ export function SheetPage({
               )}
 
               <div className="space-y-2.5">
+                {/* Armas Equipadas no Inventário */}
+                {localSheet.inventory
+                  .filter(
+                    (it) =>
+                      it.type === 'Arma' &&
+                      it.equipped &&
+                      it.name.toLowerCase().includes(attackFilter.toLowerCase())
+                  )
+                  .map((wp) => {
+                    const cardKey = `inv-${wp.id}`;
+                    const open = expandedAttackId === cardKey;
+                    const stats = computeWeaponCombatStats(wp);
+                    const skill = localSheet.skills.find(
+                      (s) => s.id === stats.skillId
+                    );
+                    const attrVal = skill
+                      ? localSheet.attributes[skill.attribute]
+                      : localSheet.attributes.for;
+                    const totalAtkBonus =
+                      (skill ? skill.training + skill.other : 0) +
+                      (equippedItemBonuses.skillBonuses[stats.skillId]?.total ??
+                        0) +
+                      stats.attackBonus;
+                    const subtitle = formatItemSubtitle(wp);
+                    const extraText = stats.extraDamages
+                      .map((e) => `+${e.formula} ${e.type}`)
+                      .join(' ');
+                    const damageLabel = stats.effectiveSecondary
+                      ? `${stats.effectiveDamage}/${stats.effectiveSecondary}${extraText ? ` ${extraText}` : ''}`
+                      : `${stats.effectiveDamage}${extraText ? ` ${extraText}` : ''}`;
+                    const mods = wp.appliedMods ?? [];
+
+                    return (
+                      <div
+                        key={cardKey}
+                        className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedAttackId(open ? null : cardKey)
+                            }
+                            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                          >
+                            {open ? (
+                              <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                            )}
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="truncate text-sm font-bold text-white">
+                                  {wp.name}
+                                </span>
+                                <span className="rounded bg-purple-600/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-purple-300">
+                                  Equipada
+                                </span>
+                                {mods.length > 0 && (
+                                  <span className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-[9px] font-bold text-zinc-300">
+                                    {mods.length}{' '}
+                                    {mods.length === 1 ? 'melhoria' : 'melhorias'}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
+                                <span>
+                                  <strong className="text-purple-400">
+                                    Dano:
+                                  </strong>{' '}
+                                  <span className="font-mono-code text-zinc-200">
+                                    {damageLabel}
+                                  </span>
+                                </span>
+                                <span>
+                                  <strong className="text-purple-400">
+                                    Crítico:
+                                  </strong>{' '}
+                                  <span className="font-mono-code text-zinc-200">
+                                    {stats.crit.display}
+                                  </span>
+                                </span>
+                                {wp.damageType && (
+                                  <span className="text-zinc-400">
+                                    {formatDamageType(wp.damageType)}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </button>
+
+                          <div className="flex flex-wrap items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                showRoll(
+                                  rollOrdemTest(
+                                    `Ataque (${skill?.name ?? 'Luta'}): ${wp.name}`,
+                                    attrVal,
+                                    totalAtkBonus
+                                  )
+                                )
+                              }
+                              title={`Rolar ataque (${skill?.name ?? 'Luta'}: ${attrVal}d20${totalAtkBonus >= 0 ? `+${totalAtkBonus}` : totalAtkBonus})`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-[10px] font-bold text-zinc-200 hover:border-purple-500 hover:text-purple-300"
+                            >
+                              <Dices className="h-3.5 w-3.5" />
+                              {totalAtkBonus >= 0
+                                ? `+${totalAtkBonus}`
+                                : totalAtkBonus}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                showRoll(
+                                  rollDiceFormula(
+                                    `Dano: ${wp.name}${extraText ? ` (${extraText})` : ''}`,
+                                    stats.totalDamageFormula
+                                  )
+                                )
+                              }
+                              title={`Rolar dano (${stats.totalDamageFormula})`}
+                              className="font-mono-code rounded border border-purple-500/40 bg-purple-600/15 px-2 py-1 text-[10px] font-bold text-purple-300 hover:bg-purple-600/30"
+                            >
+                              {stats.totalDamageFormula}
+                            </button>
+                            {stats.totalSecondaryFormula && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  showRoll(
+                                    rollDiceFormula(
+                                      `Dano 2º: ${wp.name}${extraText ? ` (${extraText})` : ''}`,
+                                      stats.totalSecondaryFormula
+                                    )
+                                  )
+                                }
+                                title={`Rolar dano secundário (${stats.totalSecondaryFormula})`}
+                                className="font-mono-code rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-[10px] font-bold text-zinc-200 hover:border-purple-500"
+                              >
+                                {stats.totalSecondaryFormula}
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                showRoll(
+                                  rollDiceFormula(
+                                    `Crítico (${stats.crit.display}): ${wp.name}`,
+                                    stats.critDamage
+                                  )
+                                )
+                              }
+                              title={`Rolar dano crítico (${stats.critDamage})`}
+                              className="font-mono-code rounded border border-rose-500/40 bg-rose-600/15 px-2 py-1 text-[10px] font-bold text-rose-300 hover:bg-rose-600/30"
+                            >
+                              Crít {stats.critDamage}
+                            </button>
+                          </div>
+                        </div>
+
+                        {open && (
+                          <div className="space-y-2.5 border-t border-zinc-800 px-3.5 py-3 text-xs text-zinc-300">
+                            {subtitle && (
+                              <div className="text-[11px] italic text-zinc-400">
+                                {subtitle}
+                              </div>
+                            )}
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+                              <span>
+                                <strong className="text-purple-400">
+                                  Perícia:
+                                </strong>{' '}
+                                {skill?.name ?? 'Luta'}
+                              </span>
+                              {wp.range && (
+                                <span>
+                                  <strong className="text-purple-400">
+                                    Alcance:
+                                  </strong>{' '}
+                                  {wp.range}
+                                </span>
+                              )}
+                              <span>
+                                <strong className="text-purple-400">
+                                  Categoria:
+                                </strong>{' '}
+                                {wp.category}
+                              </span>
+                            </div>
+                            {mods.length > 0 && (
+                              <div className="space-y-1">
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                                  Melhorias aplicadas
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {mods.map((m) => (
+                                    <span
+                                      key={m.id}
+                                      className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${
+                                        m.active === false
+                                          ? 'border-zinc-700 bg-zinc-900/50 text-zinc-500 line-through'
+                                          : 'border-purple-500/40 bg-purple-600/15 text-purple-200'
+                                      }`}
+                                    >
+                                      {m.name}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                            {wp.description && (
+                              <p className="whitespace-pre-line leading-relaxed text-zinc-300">
+                                {wp.description}
+                              </p>
+                            )}
+                            {!readOnly && (
+                              <div className="flex items-center justify-between pt-1">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateSheet((p) => ({
+                                      ...p,
+                                      inventory: p.inventory.map((x) =>
+                                        x.id === wp.id
+                                          ? { ...x, equipped: false }
+                                          : x
+                                      ),
+                                    }))
+                                  }
+                                  className="text-xs font-semibold text-zinc-400 hover:text-zinc-200 hover:underline"
+                                >
+                                  Desequipar
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openItemEditor(wp)}
+                                  className="text-xs font-semibold text-emerald-400 hover:underline"
+                                >
+                                  Editar item
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+
                 {localSheet.attacks
                   .filter((a) =>
                     a.name.toLowerCase().includes(attackFilter.toLowerCase())
@@ -2334,6 +3230,15 @@ export function SheetPage({
                   )
                   .map((it) => {
                     const open = expandedItemId === it.id;
+                    const effSpaces = getEffectiveItemSpaces(it);
+                    const effDef = getItemDefenseBonus(it);
+                    const isWeapon = it.type === 'Arma';
+                    const weaponStats = isWeapon
+                      ? computeWeaponCombatStats(it)
+                      : null;
+                    const subtitle = formatItemSubtitle(it);
+                    const mods = it.appliedMods ?? [];
+
                     return (
                       <div
                         key={it.id}
@@ -2352,41 +3257,101 @@ export function SheetPage({
                             ) : (
                               <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
                             )}
+                            {it.imageUrl && (
+                              <img
+                                src={it.imageUrl}
+                                alt={it.name}
+                                className="h-9 w-9 shrink-0 rounded border border-zinc-700 object-cover"
+                              />
+                            )}
                             <div className="min-w-0">
-                              <div className="flex items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="truncate text-sm font-bold text-white">
                                   {it.name}
                                 </span>
                                 <SourceBadge source={it.source} />
-                              </div>
-                              <div className="mt-0.5 flex flex-wrap gap-3 text-xs text-zinc-400">
-                                {getItemDefenseBonus(it) > 0 && (
-                                  <span>
-                                    <strong className="text-purple-400">
-                                      Defesa:
-                                    </strong>{' '}
-                                    +{getItemDefenseBonus(it)}
+                                {mods.length > 0 && (
+                                  <span className="rounded bg-purple-600/20 px-1.5 py-0.5 text-[9px] font-bold text-purple-300">
+                                    +{mods.length}{' '}
+                                    {mods.length === 1
+                                      ? 'melhoria'
+                                      : 'melhorias'}
                                   </span>
                                 )}
-                                <span>
-                                  <strong className="text-purple-400">
-                                    Categoria:
-                                  </strong>{' '}
-                                  {it.category}
-                                </span>
-                                <span>
-                                  <strong className="text-purple-400">
-                                    Espaços:
-                                  </strong>{' '}
-                                  {it.spaces}
-                                </span>
-                                {it.damage && (
-                                  <span>
-                                    <strong className="text-purple-400">
-                                      Dano:
-                                    </strong>{' '}
-                                    {it.damage}
-                                  </span>
+                              </div>
+                              <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-zinc-400">
+                                {isWeapon && weaponStats ? (
+                                  <>
+                                    <span>
+                                      <strong className="text-purple-400">
+                                        Dano:
+                                      </strong>{' '}
+                                      <span className="text-zinc-200">
+                                        {weaponStats.effectiveSecondary
+                                          ? `${weaponStats.effectiveDamage}/${weaponStats.effectiveSecondary}`
+                                          : weaponStats.effectiveDamage}
+                                        {weaponStats.extraDamages.length > 0 && (
+                                          <span className="ml-1 text-rose-300">
+                                            {weaponStats.extraDamages
+                                              .map((e) => `+${e.formula} ${e.type}`)
+                                              .join(' ')}
+                                          </span>
+                                        )}
+                                      </span>
+                                    </span>
+                                    <span>
+                                      <strong className="text-purple-400">
+                                        Crítico:
+                                      </strong>{' '}
+                                      <span className="text-zinc-200">
+                                        {weaponStats.crit.display}
+                                      </span>
+                                    </span>
+                                  </>
+                                ) : (
+                                  <>
+                                    {effDef > 0 && (
+                                      <span>
+                                        <strong className="text-purple-400">
+                                          Defesa:
+                                        </strong>{' '}
+                                        <span className="text-zinc-200">
+                                          +{effDef}
+                                        </span>
+                                      </span>
+                                    )}
+                                    {it.skillBonusTarget && (
+                                      <span>
+                                        <strong className="text-purple-400">
+                                          Perícia:
+                                        </strong>{' '}
+                                        <span className="text-zinc-200">
+                                          {localSheet.skills.find(
+                                            (s) => s.id === it.skillBonusTarget
+                                          )?.name ?? it.skillBonusTarget}
+                                          {(it.skillBonusValue ?? 0) > 0
+                                            ? ` (+${it.skillBonusValue})`
+                                            : ''}
+                                        </span>
+                                      </span>
+                                    )}
+                                    <span>
+                                      <strong className="text-purple-400">
+                                        Categoria:
+                                      </strong>{' '}
+                                      <span className="text-zinc-200">
+                                        {it.category}
+                                      </span>
+                                    </span>
+                                    <span>
+                                      <strong className="text-purple-400">
+                                        Espaços:
+                                      </strong>{' '}
+                                      <span className="text-zinc-200">
+                                        {effSpaces}
+                                      </span>
+                                    </span>
+                                  </>
                                 )}
                               </div>
                             </div>
@@ -2405,7 +3370,15 @@ export function SheetPage({
                                 ),
                               }))
                             }
-                            title={it.equipped ? 'Equipado' : 'Não equipado'}
+                            title={
+                              it.equipped
+                                ? isWeapon
+                                  ? 'Equipada (aparece na aba Combate)'
+                                  : 'Equipado'
+                                : isWeapon
+                                  ? 'Clique para equipar e mostrar em Combate'
+                                  : 'Não equipado'
+                            }
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded border transition ${
                               it.equipped
                                 ? 'border-purple-400 bg-purple-600/30 text-purple-200'
@@ -2417,109 +3390,173 @@ export function SheetPage({
                         </div>
 
                         {open && (
-                          <div className="space-y-2 border-t border-zinc-800 px-3.5 py-3 text-xs text-zinc-300">
-                            {!readOnly ? (
-                              <>
-                                <div className="grid grid-cols-12 gap-2">
-                                  <input
-                                    type="text"
-                                    value={it.name}
-                                    onChange={(e) =>
-                                      updateSheet((p) => ({
-                                        ...p,
-                                        inventory: p.inventory.map((x) =>
-                                          x.id === it.id
-                                            ? { ...x, name: e.target.value }
-                                            : x
-                                        ),
-                                      }))
-                                    }
-                                    className="col-span-6 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-white outline-none"
-                                  />
-                                  <select
-                                    value={it.category}
-                                    onChange={(e) =>
-                                      updateSheet((p) => ({
-                                        ...p,
-                                        inventory: p.inventory.map((x) =>
-                                          x.id === it.id
-                                            ? {
-                                                ...x,
-                                                category: e.target
-                                                  .value as AgentInventoryItem['category'],
-                                              }
-                                            : x
-                                        ),
-                                      }))
-                                    }
-                                    className="col-span-3 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-white outline-none"
-                                  >
-                                    {['0', 'I', 'II', 'III', 'IV'].map((c) => (
-                                      <option key={c} value={c}>
-                                        Cat {c}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <input
-                                    type="number"
-                                    value={it.spaces}
-                                    onChange={(e) =>
-                                      updateSheet((p) => ({
-                                        ...p,
-                                        inventory: p.inventory.map((x) =>
-                                          x.id === it.id
-                                            ? {
-                                                ...x,
-                                                spaces:
-                                                  Number(e.target.value) || 0,
-                                              }
-                                            : x
-                                        ),
-                                      }))
-                                    }
-                                    title="Espaços (aceita negativos ex: -2 para mochila)"
-                                    className="font-mono-code col-span-3 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-center text-white outline-none"
-                                  />
+                          <div className="space-y-3 border-t border-purple-500/30 px-3.5 py-3 text-xs text-zinc-300">
+                            <div className="flex flex-wrap items-start justify-between gap-3">
+                              <div className="space-y-1">
+                                {subtitle && (
+                                  <div className="text-xs font-bold text-zinc-200">
+                                    {subtitle}
+                                  </div>
+                                )}
+                                <div>
+                                  <strong className="text-purple-400">
+                                    Categoria:
+                                  </strong>{' '}
+                                  <span className="text-zinc-100">
+                                    {it.category}
+                                  </span>
                                 </div>
-                                <textarea
-                                  rows={2}
-                                  value={it.description}
-                                  onChange={(e) =>
+                                {isWeapon && it.damageType ? (
+                                  <div>
+                                    <strong className="text-purple-400">
+                                      Tipo:
+                                    </strong>{' '}
+                                    <span className="text-zinc-100">
+                                      {formatDamageType(it.damageType)}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <div>
+                                    <strong className="text-purple-400">
+                                      Tipo:
+                                    </strong>{' '}
+                                    <span className="text-zinc-100">
+                                      {it.type}
+                                    </span>
+                                  </div>
+                                )}
+                                {it.range && (
+                                  <div>
+                                    <strong className="text-purple-400">
+                                      Alcance:
+                                    </strong>{' '}
+                                    <span className="text-zinc-100">
+                                      {it.range}
+                                    </span>
+                                  </div>
+                                )}
+                                {effDef > 0 && (
+                                  <div>
+                                    <strong className="text-purple-400">
+                                      Defesa:
+                                    </strong>{' '}
+                                    <span className="text-zinc-100">
+                                      +{effDef}
+                                    </span>
+                                  </div>
+                                )}
+                                <div>
+                                  <strong className="text-purple-400">
+                                    Espaços:
+                                  </strong>{' '}
+                                  <span className="text-zinc-100">
+                                    {effSpaces}
+                                  </span>
+                                </div>
+                                {it.skillBonusTarget && (
+                                  <div>
+                                    <strong className="text-purple-400">
+                                      Perícia vinculada:
+                                    </strong>{' '}
+                                    <span className="text-zinc-100">
+                                      {localSheet.skills.find(
+                                        (s) => s.id === it.skillBonusTarget
+                                      )?.name ?? it.skillBonusTarget}
+                                      {(it.skillBonusValue ?? 0) > 0
+                                        ? ` (+${it.skillBonusValue} quando equipado)`
+                                        : ' (Kit)'}
+                                    </span>
+                                  </div>
+                                )}
+                                {it.secondarySkillBonusTarget && (
+                                  <div>
+                                    <strong className="text-purple-400">
+                                      2ª Perícia (Função Adicional):
+                                    </strong>{' '}
+                                    <span className="text-zinc-100">
+                                      {localSheet.skills.find(
+                                        (s) =>
+                                          s.id === it.secondarySkillBonusTarget
+                                      )?.name ?? it.secondarySkillBonusTarget}
+                                      {(it.secondarySkillBonusValue ?? 0) > 0
+                                        ? ` (+${it.secondarySkillBonusValue} quando equipado)`
+                                        : ''}
+                                    </span>
+                                  </div>
+                                )}
+                              </div>
+
+                              {it.imageUrl && (
+                                <img
+                                  src={it.imageUrl}
+                                  alt={it.name}
+                                  className="h-20 w-20 shrink-0 rounded-lg border border-zinc-700 object-cover"
+                                />
+                              )}
+                            </div>
+
+                            {mods.length > 0 && (
+                              <div className="space-y-1.5">
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                                  Melhorias
+                                </div>
+                                {mods.map((m) => (
+                                  <div
+                                    key={m.id}
+                                    className={`rounded border border-zinc-800 border-l-2 bg-zinc-900/60 px-2.5 py-2 ${
+                                      m.active === false
+                                        ? 'border-l-zinc-600 opacity-60'
+                                        : 'border-l-purple-500'
+                                    }`}
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="font-bold text-white">
+                                        {m.name}
+                                      </span>
+                                      <span className="text-[10px] text-zinc-400">
+                                        {m.kind === 'maldicao'
+                                          ? `Maldição${m.element ? ` · ${m.element}` : ''}`
+                                          : 'Modificação'}
+                                      </span>
+                                    </div>
+                                    <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-zinc-300">
+                                      {m.description}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {it.description && (
+                              <p className="whitespace-pre-line leading-relaxed text-zinc-200">
+                                {it.description}
+                              </p>
+                            )}
+
+                            {!readOnly && (
+                              <div className="flex items-center justify-between pt-1">
+                                <button
+                                  type="button"
+                                  onClick={() =>
                                     updateSheet((p) => ({
                                       ...p,
-                                      inventory: p.inventory.map((x) =>
-                                        x.id === it.id
-                                          ? {
-                                              ...x,
-                                              description: e.target.value,
-                                            }
-                                          : x
+                                      inventory: p.inventory.filter(
+                                        (x) => x.id !== it.id
                                       ),
                                     }))
                                   }
-                                  placeholder="Descrição, modificações ou maldições..."
-                                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-zinc-200 outline-none"
-                                />
-                                <div className="flex justify-end">
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      updateSheet((p) => ({
-                                        ...p,
-                                        inventory: p.inventory.filter(
-                                          (x) => x.id !== it.id
-                                        ),
-                                      }))
-                                    }
-                                    className="inline-flex items-center gap-1 text-rose-400 hover:underline"
-                                  >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                    Remover item
-                                  </button>
-                                </div>
-                              </>
-                            ) : (
-                              <p>{it.description}</p>
+                                  className="text-xs font-semibold text-rose-400 hover:underline"
+                                >
+                                  Remover
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openItemEditor(it)}
+                                  className="text-xs font-semibold text-emerald-400 hover:underline"
+                                >
+                                  Editar
+                                </button>
+                              </div>
                             )}
                           </div>
                         )}
@@ -2878,6 +3915,750 @@ export function SheetPage({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Modal Editar Item (estilo CRIS) */}
+      {editingItem && (
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) {
+              setEditingItem(null);
+              setShowModCatalog(false);
+            }
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4"
+        >
+          <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#18181c] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
+              <h3 className="text-base font-bold text-white">Editar Item</h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingItem(null);
+                  setShowModCatalog(false);
+                }}
+                className="rounded p-1 text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4 text-xs">
+              {/* Nome + Tipo */}
+              <div className="grid gap-3 sm:grid-cols-12">
+                <div className="sm:col-span-7">
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Nome*
+                  </label>
+                  <input
+                    type="text"
+                    value={editingItem.name}
+                    onChange={(e) =>
+                      setEditingItem({ ...editingItem, name: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div className="sm:col-span-5">
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Tipo de Item
+                  </label>
+                  <select
+                    value={editingItem.type}
+                    onChange={(e) =>
+                      setEditingItem({
+                        ...editingItem,
+                        type: e.target.value as AgentInventoryItem['type'],
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                  >
+                    <option value="Arma">Arma</option>
+                    <option value="Proteção">Proteção</option>
+                    <option value="Munição">Munição</option>
+                    <option value="Geral">Geral</option>
+                    <option value="Item Amaldiçoado">Item Amaldiçoado</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Campos específicos de Arma */}
+              {editingItem.type === 'Arma' && (
+                <>
+                  <div className="grid gap-3 sm:grid-cols-12">
+                    <div className="sm:col-span-4">
+                      <label className="mb-1 block font-bold text-zinc-300">
+                        Proficiência
+                      </label>
+                      <select
+                        value={editingItem.proficiency ?? ''}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            proficiency: e.target.value || undefined,
+                          })
+                        }
+                        className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                      >
+                        <option value="">—</option>
+                        <option value="Simples">Armas Simples</option>
+                        <option value="Tática">Armas Táticas</option>
+                        <option value="Pesada">Armas Pesadas</option>
+                      </select>
+                    </div>
+                    <div className="sm:col-span-8">
+                      <label className="mb-1 block font-bold text-zinc-300">
+                        Empunhadura / Subtipo
+                      </label>
+                      <select
+                        value={editingItem.grip ?? ''}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            grip: e.target.value || undefined,
+                          })
+                        }
+                        className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                      >
+                        <option value="">—</option>
+                        <option value="Corpo a Corpo – Leves">
+                          Corpo a Corpo – Leve
+                        </option>
+                        <option value="Corpo a Corpo – Uma Mão">
+                          Corpo a Corpo – Uma Mão
+                        </option>
+                        <option value="Corpo a Corpo – Duas Mãos">
+                          Corpo a Corpo – Duas Mãos
+                        </option>
+                        <option value="Armas de Arremesso">
+                          Arma de Arremesso
+                        </option>
+                        <option value="Armas de Disparo – Uma Mão">
+                          Arma de Disparo – Uma Mão
+                        </option>
+                        <option value="Armas de Disparo – Duas Mãos">
+                          Arma de Disparo – Duas Mãos
+                        </option>
+                        <option value="Armas de Fogo – Leves">
+                          Arma de Fogo – Leve
+                        </option>
+                        <option value="Armas de Fogo – Uma Mão">
+                          Arma de Fogo – Uma Mão
+                        </option>
+                        <option value="Armas de Fogo – Duas Mãos">
+                          Arma de Fogo – Duas Mãos
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-12">
+                    <div className="sm:col-span-2">
+                      <label className="mb-1 block font-bold text-zinc-300">
+                        Dano*
+                      </label>
+                      <input
+                        type="text"
+                        value={editingItem.damage ?? ''}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            damage: e.target.value,
+                          })
+                        }
+                        placeholder="1d10"
+                        className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="mb-1 block font-bold text-zinc-300">
+                        Dano sec.
+                      </label>
+                      <input
+                        type="text"
+                        value={editingItem.secondaryDamage ?? ''}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            secondaryDamage: e.target.value || undefined,
+                          })
+                        }
+                        placeholder="1d8"
+                        className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label
+                        className="mb-1 block font-bold text-zinc-300"
+                        title="Valor mínimo no d20 para acerto crítico (1 a 20)"
+                      >
+                        Crítico*
+                      </label>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        step={1}
+                        min={1}
+                        max={20}
+                        value={editingItem.critThreshold ?? ''}
+                        onKeyDown={(e) => {
+                          if (['.', ',', 'e', 'E', '+', '-'].includes(e.key)) {
+                            e.preventDefault();
+                          }
+                        }}
+                        onChange={(e) => {
+                          const raw = e.target.value.replace(/\D/g, '');
+                          if (raw === '') {
+                            setEditingItem({
+                              ...editingItem,
+                              critThreshold: undefined,
+                            });
+                            return;
+                          }
+                          const val = Math.min(20, Math.max(1, parseInt(raw, 10)));
+                          const mult = editingItem.critMultiplier ?? 2;
+                          setEditingItem({
+                            ...editingItem,
+                            critThreshold: val,
+                            critical: `${val}/x${mult}`,
+                          });
+                        }}
+                        onBlur={() => {
+                          const val = Math.min(
+                            20,
+                            Math.max(1, Math.trunc(editingItem.critThreshold ?? 20))
+                          );
+                          const mult = editingItem.critMultiplier ?? 2;
+                          setEditingItem({
+                            ...editingItem,
+                            critThreshold: val,
+                            critical: `${val}/x${mult}`,
+                          });
+                        }}
+                        className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-center text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label
+                        className="mb-1 block font-bold text-zinc-300"
+                        title="Multiplicador de dados de dano no crítico (ex: 2 = x2, 3 = x3)"
+                      >
+                        Multiplicador*
+                      </label>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        step={1}
+                        min={2}
+                        max={10}
+                        value={editingItem.critMultiplier ?? ''}
+                        onKeyDown={(e) => {
+                          if (['.', ',', 'e', 'E', '+', '-'].includes(e.key)) {
+                            e.preventDefault();
+                          }
+                        }}
+                        onChange={(e) => {
+                          const raw = e.target.value.replace(/\D/g, '');
+                          if (raw === '') {
+                            setEditingItem({
+                              ...editingItem,
+                              critMultiplier: undefined,
+                            });
+                            return;
+                          }
+                          const mult = Math.min(10, Math.max(1, parseInt(raw, 10)));
+                          const thresh = editingItem.critThreshold ?? 20;
+                          setEditingItem({
+                            ...editingItem,
+                            critMultiplier: mult,
+                            critical: `${thresh}/x${mult}`,
+                          });
+                        }}
+                        onBlur={() => {
+                          const mult = Math.min(
+                            10,
+                            Math.max(2, Math.trunc(editingItem.critMultiplier ?? 2))
+                          );
+                          const thresh = editingItem.critThreshold ?? 20;
+                          setEditingItem({
+                            ...editingItem,
+                            critMultiplier: mult,
+                            critical: `${thresh}/x${mult}`,
+                          });
+                        }}
+                        className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-center text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                    <div className="col-span-2 sm:col-span-4">
+                      <label className="mb-1 block font-bold text-zinc-300">
+                        Tipo de Dano
+                      </label>
+                      <select
+                        value={formatDamageType(editingItem.damageType)}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            damageType: e.target.value || undefined,
+                          })
+                        }
+                        className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                      >
+                        <option value="">—</option>
+                        {DAMAGE_TYPE_OPTIONS.map((dt) => (
+                          <option key={dt} value={dt}>
+                            {dt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* Alcance / Defesa / Categoria / Espaços */}
+              <div className="grid grid-cols-3 gap-3">
+                {editingItem.type === 'Arma' ? (
+                  <div>
+                    <label className="mb-1 block font-bold text-zinc-300">
+                      Alcance
+                    </label>
+                    <select
+                      value={editingItem.range ?? ''}
+                      onChange={(e) =>
+                        setEditingItem({
+                          ...editingItem,
+                          range: e.target.value || undefined,
+                        })
+                      }
+                      className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                    >
+                      <option value="">— (Corpo a Corpo)</option>
+                      <option value="Curto">Curto</option>
+                      <option value="Médio">Médio</option>
+                      <option value="Longo">Longo</option>
+                      <option value="Extremo">Extremo</option>
+                    </select>
+                  </div>
+                ) : editingItem.type === 'Proteção' ? (
+                  <div>
+                    <label className="mb-1 block font-bold text-zinc-300">
+                      Defesa (+X)
+                    </label>
+                    <input
+                      type="number"
+                      value={editingItem.defenseBonus ?? 0}
+                      onChange={(e) =>
+                        setEditingItem({
+                          ...editingItem,
+                          defenseBonus: Number(e.target.value) || 0,
+                        })
+                      }
+                      className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <label className="mb-1 block font-bold text-zinc-300">
+                      Defesa (opcional)
+                    </label>
+                    <input
+                      type="number"
+                      value={editingItem.defenseBonus ?? 0}
+                      onChange={(e) =>
+                        setEditingItem({
+                          ...editingItem,
+                          defenseBonus: Number(e.target.value) || 0,
+                        })
+                      }
+                      className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Categoria
+                  </label>
+                  <select
+                    value={editingItem.category}
+                    onChange={(e) =>
+                      setEditingItem({
+                        ...editingItem,
+                        category: e.target
+                          .value as AgentInventoryItem['category'],
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                  >
+                    {ITEM_CATEGORY_ORDER.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1 block font-bold text-zinc-300">
+                    Espaços*
+                  </label>
+                  <input
+                    type="number"
+                    step="0.5"
+                    value={editingItem.spaces}
+                    onChange={(e) =>
+                      setEditingItem({
+                        ...editingItem,
+                        spaces: Number(e.target.value) || 0,
+                      })
+                    }
+                    title="Aceita frações (0.5) ou negativos (-2 para mochila)"
+                    className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-purple-500"
+                  />
+                </div>
+              </div>
+
+              {/* Perícia Vinculada (Vestimenta, Utensílio, Kit de Perícia, Função Adicional) */}
+              {itemSupportsSkillBonus(editingItem) && (
+                <div className="space-y-2.5 rounded-lg border border-zinc-800 bg-[#141418] p-3">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                    Perícia Vinculada (ativa ao equipar)
+                  </div>
+                  <div className="grid grid-cols-12 items-end gap-2.5">
+                    <div className="col-span-8">
+                      <label className="mb-1 block text-[11px] font-bold text-zinc-400">
+                        Perícia
+                      </label>
+                      <CompactSelect
+                        value={editingItem.skillBonusTarget ?? ''}
+                        onChange={(val) =>
+                          setEditingItem({
+                            ...editingItem,
+                            skillBonusTarget: val || undefined,
+                          })
+                        }
+                        options={[
+                          { value: '', label: 'Nenhuma' },
+                          ...localSheet.skills.map((s) => ({
+                            value: s.id,
+                            label: s.name,
+                          })),
+                        ]}
+                        buttonClassName="w-full justify-between rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white"
+                      />
+                    </div>
+                    <div className="col-span-4">
+                      <label className="mb-1 block text-[11px] font-bold text-zinc-400">
+                        Bônus (+)
+                      </label>
+                      <input
+                        type="number"
+                        step={1}
+                        min={0}
+                        max={20}
+                        value={editingItem.skillBonusValue ?? 0}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            skillBonusValue: Math.max(
+                              0,
+                              Math.trunc(Number(e.target.value) || 0)
+                            ),
+                          })
+                        }
+                        className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-center text-white outline-none focus:border-purple-500"
+                      />
+                    </div>
+                  </div>
+
+                  {(editingItem.appliedMods ?? []).some(
+                    (m) =>
+                      m.active !== false &&
+                      (m.name.toLowerCase().includes('função adicional') ||
+                        m.name.toLowerCase().includes('funcao adicional'))
+                  ) && (
+                    <div className="grid grid-cols-12 items-end gap-2.5 border-t border-zinc-800 pt-2.5">
+                      <div className="col-span-8">
+                        <label className="mb-1 block text-[11px] font-bold text-purple-300">
+                          2ª Perícia (Função Adicional)
+                        </label>
+                        <CompactSelect
+                          value={editingItem.secondarySkillBonusTarget ?? ''}
+                          onChange={(val) =>
+                            setEditingItem({
+                              ...editingItem,
+                              secondarySkillBonusTarget: val || undefined,
+                            })
+                          }
+                          options={[
+                            { value: '', label: 'Nenhuma' },
+                            ...localSheet.skills.map((s) => ({
+                              value: s.id,
+                              label: s.name,
+                            })),
+                          ]}
+                          buttonClassName="w-full justify-between rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white"
+                        />
+                      </div>
+                      <div className="col-span-4">
+                        <label className="mb-1 block text-[11px] font-bold text-purple-300">
+                          Bônus (+)
+                        </label>
+                        <input
+                          type="number"
+                          step={1}
+                          min={0}
+                          max={20}
+                          value={editingItem.secondarySkillBonusValue ?? 2}
+                          onChange={(e) =>
+                            setEditingItem({
+                              ...editingItem,
+                              secondarySkillBonusValue: Math.max(
+                                0,
+                                Math.trunc(Number(e.target.value) || 0)
+                              ),
+                            })
+                          }
+                          className="font-mono-code w-full rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-center text-white outline-none focus:border-purple-500"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Melhorias (Modificações e Maldições) */}
+              <div className="space-y-2.5 border-t border-zinc-800 pt-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-white">
+                    Melhorias
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowModCatalog(true)}
+                    className="rounded bg-purple-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-purple-500"
+                  >
+                    Adicionar
+                  </button>
+                </div>
+
+                {(editingItem.appliedMods ?? []).length === 0 ? (
+                  <p className="rounded-lg border border-dashed border-zinc-700 py-3 text-center text-[11px] text-zinc-500">
+                    Nenhuma modificação ou maldição aplicada a este item.
+                  </p>
+                ) : (
+                  <div className="space-y-2">
+                    {(editingItem.appliedMods ?? []).map((mod) => {
+                      const isActive = mod.active !== false;
+                      return (
+                        <div
+                          key={mod.id}
+                          className={`rounded-lg border border-zinc-800 border-l-2 bg-[#141418] p-3 ${
+                            isActive
+                              ? 'border-l-purple-500'
+                              : 'border-l-zinc-600 opacity-70'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-sm font-bold text-white">
+                                  {mod.name}
+                                </span>
+                                <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
+                                  {mod.kind === 'maldicao'
+                                    ? `Maldição${mod.element ? ` · ${mod.element}` : ''}`
+                                    : 'Modificação'}
+                                </span>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleToggleModActiveOnEditingItem(mod.id)
+                              }
+                              title={
+                                isActive
+                                  ? 'Automação da melhoria ativa (clique para desativar)'
+                                  : 'Automação da melhoria desativada (clique para ativar)'
+                              }
+                              className={`rounded p-1 transition ${
+                                isActive
+                                  ? 'text-purple-400 hover:bg-purple-600/20'
+                                  : 'text-zinc-500 hover:bg-zinc-800'
+                              }`}
+                            >
+                              <Cpu className="h-4 w-4" />
+                            </button>
+                          </div>
+
+                          <p className="mt-1.5 whitespace-pre-line text-[11px] leading-relaxed text-zinc-300">
+                            {mod.description}
+                          </p>
+
+                          <div className="mt-2 flex justify-end">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleRemoveModFromEditingItem(mod.id)
+                              }
+                              className="rounded bg-rose-600/20 px-2.5 py-1 text-[11px] font-bold text-rose-300 hover:bg-rose-600/35"
+                            >
+                              Remover
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Imagem do Item */}
+              <div className="space-y-2 border-t border-zinc-800 pt-3">
+                <label className="block font-bold text-zinc-300">Imagem</label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="flex h-20 w-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-zinc-900 transition hover:border-purple-500">
+                    {editingItem.imageUrl ? (
+                      <img
+                        src={editingItem.imageUrl}
+                        alt={editingItem.name}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <ImagePlus className="h-6 w-6 text-zinc-500" />
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        try {
+                          const dataUrl = await compressImageToDataUrl(file);
+                          setEditingItem((prev) =>
+                            prev ? { ...prev, imageUrl: dataUrl } : prev
+                          );
+                        } catch {
+                          // ignora erro de leitura
+                        }
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <input
+                      type="url"
+                      value={
+                        editingItem.imageUrl?.startsWith('data:')
+                          ? ''
+                          : (editingItem.imageUrl ?? '')
+                      }
+                      onChange={(e) =>
+                        setEditingItem({
+                          ...editingItem,
+                          imageUrl: e.target.value || undefined,
+                        })
+                      }
+                      placeholder="Clique no quadro para subir ou cole uma URL (https://...)"
+                      className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-white outline-none focus:border-purple-500"
+                    />
+                    {editingItem.imageUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEditingItem({ ...editingItem, imageUrl: undefined })
+                        }
+                        className="text-[11px] font-semibold text-rose-400 hover:underline"
+                      >
+                        Remover imagem
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Descrição */}
+              <div>
+                <label className="mb-1 block font-bold text-zinc-300">
+                  Descrição
+                </label>
+                <textarea
+                  rows={4}
+                  value={editingItem.description}
+                  onChange={(e) =>
+                    setEditingItem({
+                      ...editingItem,
+                      description: e.target.value,
+                    })
+                  }
+                  placeholder="Descrição detalhada do item..."
+                  className="w-full resize-y rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-200 outline-none focus:border-purple-500"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 border-t border-zinc-800 px-5 py-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingItem(null);
+                  setShowModCatalog(false);
+                }}
+                className="rounded px-4 py-2 text-xs font-bold text-zinc-300 hover:text-white"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={!editingItem.name.trim()}
+                onClick={() => {
+                  const thresh =
+                    editingItem.type === 'Arma'
+                      ? Math.min(20, Math.max(1, Math.trunc(editingItem.critThreshold ?? 20)))
+                      : editingItem.critThreshold;
+                  const mult =
+                    editingItem.type === 'Arma'
+                      ? Math.min(10, Math.max(2, Math.trunc(editingItem.critMultiplier ?? 2)))
+                      : editingItem.critMultiplier;
+                  const saved: AgentInventoryItem = {
+                    ...editingItem,
+                    name: editingItem.name.trim(),
+                    critThreshold: thresh,
+                    critMultiplier: mult,
+                    critical:
+                      editingItem.type === 'Arma' && thresh && mult
+                        ? `${thresh}/x${mult}`
+                        : editingItem.critical,
+                  };
+                  updateSheet((p) => ({
+                    ...p,
+                    inventory: p.inventory.map((it) =>
+                      it.id === saved.id ? saved : it
+                    ),
+                  }));
+                  setEditingItem(null);
+                  setShowModCatalog(false);
+                }}
+                className="rounded bg-purple-600 px-5 py-2 text-xs font-bold text-white hover:bg-purple-500 disabled:opacity-50"
+              >
+                Salvar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Melhorias para Itens (Modificações e Maldições) */}
+      {editingItem && showModCatalog && (
+        <ItemModificationsModal
+          itemType={editingItem.type}
+          itemGrip={editingItem.grip}
+          itemName={editingItem.name}
+          onClose={() => setShowModCatalog(false)}
+          onAddMod={handleAddModToEditingItem}
+        />
       )}
 
       {/* Modal Configurações da Ficha */}
