@@ -78,6 +78,40 @@ import {
 } from './CatalogModals';
 
 type RightTab = 'combate' | 'habilidades' | 'rituais' | 'inventario' | 'descricao';
+type MobileTab =
+  | 'informacoes'
+  | 'atributos'
+  | 'pericias'
+  | 'combate'
+  | 'inventario'
+  | 'habilidades'
+  | 'rituais';
+
+const MOBILE_TABS: Array<{ id: MobileTab; label: string }> = [
+  { id: 'informacoes', label: 'Informações' },
+  { id: 'atributos', label: 'Atributos' },
+  { id: 'pericias', label: 'Perícias' },
+  { id: 'combate', label: 'Combate' },
+  { id: 'inventario', label: 'Inventário' },
+  { id: 'habilidades', label: 'Habilidades' },
+  { id: 'rituais', label: 'Rituais' },
+];
+
+const DESCRIPTION_SECTIONS = [
+  ['notes', 'Anotações', 'Anotações pessoais do agente...'],
+  ['appearance', 'Aparência', 'Nome, gênero, idade, descrição física...'],
+  ['personality', 'Personalidade', 'Traços marcantes, opiniões, ideais...'],
+  [
+    'history',
+    'Histórico',
+    'Infância, relação com a família, contato com o Paranormal...',
+  ],
+  [
+    'objective',
+    'Objetivo',
+    'Por que ele faz parte da Ordem? Por que luta contra o Outro Lado?',
+  ],
+] as const;
 
 interface SheetPageProps {
   sheet: AgentSheet;
@@ -690,6 +724,10 @@ export function SheetPage({
 }: SheetPageProps) {
   const [localSheet, setLocalSheet] = useState<AgentSheet>(sheet);
   const [activeTab, setActiveTab] = useState<RightTab>('combate');
+  const [mobileTab, setMobileTab] = useState<MobileTab>('informacoes');
+  const [ritualLimitsOpen, setRitualLimitsOpen] = useState(false);
+  const [inventoryLimitsOpen, setInventoryLimitsOpen] = useState(false);
+  const [openDescFields, setOpenDescFields] = useState<Record<string, boolean>>({});
   const [rollToast, setRollToast] = useState<RollToastEntry | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [editingAbility, setEditingAbility] = useState<AgentAbility | null>(null);
@@ -1548,27 +1586,27 @@ export function SheetPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#111114] pb-16 text-zinc-100">
-      {/* Cabeçalho Dossiê (inspirado em ref 2: formulário tabelado + foto 3x4 em destaque à direita) */}
+    <div className="min-h-screen overflow-x-hidden bg-[#111114] pb-16 text-zinc-100">
+      {/* Cabeçalho Dossiê (Desktop: completo no topo; Mobile: barra de ações + guias de fichamento + conteúdo da aba Informações) */}
       <header className="border-b-2 border-zinc-800 bg-[#141418]">
-        <div className="mx-auto max-w-[1440px] px-4 py-3.5 sm:px-6">
-          {/* Barra superior de ações */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="mx-auto max-w-[1440px] px-3 py-3 sm:px-6 sm:py-3.5">
+          {/* Barra superior de ações (1 linha no mobile: Voltar à esquerda, Compartilhar + Configurações só ícone à direita) */}
+          <div className="mb-3 flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:border-purple-500 hover:text-white"
+              className="inline-flex min-w-0 items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-bold text-zinc-300 hover:border-purple-500 hover:text-white sm:px-3"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Voltar aos Agentes</span>
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Voltar aos Agentes</span>
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={handleCopyShareLink}
                 title="Copiar link de visualização da ficha"
-                className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:border-purple-500"
+                className="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 p-2 text-xs font-semibold text-zinc-200 hover:border-purple-500 sm:px-2.5 sm:py-1.5"
               >
                 {copiedLink ? (
                   <Check className="h-4 w-4 text-emerald-400" />
@@ -1584,19 +1622,57 @@ export function SheetPage({
                   type="button"
                   onClick={() => setShowSettingsModal(true)}
                   title="Configurações da ficha"
-                  className="inline-flex items-center gap-1.5 rounded border border-purple-500/70 bg-purple-600/10 px-3 py-1.5 text-xs font-semibold text-zinc-100 hover:bg-purple-600/20"
+                  className="inline-flex items-center gap-1.5 rounded border border-purple-500/70 bg-purple-600/10 p-2 text-xs font-semibold text-zinc-100 hover:bg-purple-600/20 sm:px-3 sm:py-1.5"
                 >
                   <Settings className="h-4 w-4 text-purple-400" />
-                  <span>Configurações</span>
+                  <span className="hidden sm:inline">Configurações</span>
                 </button>
               )}
             </div>
           </div>
 
-          {/* Bloco Principal estilo Documento Oficial (Ref 2) */}
-          <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-stretch">
+          {/* Navbar Mobile estilo Guia de Fichamento de Arquivo (único scroll horizontal) */}
+          <nav
+            aria-label="Guias da ficha"
+            className="-mx-3 mb-3 flex items-end gap-1 overflow-x-auto border-b-2 border-zinc-700 px-3 pt-1 lg:hidden"
+          >
+            {MOBILE_TABS.map((tab) => {
+              const isActive = mobileTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setMobileTab(tab.id);
+                    if (
+                      tab.id === 'combate' ||
+                      tab.id === 'inventario' ||
+                      tab.id === 'habilidades' ||
+                      tab.id === 'rituais'
+                    ) {
+                      setActiveTab(tab.id);
+                    }
+                  }}
+                  className={`dossier-folder-tab font-typewriter shrink-0 whitespace-nowrap rounded-t border-x border-t-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition ${
+                    isActive
+                      ? 'dossier-folder-tab-active -mb-[2px] border-x-zinc-600 border-t-purple-500 bg-[#18181c] pb-2 text-white'
+                      : 'border-x-zinc-800 border-t-zinc-800 bg-zinc-900/70 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Bloco Principal estilo Documento Oficial (Ref 2) — Desktop sempre visível; Mobile visível na guia Informações */}
+          <div
+            className={`${
+              mobileTab === 'informacoes' ? 'flex' : 'hidden lg:flex'
+            } flex-col-reverse gap-4 sm:flex-row sm:items-stretch`}
+          >
             {/* Formulário Tabelado à esquerda */}
-            <div className="flex flex-1 flex-col justify-between gap-2">
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
               {/* Linha título do documento */}
               <div className="flex flex-wrap items-center justify-between gap-2 border border-zinc-700 bg-[#18181c] px-3 py-1.5">
                 <span className="font-typewriter text-xs font-bold uppercase tracking-[0.14em] text-white">
@@ -1611,8 +1687,8 @@ export function SheetPage({
 
               {/* Tabela Nome + Jogador */}
               <div className="grid border border-zinc-700 bg-[#18181c] sm:grid-cols-2">
-                <div className="flex items-stretch border-b border-zinc-700 sm:border-b-0 sm:border-r">
-                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                <div className="flex min-w-0 items-stretch border-b border-zinc-700 sm:border-b-0 sm:border-r">
+                  <span className="flex w-20 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300 sm:w-24 sm:px-2.5">
                     Nome:
                   </span>
                   <input
@@ -1622,11 +1698,11 @@ export function SheetPage({
                     onChange={(e) =>
                       updateSheet((p) => ({ ...p, name: e.target.value }))
                     }
-                    className="w-full bg-transparent px-3 py-1.5 text-base font-bold text-white outline-none"
+                    className="min-w-0 w-full bg-transparent px-2.5 py-1.5 text-base font-bold text-white outline-none sm:px-3"
                   />
                 </div>
-                <div className="flex items-stretch">
-                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                <div className="flex min-w-0 items-stretch">
+                  <span className="flex w-20 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300 sm:w-24 sm:px-2.5">
                     Jogador:
                   </span>
                   <input
@@ -1636,15 +1712,15 @@ export function SheetPage({
                     onChange={(e) =>
                       updateSheet((p) => ({ ...p, playerName: e.target.value }))
                     }
-                    className="w-full bg-transparent px-3 py-1.5 text-sm text-zinc-200 outline-none"
+                    className="min-w-0 w-full bg-transparent px-2.5 py-1.5 text-sm text-zinc-200 outline-none sm:px-3"
                   />
                 </div>
               </div>
 
               {/* Tabela Origem + Classe / Trilha */}
               <div className="grid border border-zinc-700 bg-[#18181c] sm:grid-cols-2">
-                <div className="flex items-stretch border-b border-zinc-700 sm:border-b-0 sm:border-r">
-                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                <div className="flex min-w-0 items-stretch border-b border-zinc-700 sm:border-b-0 sm:border-r">
+                  <span className="flex w-20 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300 sm:w-24 sm:px-2.5">
                     Origem:
                   </span>
                   <select
@@ -1658,7 +1734,7 @@ export function SheetPage({
                         })
                       )
                     }
-                    className="w-full bg-transparent px-2.5 py-1.5 text-xs font-semibold text-zinc-200 outline-none"
+                    className="min-w-0 w-full truncate bg-transparent px-2 py-1.5 text-xs font-semibold text-zinc-200 outline-none sm:px-2.5"
                   >
                     <option value="" className="bg-[#18181c]">Sem origem</option>
                     {ORIGENS.map((o) => (
@@ -1669,12 +1745,12 @@ export function SheetPage({
                   </select>
                 </div>
 
-                <div className="flex items-stretch">
-                  <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+                <div className="flex min-w-0 items-stretch">
+                  <span className="flex w-20 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300 sm:w-24 sm:px-2.5">
                     Classe:
                   </span>
-                  <div className="grid flex-1 grid-cols-2">
-                    <div className="flex items-center border-r border-zinc-700">
+                  <div className="grid min-w-0 flex-1 grid-cols-2">
+                    <div className="flex min-w-0 items-center border-r border-zinc-700">
                       <select
                         disabled={readOnly}
                         value={localSheet.className}
@@ -1695,7 +1771,7 @@ export function SheetPage({
                             });
                           })
                         }
-                        className="w-full bg-transparent px-2.5 py-1.5 text-xs font-bold text-white outline-none"
+                        className="min-w-0 w-full truncate bg-transparent px-2 py-1.5 text-xs font-bold text-white outline-none sm:px-2.5"
                       >
                         {CLASSES.map((c) => (
                           <option key={c.name} value={c.name} className="bg-[#18181c]">
@@ -1764,13 +1840,83 @@ export function SheetPage({
               )}
             </button>
           </div>
+
+          {/* Mobile: Descrição recolhível integrada logo abaixo das Informações */}
+          <div
+            className={`${
+              mobileTab === 'informacoes' ? 'block lg:hidden' : 'hidden'
+            } mt-4 space-y-2 border-t border-zinc-800 pt-3`}
+          >
+            <div className="font-typewriter text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
+              Dossiê &amp; Descrição
+            </div>
+            {DESCRIPTION_SECTIONS.map(([field, title, placeholder]) => {
+              const isOpen = Boolean(openDescFields[field]);
+              const hasContent = Boolean(localSheet.description[field]?.trim());
+              return (
+                <div
+                  key={field}
+                  className="rounded-lg border border-zinc-800 bg-[#18181c]"
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenDescFields((prev) => ({
+                        ...prev,
+                        [field]: !prev[field],
+                      }))
+                    }
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left"
+                  >
+                    <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4 text-purple-400" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 text-purple-400" />
+                      )}
+                      {title}
+                    </span>
+                    {!isOpen && hasContent && (
+                      <span className="max-w-[160px] truncate text-[10px] text-zinc-500">
+                        {localSheet.description[field]}
+                      </span>
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-zinc-800 p-2.5">
+                      <textarea
+                        rows={4}
+                        readOnly={readOnly}
+                        value={localSheet.description[field]}
+                        onChange={(e) =>
+                          updateSheet((p) => ({
+                            ...p,
+                            description: {
+                              ...p.description,
+                              [field]: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder={placeholder}
+                        className="w-full resize-y rounded border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-xs text-zinc-200 placeholder-zinc-600 outline-none focus:border-purple-500"
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </header>
 
-      {/* Corpo Principal em 3 Colunas (fiel ao CRIS) */}
-      <main className="mx-auto grid max-w-[1440px] gap-6 px-4 pt-5 sm:px-6 lg:grid-cols-12">
+      {/* Corpo Principal em 3 Colunas no Desktop (lg:grid-cols-12) | Guias Individuais no Mobile */}
+      <main className="mx-auto grid max-w-[1440px] gap-6 px-3 pt-4 sm:px-6 lg:grid-cols-12 lg:pt-5">
         {/* ================= COLUNA 1: ATRIBUTOS, BARRAS E DEFESA ================= */}
-        <section className="space-y-4 lg:col-span-3">
+        <section
+          className={`${
+            mobileTab === 'atributos' ? 'block' : 'hidden lg:block'
+          } min-w-0 space-y-4 lg:col-span-3`}
+        >
           <AttributePentagram
             attributes={localSheet.attributes}
             readOnly={readOnly}
@@ -2183,7 +2329,11 @@ export function SheetPage({
         </section>
 
         {/* ================= COLUNA 2: PERÍCIAS ================= */}
-        <section className="rounded-xl border border-zinc-800/80 bg-[#151519] p-3.5 lg:col-span-4">
+        <section
+          className={`${
+            mobileTab === 'pericias' ? 'block' : 'hidden lg:block'
+          } min-w-0 rounded-xl border border-zinc-800/80 bg-[#151519] p-3 sm:p-3.5 lg:col-span-4`}
+        >
           <div className="mb-2 text-center text-xs font-extrabold uppercase tracking-[0.18em] text-zinc-200">
             Perícias
           </div>
@@ -2336,9 +2486,17 @@ export function SheetPage({
         </section>
 
         {/* ================= COLUNA 3: ABAS (COMBATE / HABILIDADES / RITUAIS / INVENTÁRIO / DESCRIÇÃO) ================= */}
-        <section className="flex flex-col space-y-4 lg:col-span-5">
-          {/* Barra de Abas */}
-          <div className="flex flex-wrap gap-1 border-b border-zinc-800 pb-2">
+        <section
+          className={`${
+            ['combate', 'inventario', 'habilidades', 'rituais'].includes(
+              mobileTab
+            )
+              ? 'flex'
+              : 'hidden lg:flex'
+          } min-w-0 flex-col space-y-4 lg:col-span-5`}
+        >
+          {/* Barra de Abas (Desktop apenas — no mobile usa a navbar de fichamento no topo) */}
+          <div className="hidden flex-wrap gap-1 border-b border-zinc-800 pb-2 lg:flex">
             {(
               [
                 ['combate', 'COMBATE'],
@@ -3973,108 +4131,145 @@ export function SheetPage({
                 )}
               </div>
 
-              {/* Bloco de Capacidade de Rituais (estilo Inventário) */}
-              <div className="space-y-2.5 rounded-lg border border-zinc-800 bg-[#1a1a1f] p-3.5 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                      DT de Rituais
+              {/* Bloco de Capacidade de Rituais (recolhível) */}
+              <div className="rounded-lg border border-zinc-800 bg-[#1a1a1f] text-xs">
+                <button
+                  type="button"
+                  onClick={() => setRitualLimitsOpen((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    {ritualLimitsOpen ? (
+                      <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                    )}
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-200">
+                      DT &amp; Limites de Rituais
                     </span>
-                    <div className="font-mono-code rounded border border-zinc-600 bg-zinc-900 px-3 py-1 text-sm font-extrabold text-white">
-                      {ritualDT}
-                    </div>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                      Círculo Máx.
+                  <div className="flex shrink-0 items-center gap-2 font-mono-code text-[11px] font-bold">
+                    <span className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-zinc-200">
+                      DT {ritualDT}
                     </span>
-                    <div className="font-mono-code rounded border border-zinc-600 bg-zinc-900 px-3 py-1 text-sm font-extrabold text-white">
-                      {ritualCapacity.maxCircle > 0
-                        ? `${ritualCapacity.maxCircle}º`
-                        : '—'}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                      Capacidade
-                    </span>
-                    <div
-                      className={`font-mono-code rounded border px-3 py-1 text-sm font-extrabold ${
+                    <span
+                      className={`rounded border px-2 py-0.5 ${
                         ritualCapacity.knownCount > ritualCapacity.knownLimit
                           ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
-                          : 'border-zinc-600 bg-zinc-900 text-white'
+                          : 'border-zinc-700 bg-zinc-900 text-zinc-200'
                       }`}
                     >
-                      {ritualCapacity.knownCount} / {ritualCapacity.knownLimit}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-[142px_repeat(4,minmax(0,1fr))] items-center gap-2">
-                  <span className="whitespace-nowrap text-[10px] font-bold uppercase text-zinc-400">
-                    Limite Máx. (1º–4º)
-                  </span>
-                  {ritualCapacity.maxByCircle.map((lim, i) => (
-                    <div
-                      key={i}
-                      className="font-mono-code rounded border border-zinc-700 bg-zinc-900 py-1 text-center text-xs font-bold text-zinc-300"
-                      title={`Máximo possível de rituais de ${i + 1}º círculo`}
-                    >
-                      {lim}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-[142px_repeat(4,minmax(0,1fr))] items-center gap-2">
-                  <span className="whitespace-nowrap text-[10px] font-bold uppercase text-zinc-400">
-                    Conhecidos (1º–4º)
-                  </span>
-                  {ritualCapacity.knownByCircle.map((cnt, i) => {
-                    const over = ritualCapacity.circleExceeded[i];
-                    return (
-                      <div
-                        key={i}
-                        className={`font-mono-code rounded border py-1 text-center text-xs font-bold ${
-                          over
-                            ? 'border-rose-500/60 bg-rose-500/15 text-rose-400'
-                            : 'border-zinc-700 bg-zinc-900 text-white'
-                        }`}
-                        title={
-                          over
-                            ? `Excedeu o limite de rituais de ${i + 1}º círculo (máx. ${ritualCapacity.maxByCircle[i]})`
-                            : `${cnt} ritual(is) de ${i + 1}º círculo`
-                        }
-                      >
-                        {cnt}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {ritualCapacity.hasGrimoire && (
-                  <div className="flex items-center justify-between gap-2 border-t border-zinc-800 pt-2">
-                    <span className="text-[10px] font-bold uppercase text-purple-300">
-                      Grimório Ritualístico (Graduado)
+                      {ritualCapacity.knownCount}/{ritualCapacity.knownLimit}
                     </span>
-                    <div
-                      className={`font-mono-code rounded border px-3 py-0.5 text-xs font-extrabold ${
-                        ritualCapacity.grimoireCount >
-                        ritualCapacity.grimoireLimit
-                          ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
-                          : 'border-purple-500/50 bg-purple-600/15 text-purple-300'
-                      }`}
-                    >
-                      {ritualCapacity.grimoireCount} /{' '}
-                      {ritualCapacity.grimoireLimit}
-                    </div>
                   </div>
-                )}
+                </button>
 
-                {ritualCapacity.breakdown.length > 0 && (
-                  <div className="text-[10px] text-zinc-400">
-                    {ritualCapacity.breakdown.join(' • ')}
+                {ritualLimitsOpen && (
+                  <div className="space-y-2.5 border-t border-zinc-800 p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                          DT de Rituais
+                        </span>
+                        <div className="font-mono-code rounded border border-zinc-600 bg-zinc-900 px-2.5 py-1 text-sm font-extrabold text-white">
+                          {ritualDT}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                          Círculo Máx.
+                        </span>
+                        <div className="font-mono-code rounded border border-zinc-600 bg-zinc-900 px-2.5 py-1 text-sm font-extrabold text-white">
+                          {ritualCapacity.maxCircle > 0
+                            ? `${ritualCapacity.maxCircle}º`
+                            : '—'}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                          Capacidade
+                        </span>
+                        <div
+                          className={`font-mono-code rounded border px-2.5 py-1 text-sm font-extrabold ${
+                            ritualCapacity.knownCount >
+                            ritualCapacity.knownLimit
+                              ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                              : 'border-zinc-600 bg-zinc-900 text-white'
+                          }`}
+                        >
+                          {ritualCapacity.knownCount} /{' '}
+                          {ritualCapacity.knownLimit}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-[112px_repeat(4,minmax(0,1fr))] items-center gap-1.5 sm:grid-cols-[142px_repeat(4,minmax(0,1fr))] sm:gap-2">
+                      <span className="whitespace-nowrap text-[10px] font-bold uppercase text-zinc-400">
+                        Limite Máx. (1º–4º)
+                      </span>
+                      {ritualCapacity.maxByCircle.map((lim, i) => (
+                        <div
+                          key={i}
+                          className="font-mono-code rounded border border-zinc-700 bg-zinc-900 py-1 text-center text-xs font-bold text-zinc-300"
+                          title={`Máximo possível de rituais de ${i + 1}º círculo`}
+                        >
+                          {lim}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-[112px_repeat(4,minmax(0,1fr))] items-center gap-1.5 sm:grid-cols-[142px_repeat(4,minmax(0,1fr))] sm:gap-2">
+                      <span className="whitespace-nowrap text-[10px] font-bold uppercase text-zinc-400">
+                        Conhecidos (1º–4º)
+                      </span>
+                      {ritualCapacity.knownByCircle.map((cnt, i) => {
+                        const over = ritualCapacity.circleExceeded[i];
+                        return (
+                          <div
+                            key={i}
+                            className={`font-mono-code rounded border py-1 text-center text-xs font-bold ${
+                              over
+                                ? 'border-rose-500/60 bg-rose-500/15 text-rose-400'
+                                : 'border-zinc-700 bg-zinc-900 text-white'
+                            }`}
+                            title={
+                              over
+                                ? `Excedeu o limite de rituais de ${i + 1}º círculo (máx. ${ritualCapacity.maxByCircle[i]})`
+                                : `${cnt} ritual(is) de ${i + 1}º círculo`
+                            }
+                          >
+                            {cnt}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {ritualCapacity.hasGrimoire && (
+                      <div className="flex items-center justify-between gap-2 border-t border-zinc-800 pt-2">
+                        <span className="text-[10px] font-bold uppercase text-purple-300">
+                          Grimório Ritualístico (Graduado)
+                        </span>
+                        <div
+                          className={`font-mono-code rounded border px-3 py-0.5 text-xs font-extrabold ${
+                            ritualCapacity.grimoireCount >
+                            ritualCapacity.grimoireLimit
+                              ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                              : 'border-purple-500/50 bg-purple-600/15 text-purple-300'
+                          }`}
+                        >
+                          {ritualCapacity.grimoireCount} /{' '}
+                          {ritualCapacity.grimoireLimit}
+                        </div>
+                      </div>
+                    )}
+
+                    {ritualCapacity.breakdown.length > 0 && (
+                      <div className="text-[10px] text-zinc-400">
+                        {ritualCapacity.breakdown.join(' • ')}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -4434,129 +4629,164 @@ export function SheetPage({
                 )}
               </div>
 
-              {/* Prestígio / Patente / Limites / Carga */}
-              <div className="space-y-2.5 rounded-xl border border-zinc-800 bg-[#17171c] p-3 text-xs">
-                <div className="grid grid-cols-12 items-center gap-2">
-                  <span className="col-span-4 text-[10px] font-bold uppercase text-zinc-400">
-                    Pontos de Prestígio
-                  </span>
-                  <input
-                    type="number"
-                    readOnly={readOnly}
-                    value={localSheet.prestigePoints}
-                    onChange={(e) =>
-                      updateSheet((p) => ({
-                        ...p,
-                        prestigePoints: Number(e.target.value) || 0,
-                      }))
-                    }
-                    className="font-mono-code col-span-2 rounded border border-zinc-600 bg-zinc-900 py-1 text-center font-bold text-white outline-none"
-                  />
-                  <span className="col-span-2 text-right text-[10px] font-bold uppercase text-zinc-400">
-                    Patente
-                  </span>
-                  <select
-                    disabled={readOnly}
-                    value={localSheet.rank}
-                    onChange={(e) => {
-                      const nextRank = e.target.value as AgentRank;
-                      const preset = RANK_PRESETS[nextRank];
-                      updateSheet((p) => ({
-                        ...p,
-                        rank: nextRank,
-                        creditLimit: preset.credit,
-                        itemLimits: preset.limits,
-                      }));
-                    }}
-                    className="col-span-4 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 font-bold text-white outline-none"
-                  >
-                    {(Object.keys(RANK_PRESETS) as AgentRank[]).map((rk) => (
-                      <option key={rk} value={rk}>
-                        {rk}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              {/* Prestígio / Patente / Limites / Carga (recolhível) */}
+              <div className="rounded-xl border border-zinc-800 bg-[#17171c] text-xs">
+                <button
+                  type="button"
+                  onClick={() => setInventoryLimitsOpen((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    {inventoryLimitsOpen ? (
+                      <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
+                    )}
+                    <span className="truncate text-[11px] font-bold uppercase tracking-wider text-zinc-200">
+                      Patente, Limites &amp; Carga
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2 font-mono-code text-[11px] font-bold">
+                    <span className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-zinc-300">
+                      {localSheet.rank}
+                    </span>
+                    <span
+                      className={`rounded border px-2 py-0.5 ${
+                        currentLoad > maxLoad
+                          ? 'border-rose-500 bg-rose-950/60 text-rose-300'
+                          : 'border-zinc-700 bg-zinc-900 text-zinc-200'
+                      }`}
+                    >
+                      {currentLoad}/{maxLoad}
+                    </span>
+                  </div>
+                </button>
 
-                <div className="grid grid-cols-12 items-center gap-1.5 text-center">
-                  <span className="col-span-4 text-left text-[10px] font-bold uppercase text-zinc-400">
-                    Limite (I / II / III / IV)
-                  </span>
-                  {localSheet.itemLimits.map((lim, idx) => (
-                    <input
-                      key={idx}
-                      type="number"
-                      readOnly={readOnly}
-                      value={lim}
-                      onChange={(e) => {
-                        const next: [number, number, number, number] = [
-                          ...localSheet.itemLimits,
-                        ];
-                        next[idx] = Math.max(0, Number(e.target.value) || 0);
-                        updateSheet((p) => ({ ...p, itemLimits: next }));
-                      }}
-                      className="font-mono-code col-span-2 rounded border border-zinc-600 bg-zinc-900 py-1 text-center font-bold text-white outline-none"
-                    />
-                  ))}
-                </div>
+                {inventoryLimitsOpen && (
+                  <div className="space-y-2.5 border-t border-zinc-800 p-3">
+                    <div className="grid grid-cols-12 items-center gap-2">
+                      <span className="col-span-4 text-[10px] font-bold uppercase text-zinc-400">
+                        Prestígio
+                      </span>
+                      <input
+                        type="number"
+                        readOnly={readOnly}
+                        value={localSheet.prestigePoints}
+                        onChange={(e) =>
+                          updateSheet((p) => ({
+                            ...p,
+                            prestigePoints: Number(e.target.value) || 0,
+                          }))
+                        }
+                        className="font-mono-code col-span-2 rounded border border-zinc-600 bg-zinc-900 py-1 text-center font-bold text-white outline-none"
+                      />
+                      <span className="col-span-2 text-right text-[10px] font-bold uppercase text-zinc-400">
+                        Patente
+                      </span>
+                      <select
+                        disabled={readOnly}
+                        value={localSheet.rank}
+                        onChange={(e) => {
+                          const nextRank = e.target.value as AgentRank;
+                          const preset = RANK_PRESETS[nextRank];
+                          updateSheet((p) => ({
+                            ...p,
+                            rank: nextRank,
+                            creditLimit: preset.credit,
+                            itemLimits: preset.limits,
+                          }));
+                        }}
+                        className="col-span-4 rounded border border-zinc-600 bg-zinc-900 px-1.5 py-1 font-bold text-white outline-none"
+                      >
+                        {(Object.keys(RANK_PRESETS) as AgentRank[]).map((rk) => (
+                          <option key={rk} value={rk}>
+                            {rk}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                <div className="grid grid-cols-12 items-center gap-1.5 text-center">
-                  <span className="col-span-4 text-left text-[10px] font-bold uppercase text-zinc-400">
-                    No Inventário
-                  </span>
-                  {categoryCounts.map((cnt, idx) => {
-                    const over = cnt > localSheet.itemLimits[idx];
-                    return (
+                    <div className="grid grid-cols-12 items-center gap-1.5 text-center">
+                      <span className="col-span-4 text-left text-[10px] font-bold uppercase text-zinc-400">
+                        Limite (I–IV)
+                      </span>
+                      {localSheet.itemLimits.map((lim, idx) => (
+                        <input
+                          key={idx}
+                          type="number"
+                          readOnly={readOnly}
+                          value={lim}
+                          onChange={(e) => {
+                            const next: [number, number, number, number] = [
+                              ...localSheet.itemLimits,
+                            ];
+                            next[idx] = Math.max(0, Number(e.target.value) || 0);
+                            updateSheet((p) => ({ ...p, itemLimits: next }));
+                          }}
+                          className="font-mono-code col-span-2 rounded border border-zinc-600 bg-zinc-900 py-1 text-center font-bold text-white outline-none"
+                        />
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-12 items-center gap-1.5 text-center">
+                      <span className="col-span-4 text-left text-[10px] font-bold uppercase text-zinc-400">
+                        No Inventário
+                      </span>
+                      {categoryCounts.map((cnt, idx) => {
+                        const over = cnt > localSheet.itemLimits[idx];
+                        return (
+                          <div
+                            key={idx}
+                            className={`font-mono-code col-span-2 rounded border py-1 font-bold ${
+                              over
+                                ? 'border-rose-500 bg-rose-950/50 text-rose-300'
+                                : 'border-zinc-700 bg-zinc-900/70 text-zinc-200'
+                            }`}
+                          >
+                            {cnt}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="grid grid-cols-12 items-center gap-2 pt-1">
+                      <span className="col-span-3 text-[10px] font-bold uppercase text-zinc-400">
+                        Crédito
+                      </span>
+                      <select
+                        disabled={readOnly}
+                        value={localSheet.creditLimit}
+                        onChange={(e) =>
+                          updateSheet((p) => ({
+                            ...p,
+                            creditLimit: e.target.value as CreditLimit,
+                          }))
+                        }
+                        className="col-span-3 rounded border border-zinc-600 bg-zinc-900 px-1.5 py-1 font-bold text-white outline-none"
+                      >
+                        {(
+                          ['Baixo', 'Médio', 'Alto', 'Ilimitado'] as CreditLimit[]
+                        ).map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="col-span-3 text-right text-[10px] font-bold uppercase text-zinc-400">
+                        Carga Máx.
+                      </span>
                       <div
-                        key={idx}
-                        className={`font-mono-code col-span-2 rounded border py-1 font-bold ${
-                          over
-                            ? 'border-rose-500 bg-rose-950/50 text-rose-300'
-                            : 'border-zinc-700 bg-zinc-900/70 text-zinc-200'
+                        className={`font-mono-code col-span-3 rounded border py-1 text-center font-bold ${
+                          currentLoad > maxLoad
+                            ? 'border-rose-500 bg-rose-950/60 text-rose-300'
+                            : 'border-zinc-600 bg-zinc-900 text-white'
                         }`}
                       >
-                        {cnt}
+                        {currentLoad} / {maxLoad}
                       </div>
-                    );
-                  })}
-                </div>
-
-                <div className="grid grid-cols-12 items-center gap-2 pt-1">
-                  <span className="col-span-3 text-[10px] font-bold uppercase text-zinc-400">
-                    Crédito
-                  </span>
-                  <select
-                    disabled={readOnly}
-                    value={localSheet.creditLimit}
-                    onChange={(e) =>
-                      updateSheet((p) => ({
-                        ...p,
-                        creditLimit: e.target.value as CreditLimit,
-                      }))
-                    }
-                    className="col-span-3 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 font-bold text-white outline-none"
-                  >
-                    {(['Baixo', 'Médio', 'Alto', 'Ilimitado'] as CreditLimit[]).map(
-                      (c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      )
-                    )}
-                  </select>
-                  <span className="col-span-3 text-right text-[10px] font-bold uppercase text-zinc-400">
-                    Carga Máx.
-                  </span>
-                  <div
-                    className={`font-mono-code col-span-3 rounded border py-1 text-center font-bold ${
-                      currentLoad > maxLoad
-                        ? 'border-rose-500 bg-rose-950/60 text-rose-300'
-                        : 'border-zinc-600 bg-zinc-900 text-white'
-                    }`}
-                  >
-                    {currentLoad} / {maxLoad}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {!readOnly && (

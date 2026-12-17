@@ -444,3 +444,23 @@ html[data-dossier-theme='dark'] .text-rose-400,
 html[data-dossier-theme='dark'] .text-rose-300 {
   color: #ef4444 !important;
 }
+
+/* Guias de fichamento de arquivo (Navbar Mobile) */
+html[data-dossier-theme] .dossier-folder-tab {
+  border-top-left-radius: 5px !important;
+  border-top-right-radius: 5px !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  background-color: var(--dossier-paper-alt) !important;
+  color: var(--dossier-ink-muted) !important;
+  border-color: var(--dossier-border-soft) !important;
+}
+
+html[data-dossier-theme] .dossier-folder-tab-active {
+  background-color: var(--dossier-card) !important;
+  color: var(--dossier-ink) !important;
+  border-left-color: var(--dossier-border) !important;
+  border-right-color: var(--dossier-border) !important;
+  border-top-color: var(--dossier-accent) !important;
+  border-bottom: 2px solid var(--dossier-card) !important;
+}
