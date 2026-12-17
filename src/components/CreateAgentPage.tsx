@@ -15,6 +15,12 @@ import { CLASSES, HABILIDADES, ORIGENS } from '../data/catalog';
 import type { CreateAgentParams } from '../services/sheets';
 import type { AgentAttributes, AttributeKey } from '../types';
 import { compressImageToDataUrl } from '../utils/image';
+import {
+  formatAbilityDescription,
+  formatAbilityName,
+  levelToNex,
+  nexToLevel,
+} from '../utils/progression';
 import { AttributePentagram } from './AttributePentagram';
 import { SourceBadge } from './CatalogModals';
 import { CompactSelect } from './CompactSelect';
@@ -299,8 +305,10 @@ export function CreateAgentPage({
                 onChange={(e) => {
                   const checked = e.target.checked;
                   setSeparateLevelAndNex(checked);
-                  if (!checked) {
-                    setNex(String(snapNexToStep(nexNum)));
+                  if (checked) {
+                    setLevel(String(nexToLevel(nexNum)));
+                  } else {
+                    setNex(String(levelToNex(levelNum)));
                   }
                 }}
                 className="h-4 w-4 accent-purple-500"
@@ -782,17 +790,28 @@ export function CreateAgentPage({
 
                   {trailAbilitiesOpen && (
                     <div className="max-h-72 space-y-2.5 overflow-y-auto border-t border-purple-500/30 px-4 py-3 text-xs">
-                      {selectedTrailAbilities.map((ab) => (
-                        <div
-                          key={ab.id}
-                          className="whitespace-pre-line leading-relaxed text-zinc-300"
-                        >
-                          <span className="font-bold text-purple-300">
-                            {ab.name}:{' '}
-                          </span>
-                          {ab.description}
-                        </div>
-                      ))}
+                      {selectedTrailAbilities.map((ab) => {
+                        const rules = {
+                          useDetermination,
+                          separateLevelAndNex,
+                        };
+                        const displayName = formatAbilityName(ab.name, rules);
+                        const displayDesc = formatAbilityDescription(
+                          ab,
+                          rules
+                        ).text;
+                        return (
+                          <div
+                            key={ab.id}
+                            className="whitespace-pre-line leading-relaxed text-zinc-300"
+                          >
+                            <span className="font-bold text-purple-300">
+                              {displayName}:{' '}
+                            </span>
+                            {displayDesc}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

@@ -78,6 +78,7 @@ export interface AgentRitual {
   verdadeiroRoll: string;
   symbolUrl?: string | null;
   source?: string;
+  inGrimoire?: boolean;
 }
 
 export interface AgentInventoryItem {
@@ -120,7 +121,12 @@ export interface AgentSheet {
   separateLevelAndNex?: boolean; // true = Nível e NEX separados (SaH)
   useHorrorRules?: boolean; // legado (fallback para fichas antigas)
   level: number;
-  stage?: number; // 1..4 para a classe Sobrevivente
+  stage?: number; // 1..5 para a classe Sobrevivente
+  survivorOrigin?: {
+    stagesCompleted: number;
+    trailName: string;
+    transitionClass: 'Combatente' | 'Especialista' | 'Ocultista';
+  };
   nex: number;
   pePerTurn: number;
   movementMeters: number;

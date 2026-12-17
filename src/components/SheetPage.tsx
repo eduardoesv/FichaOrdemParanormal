@@ -20,6 +20,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   CLASSES,
+  EQUIPAMENTOS,
   ORIGENS,
   RANK_PRESETS,
   type CatalogAbility,
@@ -43,9 +44,13 @@ import { compressImageToDataUrl } from '../utils/image';
 import {
   applyAutomaticProgression,
   applySpecialTraining,
+  computeRitualCapacity,
   formatAbilityDescription,
+  formatAbilityName,
   getAbilityPassiveBonus,
   getRuleFlags,
+  levelToNex,
+  nexToLevel,
   recalculateVitalsWithPassives,
   sumActivePassiveBonuses,
 } from '../utils/progression';
@@ -208,19 +213,43 @@ export function SheetPage({
     setRollToast(entry);
   };
 
-  // Valores derivados + automação passiva
+  // Valores derivados + automação passiva + itens equipados
   const ruleFlags = getRuleFlags(localSheet);
   const passives = useMemo(
     () => sumActivePassiveBonuses(localSheet),
     [localSheet]
   );
 
+  const getItemDefenseBonus = (it: AgentInventoryItem): number => {
+    if (typeof it.defenseBonus === 'number' && it.defenseBonus > 0) {
+      return it.defenseBonus;
+    }
+    const lower = it.name.trim().toLowerCase();
+    const match = EQUIPAMENTOS.find((e) => e.name.toLowerCase() === lower);
+    if (match?.defenseBonus) return match.defenseBonus;
+    if (lower.includes('proteção pesada') || lower.includes('protecao pesada')) return 10;
+    if (lower.includes('proteção leve') || lower.includes('protecao leve')) return 5;
+    if (lower.includes('escudo')) return 2;
+    return 0;
+  };
+
+  const equippedDefenseBonus = useMemo(
+    () =>
+      localSheet.inventory.reduce(
+        (sum, it) => sum + (it.equipped ? getItemDefenseBonus(it) : 0),
+        0
+      ),
+    [localSheet.inventory]
+  );
+
+  const totalEquipDefense = equippedDefenseBonus + localSheet.defenseEquip;
+  const totalOtherDefense = localSheet.defenseOther + passives.defense;
+
   const defenseTotal =
     10 +
     localSheet.attributes.agi +
-    localSheet.defenseEquip +
-    localSheet.defenseOther +
-    passives.defense;
+    totalEquipDefense +
+    totalOtherDefense;
 
   const fortitudeSkill = localSheet.skills.find((s) => s.id === 'fortitude');
   const reflexosSkill = localSheet.skills.find((s) => s.id === 'reflexos');
@@ -231,11 +260,20 @@ export function SheetPage({
     defenseTotal +
     (reflexosSkill ? reflexosSkill.training + reflexosSkill.other : 0);
 
+  // DT de Rituais usa o limite base de PE/turno (sem bônus como Dedicação/Encarar a Morte)
+  // + PRE + mod manual + bônus passivos de DT (ex: Graduado NEX 65% - Rituais Eficientes +5)
+  const basePeForDT = Math.max(1, localSheet.pePerTurn - passives.pePerTurn);
   const ritualDT =
     10 +
-    localSheet.pePerTurn +
+    basePeForDT +
     localSheet.attributes.pre +
-    localSheet.ritualDTMod;
+    localSheet.ritualDTMod +
+    passives.ritualDT;
+
+  const ritualCapacity = useMemo(
+    () => computeRitualCapacity(localSheet),
+    [localSheet]
+  );
 
   const currentLoad = useMemo(
     () => localSheet.inventory.reduce((sum, item) => sum + item.spaces, 0),
@@ -891,17 +929,19 @@ export function SheetPage({
                             disabled={readOnly}
                             value={String(localSheet.nex)}
                             options={NEX_OPTIONS}
-                            onChange={(val) =>
+                            onChange={(val) => {
+                              const nextNex = Math.max(
+                                5,
+                                Math.min(99, Number(val) || 5)
+                              );
                               updateSheet((p) =>
                                 applyAutomaticProgression({
                                   ...p,
-                                  nex: Math.max(
-                                    5,
-                                    Math.min(99, Number(val) || 5)
-                                  ),
+                                  nex: nextNex,
+                                  level: nexToLevel(nextNex),
                                 })
-                              )
-                            }
+                              );
+                            }}
                             buttonClassName="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
                           />
                         )}
@@ -1001,35 +1041,55 @@ export function SheetPage({
                 <div className="text-xs font-extrabold uppercase tracking-wider text-white">
                   Defesa
                 </div>
-                <div className="font-mono-code mt-1 flex items-center gap-1 text-[10px] text-zinc-400">
-                  <span>10+AGI+</span>
-                  <input
-                    type="number"
-                    readOnly={readOnly}
-                    value={localSheet.defenseEquip}
-                    onChange={(e) =>
-                      updateSheet((p) => ({
-                        ...p,
-                        defenseEquip: Number(e.target.value) || 0,
-                      }))
-                    }
-                    title="Bônus de Equipamento"
-                    className="w-7 border-b border-zinc-600 bg-transparent text-center text-white outline-none"
-                  />
-                  <span>+</span>
-                  <input
-                    type="number"
-                    readOnly={readOnly}
-                    value={localSheet.defenseOther}
-                    onChange={(e) =>
-                      updateSheet((p) => ({
-                        ...p,
-                        defenseOther: Number(e.target.value) || 0,
-                      }))
-                    }
-                    title="Outros bônus"
-                    className="w-7 border-b border-zinc-600 bg-transparent text-center text-white outline-none"
-                  />
+                <div className="font-mono-code mt-1 flex items-start gap-1 text-[10px] text-zinc-400">
+                  <span className="pt-0.5 whitespace-nowrap">10+AGI+</span>
+                  <div className="flex flex-col items-center">
+                    <input
+                      type="number"
+                      readOnly={readOnly}
+                      value={totalEquipDefense}
+                      onChange={(e) => {
+                        const nextTotal = Number(e.target.value) || 0;
+                        updateSheet((p) => ({
+                          ...p,
+                          defenseEquip: nextTotal - equippedDefenseBonus,
+                        }));
+                      }}
+                      title={
+                        equippedDefenseBonus > 0
+                          ? `Bônus de Equipamento (+${equippedDefenseBonus} de itens equipados)`
+                          : 'Bônus de Equipamento'
+                      }
+                      className="w-8 border-b border-zinc-600 bg-transparent text-center text-xs font-bold text-white outline-none"
+                    />
+                    <span className="mt-0.5 text-[9px] text-zinc-400">
+                      Equip.
+                    </span>
+                  </div>
+                  <span className="pt-0.5">+</span>
+                  <div className="flex flex-col items-center">
+                    <input
+                      type="number"
+                      readOnly={readOnly}
+                      value={totalOtherDefense}
+                      onChange={(e) => {
+                        const nextTotal = Number(e.target.value) || 0;
+                        updateSheet((p) => ({
+                          ...p,
+                          defenseOther: nextTotal - passives.defense,
+                        }));
+                      }}
+                      title={
+                        passives.defense > 0
+                          ? `Outros bônus (+${passives.defense} de habilidades passivas)`
+                          : 'Outros bônus'
+                      }
+                      className="w-8 border-b border-zinc-600 bg-transparent text-center text-xs font-bold text-white outline-none"
+                    />
+                    <span className="mt-0.5 text-[9px] text-zinc-400">
+                      Outros
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1605,7 +1665,7 @@ export function SheetPage({
                               <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
                             )}
                             <span className="truncate text-sm font-bold text-white">
-                              {ab.name}
+                              {formatAbilityName(ab.name, ruleFlags)}
                             </span>
                             <SourceBadge source={ab.source} />
                             {formatted.adapted && (
@@ -1716,16 +1776,114 @@ export function SheetPage({
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                    DT de Rituais
-                  </span>
-                  <div className="font-mono-code rounded border border-zinc-600 bg-zinc-900 px-3 py-1 text-sm font-extrabold text-white">
-                    {ritualDT}
+              {/* Bloco de Capacidade de Rituais (estilo Inventário) */}
+              <div className="space-y-2.5 rounded-lg border border-zinc-800 bg-[#1a1a1f] p-3.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      DT de Rituais
+                    </span>
+                    <div className="font-mono-code rounded border border-zinc-600 bg-zinc-900 px-3 py-1 text-sm font-extrabold text-white">
+                      {ritualDT}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      Círculo Máx.
+                    </span>
+                    <div className="font-mono-code rounded border border-zinc-600 bg-zinc-900 px-3 py-1 text-sm font-extrabold text-white">
+                      {ritualCapacity.maxCircle > 0
+                        ? `${ritualCapacity.maxCircle}º`
+                        : '—'}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      Capacidade
+                    </span>
+                    <div
+                      className={`font-mono-code rounded border px-3 py-1 text-sm font-extrabold ${
+                        ritualCapacity.knownCount > ritualCapacity.knownLimit
+                          ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                          : 'border-zinc-600 bg-zinc-900 text-white'
+                      }`}
+                    >
+                      {ritualCapacity.knownCount} / {ritualCapacity.knownLimit}
+                    </div>
                   </div>
                 </div>
-                {!readOnly && (
+
+                <div className="grid grid-cols-[142px_repeat(4,minmax(0,1fr))] items-center gap-2">
+                  <span className="whitespace-nowrap text-[10px] font-bold uppercase text-zinc-400">
+                    Limite Máx. (1º–4º)
+                  </span>
+                  {ritualCapacity.maxByCircle.map((lim, i) => (
+                    <div
+                      key={i}
+                      className="font-mono-code rounded border border-zinc-700 bg-zinc-900 py-1 text-center text-xs font-bold text-zinc-300"
+                      title={`Máximo possível de rituais de ${i + 1}º círculo`}
+                    >
+                      {lim}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-[142px_repeat(4,minmax(0,1fr))] items-center gap-2">
+                  <span className="whitespace-nowrap text-[10px] font-bold uppercase text-zinc-400">
+                    Conhecidos (1º–4º)
+                  </span>
+                  {ritualCapacity.knownByCircle.map((cnt, i) => {
+                    const over = ritualCapacity.circleExceeded[i];
+                    return (
+                      <div
+                        key={i}
+                        className={`font-mono-code rounded border py-1 text-center text-xs font-bold ${
+                          over
+                            ? 'border-rose-500/60 bg-rose-500/15 text-rose-400'
+                            : 'border-zinc-700 bg-zinc-900 text-white'
+                        }`}
+                        title={
+                          over
+                            ? `Excedeu o limite de rituais de ${i + 1}º círculo (máx. ${ritualCapacity.maxByCircle[i]})`
+                            : `${cnt} ritual(is) de ${i + 1}º círculo`
+                        }
+                      >
+                        {cnt}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {ritualCapacity.hasGrimoire && (
+                  <div className="flex items-center justify-between gap-2 border-t border-zinc-800 pt-2">
+                    <span className="text-[10px] font-bold uppercase text-purple-300">
+                      Grimório Ritualístico (Graduado)
+                    </span>
+                    <div
+                      className={`font-mono-code rounded border px-3 py-0.5 text-xs font-extrabold ${
+                        ritualCapacity.grimoireCount >
+                        ritualCapacity.grimoireLimit
+                          ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                          : 'border-purple-500/50 bg-purple-600/15 text-purple-300'
+                      }`}
+                    >
+                      {ritualCapacity.grimoireCount} /{' '}
+                      {ritualCapacity.grimoireLimit}
+                    </div>
+                  </div>
+                )}
+
+                {ritualCapacity.breakdown.length > 0 && (
+                  <div className="text-[10px] text-zinc-400">
+                    {ritualCapacity.breakdown.join(' • ')}
+                  </div>
+                )}
+              </div>
+
+              {!readOnly && (
+                <div className="flex justify-end">
                   <button
                     type="button"
                     onClick={handleAddBlankRitual}
@@ -1733,201 +1891,266 @@ export function SheetPage({
                   >
                     Novo Ritual
                   </button>
-                )}
-              </div>
+                </div>
+              )}
 
-              <div className="space-y-2.5">
-                {localSheet.rituals
-                  .filter((r) =>
-                    r.name.toLowerCase().includes(ritualFilter.toLowerCase())
-                  )
-                  .map((rit) => {
-                    const open = expandedRitualId === rit.id;
-                    return (
-                      <div
-                        key={rit.id}
-                        className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
-                      >
-                        <div className="px-4 py-3">
+              {(() => {
+                const matchingRituals = localSheet.rituals.filter((r) =>
+                  r.name.toLowerCase().includes(ritualFilter.toLowerCase())
+                );
+                const knownList = ritualCapacity.hasGrimoire
+                  ? matchingRituals.filter((r) => !r.inGrimoire)
+                  : matchingRituals;
+                const grimoireList = ritualCapacity.hasGrimoire
+                  ? matchingRituals.filter((r) => r.inGrimoire)
+                  : [];
+
+                const renderRitualCard = (rit: AgentRitual) => {
+                  const open = expandedRitualId === rit.id;
+                  return (
+                    <div
+                      key={rit.id}
+                      className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
+                    >
+                      <div className="px-4 py-3">
+                        <div className="flex items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={() =>
                               setExpandedRitualId(open ? null : rit.id)
                             }
-                            className="flex w-full items-center gap-2.5 text-left"
+                            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                           >
                             {open ? (
                               <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
                             ) : (
                               <ChevronDown className="h-4 w-4 shrink-0 text-purple-400" />
                             )}
-                            <span className="text-sm font-bold text-white">
+                            <span className="truncate text-sm font-bold text-white">
                               {rit.name}
                             </span>
-                            <span className="rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-300">
-                              {rit.element} {rit.circle}
+                            <span className="shrink-0 rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-300">
+                              {rit.element} {rit.circle}º
                             </span>
                             <SourceBadge source={rit.source} />
                           </button>
 
-                          {/* Rolagens rápidas Normal / Discente / Verdadeiro (igual ao print!) */}
-                          {(rit.normalRoll ||
-                            rit.discenteRoll ||
-                            rit.verdadeiroRoll) && (
-                            <div className="mt-2.5 flex flex-wrap gap-5 pl-6 text-xs">
-                              {rit.normalRoll && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    showRoll(
-                                      rollDiceFormula(
-                                        `${rit.name} (Normal)`,
-                                        rit.normalRoll
-                                      )
-                                    )
-                                  }
-                                  className="text-left hover:text-purple-300"
-                                >
-                                  <div className="text-[10px] font-bold uppercase text-zinc-400">
-                                    Normal
-                                  </div>
-                                  <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
-                                    {rit.normalRoll}
-                                    <Dices className="h-3.5 w-3.5 text-zinc-400" />
-                                  </div>
-                                </button>
-                              )}
-                              {rit.discenteRoll && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    showRoll(
-                                      rollDiceFormula(
-                                        `${rit.name} (Discente)`,
-                                        rit.discenteRoll
-                                      )
-                                    )
-                                  }
-                                  className="text-left hover:text-purple-300"
-                                >
-                                  <div className="text-[10px] font-bold uppercase text-zinc-400">
-                                    Discente
-                                  </div>
-                                  <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
-                                    {rit.discenteRoll}
-                                    <Dices className="h-3.5 w-3.5 text-zinc-400" />
-                                  </div>
-                                </button>
-                              )}
-                              {rit.verdadeiroRoll && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    showRoll(
-                                      rollDiceFormula(
-                                        `${rit.name} (Verdadeiro)`,
-                                        rit.verdadeiroRoll
-                                      )
-                                    )
-                                  }
-                                  className="text-left hover:text-purple-300"
-                                >
-                                  <div className="text-[10px] font-bold uppercase text-zinc-400">
-                                    Verdadeiro
-                                  </div>
-                                  <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
-                                    {rit.verdadeiroRoll}
-                                    <Dices className="h-3.5 w-3.5 text-zinc-400" />
-                                  </div>
-                                </button>
-                              )}
-                            </div>
+                          {ritualCapacity.hasGrimoire && !readOnly && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateSheet((p) => ({
+                                  ...p,
+                                  rituals: p.rituals.map((x) =>
+                                    x.id === rit.id
+                                      ? { ...x, inGrimoire: !x.inGrimoire }
+                                      : x
+                                  ),
+                                }))
+                              }
+                              className="shrink-0 rounded border border-zinc-700 px-2 py-0.5 text-[10px] font-bold text-zinc-300 hover:border-purple-500 hover:text-white"
+                              title={
+                                rit.inGrimoire
+                                  ? 'Mover para Rituais Conhecidos'
+                                  : 'Guardar no Grimório Ritualístico'
+                              }
+                            >
+                              {rit.inGrimoire ? '↩ Conhecidos' : 'Grimório →'}
+                            </button>
                           )}
                         </div>
 
-                        {open && (
-                          <div className="space-y-2 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-300">
-                            <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
-                              <div className="space-y-0.5">
-                                <div>
-                                  <strong className="text-purple-400">
-                                    Execução:
-                                  </strong>{' '}
-                                  {rit.execution}
+                        {/* Rolagens rápidas Normal / Discente / Verdadeiro */}
+                        {(rit.normalRoll ||
+                          rit.discenteRoll ||
+                          rit.verdadeiroRoll) && (
+                          <div className="mt-2.5 flex flex-wrap gap-5 pl-6 text-xs">
+                            {rit.normalRoll && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  showRoll(
+                                    rollDiceFormula(
+                                      `${rit.name} (Normal)`,
+                                      rit.normalRoll
+                                    )
+                                  )
+                                }
+                                className="text-left hover:text-purple-300"
+                              >
+                                <div className="text-[10px] font-bold uppercase text-zinc-400">
+                                  Normal
                                 </div>
-                                <div>
-                                  <strong className="text-purple-400">
-                                    Alcance:
-                                  </strong>{' '}
-                                  {rit.range}
+                                <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
+                                  {rit.normalRoll}
+                                  <Dices className="h-3.5 w-3.5 text-zinc-400" />
                                 </div>
-                                <div>
-                                  <strong className="text-purple-400">
-                                    Alvo:
-                                  </strong>{' '}
-                                  {rit.target}
-                                </div>
-                                <div>
-                                  <strong className="text-purple-400">
-                                    Duração:
-                                  </strong>{' '}
-                                  {rit.duration}
-                                </div>
-                                {rit.resistance && (
-                                  <div>
-                                    <strong className="text-purple-400">
-                                      Resistência:
-                                    </strong>{' '}
-                                    {rit.resistance}
-                                  </div>
-                                )}
-                              </div>
-                              {rit.symbolUrl && (
-                                <img
-                                  src={rit.symbolUrl}
-                                  alt={rit.name}
-                                  className="h-20 w-20 shrink-0 object-contain invert"
-                                />
-                              )}
-                            </div>
-                            <p className="whitespace-pre-line leading-relaxed text-zinc-200">
-                              {rit.description}
-                            </p>
-                            {rit.discente && (
-                              <p className="whitespace-pre-line leading-relaxed text-purple-200/90">
-                                {rit.discente}
-                              </p>
+                              </button>
                             )}
-                            {rit.verdadeiro && (
-                              <p className="whitespace-pre-line leading-relaxed text-purple-300">
-                                {rit.verdadeiro}
-                              </p>
+                            {rit.discenteRoll && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  showRoll(
+                                    rollDiceFormula(
+                                      `${rit.name} (Discente)`,
+                                      rit.discenteRoll
+                                    )
+                                  )
+                                }
+                                className="text-left hover:text-purple-300"
+                              >
+                                <div className="text-[10px] font-bold uppercase text-zinc-400">
+                                  Discente
+                                </div>
+                                <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
+                                  {rit.discenteRoll}
+                                  <Dices className="h-3.5 w-3.5 text-zinc-400" />
+                                </div>
+                              </button>
                             )}
-                            {!readOnly && (
-                              <div className="flex justify-end pt-1">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateSheet((p) => ({
-                                      ...p,
-                                      rituals: p.rituals.filter(
-                                        (x) => x.id !== rit.id
-                                      ),
-                                    }))
-                                  }
-                                  className="inline-flex items-center gap-1 text-rose-400 hover:underline"
-                                >
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                  Remover ritual
-                                </button>
-                              </div>
+                            {rit.verdadeiroRoll && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  showRoll(
+                                    rollDiceFormula(
+                                      `${rit.name} (Verdadeiro)`,
+                                      rit.verdadeiroRoll
+                                    )
+                                  )
+                                }
+                                className="text-left hover:text-purple-300"
+                              >
+                                <div className="text-[10px] font-bold uppercase text-zinc-400">
+                                  Verdadeiro
+                                </div>
+                                <div className="font-mono-code inline-flex items-center gap-1 font-bold text-white">
+                                  {rit.verdadeiroRoll}
+                                  <Dices className="h-3.5 w-3.5 text-zinc-400" />
+                                </div>
+                              </button>
                             )}
                           </div>
                         )}
                       </div>
-                    );
-                  })}
-              </div>
+
+                      {open && (
+                        <div className="space-y-2 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-300">
+                          <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
+                            <div className="space-y-0.5">
+                              <div>
+                                <strong className="text-purple-400">
+                                  Execução:
+                                </strong>{' '}
+                                {rit.execution}
+                              </div>
+                              <div>
+                                <strong className="text-purple-400">
+                                  Alcance:
+                                </strong>{' '}
+                                {rit.range}
+                              </div>
+                              <div>
+                                <strong className="text-purple-400">
+                                  Alvo:
+                                </strong>{' '}
+                                {rit.target}
+                              </div>
+                              <div>
+                                <strong className="text-purple-400">
+                                  Duração:
+                                </strong>{' '}
+                                {rit.duration}
+                              </div>
+                              {rit.resistance && (
+                                <div>
+                                  <strong className="text-purple-400">
+                                    Resistência:
+                                  </strong>{' '}
+                                  {rit.resistance}
+                                </div>
+                              )}
+                            </div>
+                            {rit.symbolUrl && (
+                              <img
+                                src={rit.symbolUrl}
+                                alt={rit.name}
+                                className="h-20 w-20 shrink-0 object-contain invert"
+                              />
+                            )}
+                          </div>
+                          <p className="whitespace-pre-line leading-relaxed text-zinc-200">
+                            {rit.description}
+                          </p>
+                          {rit.discente && (
+                            <p className="whitespace-pre-line leading-relaxed text-purple-200/90">
+                              {rit.discente}
+                            </p>
+                          )}
+                          {rit.verdadeiro && (
+                            <p className="whitespace-pre-line leading-relaxed text-purple-300">
+                              {rit.verdadeiro}
+                            </p>
+                          )}
+                          {!readOnly && (
+                            <div className="flex justify-end pt-1">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateSheet((p) => ({
+                                    ...p,
+                                    rituals: p.rituals.filter(
+                                      (x) => x.id !== rit.id
+                                    ),
+                                  }))
+                                }
+                                className="inline-flex items-center gap-1 text-rose-400 hover:underline"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                Remover ritual
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                };
+
+                return (
+                  <div className="space-y-4">
+                    <div className="space-y-2.5">
+                      {knownList.map(renderRitualCard)}
+                      {knownList.length === 0 && (
+                        <p className="py-2 text-center text-xs text-zinc-500">
+                          Nenhum ritual conhecido cadastrado.
+                        </p>
+                      )}
+                    </div>
+
+                    {ritualCapacity.hasGrimoire && (
+                      <div className="space-y-2.5 border-t-2 border-zinc-800 pt-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-typewriter text-xs font-extrabold uppercase tracking-wider text-purple-300">
+                            Grimório Ritualístico ({ritualCapacity.grimoireCount}{' '}
+                            / {ritualCapacity.grimoireLimit})
+                          </span>
+                          <span className="text-[10px] text-zinc-400">
+                            Use &ldquo;Grimório →&rdquo; para guardar aqui
+                          </span>
+                        </div>
+                        {grimoireList.map(renderRitualCard)}
+                        {grimoireList.length === 0 && (
+                          <p className="rounded border border-dashed border-zinc-700 py-4 text-center text-xs text-zinc-500">
+                            Nenhum ritual armazenado no Grimório ainda.
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           )}
 
@@ -2137,6 +2360,14 @@ export function SheetPage({
                                 <SourceBadge source={it.source} />
                               </div>
                               <div className="mt-0.5 flex flex-wrap gap-3 text-xs text-zinc-400">
+                                {getItemDefenseBonus(it) > 0 && (
+                                  <span>
+                                    <strong className="text-purple-400">
+                                      Defesa:
+                                    </strong>{' '}
+                                    +{getItemDefenseBonus(it)}
+                                  </span>
+                                )}
                                 <span>
                                   <strong className="text-purple-400">
                                     Categoria:
@@ -2436,11 +2667,10 @@ export function SheetPage({
                   Treinamento Especial — Recrutamento na Ordem
                 </h3>
                 <p className="mt-1 text-xs text-zinc-400">
-                  Escolha a classe de Agente para seu Sobrevivente Estágio 5.
-                  As habilidades exclusivas de Sobrevivente serão removidas, seus
-                  PV/PE/SAN/PD e proficiências serão recalculados e os bônus da
-                  sua trilha ({localSheet.trailName || 'sem trilha'}) serão
-                  aplicados automaticamente.
+                  Escolha a classe de Agente para seu Sobrevivente Estágio 5
+                  (SaHp33). Você mantém seus PV/PE/SAN/PD e habilidades de
+                  Sobrevivente acumulados, soma os bônus de transição abaixo e
+                  passa a subir de NEX/Nível na nova classe.
                 </p>
               </div>
               <button
@@ -2458,25 +2688,34 @@ export function SheetPage({
                   {
                     name: 'Combatente' as const,
                     desc: 'Treinado para lutar com todo tipo de armas e encarar o perigo de frente. Especialista em combate direto, resistência física e linha de frente.',
+                    transitionText: ruleFlags.useDetermination
+                      ? '+8 PV • +2 PD'
+                      : '+8 PV',
                     bonusNote:
                       localSheet.trailName === 'Durão'
-                        ? 'Herança de Durão aplicada em Ataque Especial.'
+                        ? 'Perde Pancada Forte, mas reduz o custo de Ataque Especial em -1 PE/PD.'
                         : '',
                   },
                   {
                     name: 'Especialista' as const,
                     desc: 'Agente versátil que resolve problemas com engenhosidade, perícias treinadas, investigação e tática em campo.',
+                    transitionText: ruleFlags.useDetermination
+                      ? '+4 PV • +4 PD'
+                      : '+4 PV • +1 PE • +4 SAN',
                     bonusNote:
                       localSheet.trailName === 'Esperto'
-                        ? 'Herança de Esperto: +1 perícia treinada em Perito.'
+                        ? 'Perde Entendido, mas reduz o custo de Perito em -1 PE/PD.'
                         : '',
                   },
                   {
                     name: 'Ocultista' as const,
                     desc: 'Estudioso do Outro Lado capaz de conjurar rituais paranormais poderosos para enfrentar ameaças sobrenaturais.',
+                    transitionText: ruleFlags.useDetermination
+                      ? '+6 PD'
+                      : '+2 PE • +8 SAN',
                     bonusNote:
                       localSheet.trailName === 'Esotérico'
-                        ? 'Herança de Esotérico: +1 ritual inicial em Escolhido pelo Outro Lado (4 rituais).'
+                        ? 'Soma o ritual de Iniciado aos 3 rituais de Escolhido pelo Outro Lado (4 rituais).'
                         : '',
                   },
                 ]
@@ -2495,28 +2734,31 @@ export function SheetPage({
                         </h4>
                         <SourceBadge source={cls.source} />
                       </div>
+                      <div className="mt-2 rounded border border-zinc-700 bg-zinc-800/60 px-2 py-1 text-[11px] font-bold text-white">
+                        Transição: {opt.transitionText}
+                      </div>
                       <p className="mt-2 text-xs leading-relaxed text-zinc-300">
                         {opt.desc}
                       </p>
                       <div className="mt-3 space-y-1 border-t border-zinc-800 pt-2 text-[11px] text-zinc-400">
                         <div>
-                          <strong className="text-rose-400">PV:</strong>{' '}
-                          {cls.pvInitial}+VIG (+{cls.pvPerLevel}+VIG/nív)
+                          <strong className="text-rose-400">Por NEX/Nível:</strong>{' '}
+                          +{cls.pvPerLevel}+VIG PV
                         </div>
                         {usePD ? (
                           <div>
                             <strong className="text-teal-400">PD:</strong>{' '}
-                            {cls.pdInitial}+PRE (+{cls.pdPerLevel}+PRE/nív)
+                            +{cls.pdPerLevel}+PRE/nív
                           </div>
                         ) : (
                           <>
                             <div>
                               <strong className="text-amber-400">PE:</strong>{' '}
-                              {cls.peInitial}+PRE (+{cls.pePerLevel}+PRE/nív)
+                              +{cls.pePerLevel}+PRE/nív
                             </div>
                             <div>
                               <strong className="text-sky-400">SAN:</strong>{' '}
-                              {cls.sanInitial} (+{cls.sanPerLevel}/nív)
+                              +{cls.sanPerLevel}/nív
                             </div>
                           </>
                         )}
@@ -2743,14 +2985,31 @@ export function SheetPage({
                     checked={Boolean(
                       localSheet.separateLevelAndNex ?? localSheet.useHorrorRules
                     )}
-                    onChange={(e) =>
-                      updateSheet((p) =>
-                        applyAutomaticProgression({
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      updateSheet((p) => {
+                        if (p.className === 'Sobrevivente') {
+                          return applyAutomaticProgression({
+                            ...p,
+                            separateLevelAndNex: checked,
+                          });
+                        }
+                        if (checked) {
+                          // NEX -> Nível paralelo (mantendo o NEX atual livre para edição manual)
+                          return applyAutomaticProgression({
+                            ...p,
+                            separateLevelAndNex: true,
+                            level: nexToLevel(p.nex),
+                          });
+                        }
+                        // Nível -> NEX paralelo (ex: Nível 10 -> NEX 50%, Nível 20 -> NEX 99%)
+                        return applyAutomaticProgression({
                           ...p,
-                          separateLevelAndNex: e.target.checked,
-                        })
-                      )
-                    }
+                          separateLevelAndNex: false,
+                          nex: levelToNex(p.level),
+                        });
+                      });
+                    }}
                     className="h-4 w-4 shrink-0 accent-purple-500"
                   />
                 </label>
