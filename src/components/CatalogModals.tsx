@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp, Plus, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
+  CLASSES,
   EQUIPAMENTOS,
   HABILIDADES,
   MODIFICACOES,
@@ -285,34 +286,97 @@ interface AbilityCatalogModalProps {
   onClose: () => void;
 }
 
+type AbilityMainTab =
+  | 'Origem'
+  | 'Combatente'
+  | 'Especialista'
+  | 'Ocultista'
+  | 'Sobrevivente'
+  | 'Geral'
+  | 'Paranormal';
+
+const ABILITY_MAIN_TABS: AbilityMainTab[] = [
+  'Origem',
+  'Combatente',
+  'Especialista',
+  'Ocultista',
+  'Sobrevivente',
+  'Geral',
+  'Paranormal',
+];
+
+const CLASS_MAIN_TABS = new Set<AbilityMainTab>([
+  'Combatente',
+  'Especialista',
+  'Ocultista',
+  'Sobrevivente',
+]);
+
+const PARANORMAL_ELEMENTS = [
+  'Todos',
+  'Conhecimento',
+  'Energia',
+  'Morte',
+  'Sangue',
+  'Variável',
+  'Transmissão',
+  'Intenção',
+];
+
 export function AbilityCatalogModal({
   onAdd,
   onClose,
 }: AbilityCatalogModalProps) {
-  const [category, setCategory] = useState('Todos');
+  const [mainTab, setMainTab] = useState<AbilityMainTab>('Combatente');
+  const [subTab, setSubTab] = useState<string>('__class_powers__');
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const categories = [
-    'Todos',
-    'Origem',
-    'Combatente',
-    'Especialista',
-    'Ocultista',
-    'Sobrevivente',
-    'Trilhas',
-    'Geral',
-    'Paranormal',
-  ];
+  const subTabs = useMemo(() => {
+    if (CLASS_MAIN_TABS.has(mainTab)) {
+      const cls = CLASSES.find((c) => c.name === mainTab);
+      const trails = cls?.trails ?? [];
+      return [
+        { id: '__class_powers__', label: `Poderes de ${mainTab}` },
+        ...trails.map((t) => ({ id: t.name, label: t.name })),
+      ];
+    }
+    if (mainTab === 'Paranormal') {
+      return PARANORMAL_ELEMENTS.map((el) => ({ id: el, label: el }));
+    }
+    return [];
+  }, [mainTab]);
+
+  const handleSelectMainTab = (tab: AbilityMainTab) => {
+    setMainTab(tab);
+    setExpandedId(null);
+    if (CLASS_MAIN_TABS.has(tab)) {
+      setSubTab('__class_powers__');
+    } else if (tab === 'Paranormal') {
+      setSubTab('Todos');
+    } else {
+      setSubTab('');
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return HABILIDADES.filter((h) => {
-      if (category === 'Trilhas') {
-        if (!h.category.startsWith('Trilha')) return false;
-      } else if (category !== 'Todos' && h.category !== category) {
-        return false;
+      if (CLASS_MAIN_TABS.has(mainTab)) {
+        if (subTab === '__class_powers__') {
+          if (h.category !== mainTab) return false;
+        } else {
+          if (h.category !== `Trilha (${mainTab})`) return false;
+          const prefix = `${subTab.toLowerCase()} (`;
+          if (!h.name.toLowerCase().startsWith(prefix)) return false;
+        }
+      } else if (mainTab === 'Paranormal') {
+        if (h.category !== 'Paranormal') return false;
+        if (subTab && subTab !== 'Todos' && h.element !== subTab) return false;
+      } else {
+        if (h.category !== mainTab) return false;
       }
+
       if (
         q &&
         !h.name.toLowerCase().includes(q) &&
@@ -325,7 +389,7 @@ export function AbilityCatalogModal({
       }
       return true;
     });
-  }, [category, search]);
+  }, [mainTab, subTab, search]);
 
   return (
     <div
@@ -334,7 +398,7 @@ export function AbilityCatalogModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
     >
-      <div className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#141418] shadow-2xl">
+      <div className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#141418] shadow-2xl">
         <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
           <h2 className="text-lg font-bold text-white">
             Adicionar Habilidades & Poderes ({HABILIDADES.length})
@@ -349,22 +413,52 @@ export function AbilityCatalogModal({
         </div>
 
         <div className="space-y-3 border-b border-zinc-800 px-5 py-3.5">
-          <div className="flex flex-wrap gap-1.5">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
-                  category === cat
-                    ? 'bg-purple-600 text-white'
-                    : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Guias principais (estilo CRIS) */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-zinc-800">
+            {ABILITY_MAIN_TABS.map((tab) => {
+              const active = mainTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => handleSelectMainTab(tab)}
+                  className={`border-b-2 pb-2 text-xs font-bold transition ${
+                    active
+                      ? 'border-purple-500 text-white'
+                      : 'border-transparent text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
           </div>
+
+          {/* Subguias (Trilhas da classe ou Elementos paranormais) */}
+          {subTabs.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {subTabs.map((st) => {
+                const active = subTab === st.id;
+                return (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => {
+                      setSubTab(st.id);
+                      setExpandedId(null);
+                    }}
+                    className={`rounded border px-2.5 py-1 text-[11px] font-bold transition ${
+                      active
+                        ? 'border-purple-500 bg-purple-600/20 text-purple-300'
+                        : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />

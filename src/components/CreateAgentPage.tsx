@@ -42,7 +42,7 @@ const NEX_STEPS = [
   5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 99,
 ];
 const LEVEL_STEPS = Array.from({ length: 20 }, (_, i) => i + 1);
-const STAGE_STEPS = [1, 2, 3, 4];
+const STAGE_STEPS = [1, 2, 3, 4, 5];
 
 function snapNexToStep(val: number): number {
   let closest = NEX_STEPS[0];
@@ -111,7 +111,7 @@ export function CreateAgentPage({
 
   const nexNum = Math.max(0, Math.min(99, Number(nex) || 0));
   const levelNum = Math.max(1, Math.min(20, Number(level) || 1));
-  const stageNum = Math.max(1, Math.min(4, Number(stage) || 1));
+  const stageNum = Math.max(1, Math.min(5, Number(stage) || 1));
 
   // Progressão oficial de pontos de atributo:
   // - Sobrevivente: 3 iniciais + 1 no Estágio 3 (SaHp31)

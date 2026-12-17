@@ -7,6 +7,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   ChevronUp,
+  Cpu,
   Dices,
   ImagePlus,
   Settings,
@@ -39,6 +40,15 @@ import type {
 } from '../types';
 import { rollDiceFormula, rollOrdemTest } from '../utils/dice';
 import { compressImageToDataUrl } from '../utils/image';
+import {
+  applyAutomaticProgression,
+  applySpecialTraining,
+  formatAbilityDescription,
+  getAbilityPassiveBonus,
+  getRuleFlags,
+  recalculateVitalsWithPassives,
+  sumActivePassiveBonuses,
+} from '../utils/progression';
 import { AttributePentagram } from './AttributePentagram';
 import { CompactSelect } from './CompactSelect';
 import {
@@ -81,7 +91,7 @@ const LEVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => ({
   label: String(i + 1),
 }));
 
-const STAGE_OPTIONS = [1, 2, 3, 4].map((st) => ({
+const STAGE_OPTIONS = [1, 2, 3, 4, 5].map((st) => ({
   value: String(st),
   label: String(st),
 }));
@@ -163,6 +173,7 @@ export function SheetPage({
   const [showAbilityCatalog, setShowAbilityCatalog] = useState(false);
   const [showEquipCatalog, setShowEquipCatalog] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showSpecialTrainingModal, setShowSpecialTrainingModal] = useState(false);
 
   const saveTimerRef = useRef<number | null>(null);
 
@@ -197,12 +208,19 @@ export function SheetPage({
     setRollToast(entry);
   };
 
-  // Valores derivados
+  // Valores derivados + automação passiva
+  const ruleFlags = getRuleFlags(localSheet);
+  const passives = useMemo(
+    () => sumActivePassiveBonuses(localSheet),
+    [localSheet]
+  );
+
   const defenseTotal =
     10 +
     localSheet.attributes.agi +
     localSheet.defenseEquip +
-    localSheet.defenseOther;
+    localSheet.defenseOther +
+    passives.defense;
 
   const fortitudeSkill = localSheet.skills.find((s) => s.id === 'fortitude');
   const reflexosSkill = localSheet.skills.find((s) => s.id === 'reflexos');
@@ -224,7 +242,9 @@ export function SheetPage({
     [localSheet.inventory]
   );
   const maxLoad =
-    Math.max(2, localSheet.attributes.for * 5) + localSheet.loadMod;
+    Math.max(2, localSheet.attributes.for * 5) +
+    localSheet.loadMod +
+    passives.load;
 
   const categoryCounts = useMemo<[number, number, number, number]>(() => {
     const counts: [number, number, number, number] = [0, 0, 0, 0];
@@ -308,11 +328,14 @@ export function SheetPage({
       cost: '',
       description: h.description,
       source: h.source,
+      active: true,
     };
-    updateSheet((prev) => ({
-      ...prev,
-      abilities: [...prev.abilities, newAb],
-    }));
+    updateSheet((prev) =>
+      recalculateVitalsWithPassives({
+        ...prev,
+        abilities: [...prev.abilities, newAb],
+      })
+    );
     setShowAbilityCatalog(false);
   };
 
@@ -635,7 +658,12 @@ export function SheetPage({
                     disabled={readOnly}
                     value={localSheet.origin}
                     onChange={(e) =>
-                      updateSheet((p) => ({ ...p, origin: e.target.value }))
+                      updateSheet((p) =>
+                        applyAutomaticProgression({
+                          ...p,
+                          origin: e.target.value,
+                        })
+                      )
                     }
                     className="w-full bg-transparent px-2.5 py-1.5 text-xs font-semibold text-zinc-200 outline-none"
                   >
@@ -652,41 +680,59 @@ export function SheetPage({
                   <span className="flex w-24 shrink-0 items-center border-r border-zinc-700 bg-zinc-800/60 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
                     Classe:
                   </span>
-                  <div className="flex flex-1 flex-wrap items-center gap-1.5 px-2.5 py-1.5">
-                    <select
-                      disabled={readOnly}
-                      value={localSheet.className}
-                      onChange={(e) =>
-                        updateSheet((p) => ({
-                          ...p,
-                          className: e.target.value,
-                          trailName: '',
-                        }))
-                      }
-                      className="bg-transparent text-xs font-bold text-white outline-none"
-                    >
-                      {CLASSES.map((c) => (
-                        <option key={c.name} value={c.name} className="bg-[#18181c]">
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                    <span className="text-zinc-500">/</span>
-                    <select
-                      disabled={readOnly}
-                      value={localSheet.trailName}
-                      onChange={(e) =>
-                        updateSheet((p) => ({ ...p, trailName: e.target.value }))
-                      }
-                      className="w-auto max-w-[210px] bg-transparent pr-1 text-xs font-semibold text-purple-300 outline-none"
-                    >
-                      <option value="" className="bg-[#18181c]">Sem trilha</option>
-                      {selectedClassObj.trails.map((t) => (
-                        <option key={t.id} value={t.name} className="bg-[#18181c]">
-                          {t.name} ({t.source})
-                        </option>
-                      ))}
-                    </select>
+                  <div className="grid flex-1 grid-cols-2">
+                    <div className="flex items-center border-r border-zinc-700">
+                      <select
+                        disabled={readOnly}
+                        value={localSheet.className}
+                        onChange={(e) =>
+                          updateSheet((p) => {
+                            const nextCls =
+                              CLASSES.find((c) => c.name === e.target.value) ??
+                              CLASSES[0];
+                            return applyAutomaticProgression({
+                              ...p,
+                              className: e.target.value,
+                              trailName: '',
+                              stage:
+                                e.target.value === 'Sobrevivente'
+                                  ? p.stage ?? 1
+                                  : undefined,
+                              proficienciesText: nextCls.proficiencies,
+                            });
+                          })
+                        }
+                        className="w-full bg-transparent px-2.5 py-1.5 text-xs font-bold text-white outline-none"
+                      >
+                        {CLASSES.map((c) => (
+                          <option key={c.name} value={c.name} className="bg-[#18181c]">
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="flex items-center">
+                      <select
+                        disabled={readOnly}
+                        value={localSheet.trailName}
+                        onChange={(e) =>
+                          updateSheet((p) =>
+                            applyAutomaticProgression({
+                              ...p,
+                              trailName: e.target.value,
+                            })
+                          )
+                        }
+                        className="w-full bg-transparent px-2.5 py-1.5 text-xs font-semibold text-purple-300 outline-none"
+                      >
+                        <option value="" className="bg-[#18181c]">Sem trilha</option>
+                        {selectedClassObj.trails.map((t) => (
+                          <option key={t.id} value={t.name} className="bg-[#18181c]">
+                            {t.name} ({t.source})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -736,19 +782,26 @@ export function SheetPage({
             attributes={localSheet.attributes}
             readOnly={readOnly}
             onChange={(nextAttrs) =>
-              updateSheet((p) => ({ ...p, attributes: nextAttrs }))
+              updateSheet((p) =>
+                recalculateVitalsWithPassives({ ...p, attributes: nextAttrs })
+              )
             }
             onRollAttribute={(_key, label, value) =>
               showRoll(rollOrdemTest(`Atributo: ${label}`, value, 0))
             }
           />
 
-          {((localSheet.useDetermination ?? localSheet.useHorrorRules) ||
-            (localSheet.separateLevelAndNex ?? localSheet.useHorrorRules)) && (
-            <div className="rounded-lg border border-cyan-500/30 bg-gradient-to-r from-cyan-950/60 via-slate-900 to-purple-950/60 px-3 py-1.5 text-center text-[11px] font-extrabold uppercase tracking-[0.2em] text-cyan-200">
-              Sobrevivendo ao Horror
-            </div>
-          )}
+          {localSheet.className === 'Sobrevivente' &&
+            (localSheet.stage ?? 1) >= 5 &&
+            !readOnly && (
+              <button
+                type="button"
+                onClick={() => setShowSpecialTrainingModal(true)}
+                className="w-full rounded border-2 border-purple-500 bg-purple-600 px-3 py-2 text-center text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow transition hover:bg-purple-500"
+              >
+                Treinamento Especial
+              </button>
+            )}
 
           {/* NÍVEL / NEX / ESTÁGIO / PE ou PD por turno / DESLOCAMENTO */}
           {(() => {
@@ -774,10 +827,12 @@ export function SheetPage({
                         value={String(localSheet.stage ?? 1)}
                         options={STAGE_OPTIONS}
                         onChange={(val) =>
-                          updateSheet((p) => ({
-                            ...p,
-                            stage: Math.max(1, Math.min(4, Number(val) || 1)),
-                          }))
+                          updateSheet((p) =>
+                            applyAutomaticProgression({
+                              ...p,
+                              stage: Math.max(1, Math.min(5, Number(val) || 1)),
+                            })
+                          )
                         }
                         buttonClassName="font-mono-code w-full rounded border border-purple-500/60 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-400"
                       />
@@ -794,10 +849,15 @@ export function SheetPage({
                             value={String(localSheet.level)}
                             options={LEVEL_OPTIONS}
                             onChange={(val) =>
-                              updateSheet((p) => ({
-                                ...p,
-                                level: Math.max(1, Math.min(20, Number(val) || 1)),
-                              }))
+                              updateSheet((p) =>
+                                applyAutomaticProgression({
+                                  ...p,
+                                  level: Math.max(
+                                    1,
+                                    Math.min(20, Number(val) || 1)
+                                  ),
+                                })
+                              )
                             }
                             buttonClassName="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
                           />
@@ -814,13 +874,15 @@ export function SheetPage({
                             readOnly={readOnly}
                             value={localSheet.nex}
                             onChange={(e) =>
-                              updateSheet((p) => ({
-                                ...p,
-                                nex: Math.max(
-                                  0,
-                                  Math.min(99, Number(e.target.value) || 0)
-                                ),
-                              }))
+                              updateSheet((p) =>
+                                applyAutomaticProgression({
+                                  ...p,
+                                  nex: Math.max(
+                                    0,
+                                    Math.min(99, Number(e.target.value) || 0)
+                                  ),
+                                })
+                              )
                             }
                             className="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
                           />
@@ -830,10 +892,15 @@ export function SheetPage({
                             value={String(localSheet.nex)}
                             options={NEX_OPTIONS}
                             onChange={(val) =>
-                              updateSheet((p) => ({
-                                ...p,
-                                nex: Math.max(5, Math.min(99, Number(val) || 5)),
-                              }))
+                              updateSheet((p) =>
+                                applyAutomaticProgression({
+                                  ...p,
+                                  nex: Math.max(
+                                    5,
+                                    Math.min(99, Number(val) || 5)
+                                  ),
+                                })
+                              )
                             }
                             buttonClassName="font-mono-code w-full rounded border border-zinc-600 bg-zinc-900 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-purple-500"
                           />
@@ -1517,19 +1584,21 @@ export function SheetPage({
                   )
                   .map((ab) => {
                     const open = expandedAbilityId === ab.id;
+                    const passive = getAbilityPassiveBonus(ab, localSheet);
+                    const formatted = formatAbilityDescription(ab, ruleFlags);
                     return (
                       <div
                         key={ab.id}
                         className="rounded-lg border border-zinc-800 bg-[#1a1a1f]"
                       >
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpandedAbilityId(open ? null : ab.id)
-                          }
-                          className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
-                        >
-                          <div className="flex min-w-0 items-center gap-2.5">
+                        <div className="flex items-center justify-between gap-2 px-4 py-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedAbilityId(open ? null : ab.id)
+                            }
+                            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                          >
                             {open ? (
                               <ChevronUp className="h-4 w-4 shrink-0 text-purple-400" />
                             ) : (
@@ -1539,25 +1608,69 @@ export function SheetPage({
                               {ab.name}
                             </span>
                             <SourceBadge source={ab.source} />
-                          </div>
-                        </button>
+                            {formatted.adapted && (
+                              <span className="shrink-0 rounded border border-zinc-700 bg-zinc-800 px-1.5 py-0.5 text-[10px] font-bold text-zinc-300">
+                                Adaptada
+                              </span>
+                            )}
+                          </button>
+
+                          {passive && (
+                            <button
+                              type="button"
+                              disabled={readOnly}
+                              onClick={() =>
+                                updateSheet((p) =>
+                                  recalculateVitalsWithPassives({
+                                    ...p,
+                                    abilities: p.abilities.map((a) =>
+                                      a.id === ab.id
+                                        ? { ...a, active: !a.active }
+                                        : a
+                                    ),
+                                  })
+                                )
+                              }
+                              title={
+                                ab.active
+                                  ? `Automação ativa (${passive.label}) — clique para desativar`
+                                  : `Automação desativada (${passive.label}) — clique para ativar`
+                              }
+                              className={`inline-flex shrink-0 items-center gap-1 rounded p-1 transition ${
+                                ab.active
+                                  ? 'text-purple-400 hover:bg-purple-600/15'
+                                  : 'text-zinc-500 hover:bg-zinc-800 hover:text-zinc-300'
+                              }`}
+                            >
+                              <Cpu className="h-5 w-5" />
+                            </button>
+                          )}
+                        </div>
 
                         {open && (
                           <div className="space-y-3 border-t border-purple-500/40 px-4 py-3 text-xs text-zinc-200">
                             <p className="whitespace-pre-line text-[13px] leading-relaxed">
-                              {ab.description || 'Sem descrição.'}
+                              {formatted.text || 'Sem descrição.'}
                             </p>
+                            {passive && (
+                              <div className="text-[11px] font-bold text-zinc-400">
+                                Automação passiva: {passive.label} (
+                                {ab.active ? 'Ativada' : 'Desativada'})
+                              </div>
+                            )}
                             {!readOnly && (
                               <div className="flex items-center justify-between pt-1">
                                 <button
                                   type="button"
                                   onClick={() =>
-                                    updateSheet((p) => ({
-                                      ...p,
-                                      abilities: p.abilities.filter(
-                                        (a) => a.id !== ab.id
-                                      ),
-                                    }))
+                                    updateSheet((p) =>
+                                      recalculateVitalsWithPassives({
+                                        ...p,
+                                        abilities: p.abilities.filter(
+                                          (a) => a.id !== ab.id
+                                        ),
+                                      })
+                                    )
                                   }
                                   className="text-xs font-bold text-rose-400 hover:underline"
                                 >
@@ -2308,6 +2421,134 @@ export function SheetPage({
         />
       )}
 
+      {/* Modal Treinamento Especial (Sobrevivente Estágio 5 -> Agente) */}
+      {showSpecialTrainingModal && (
+        <div
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowSpecialTrainingModal(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-3xl rounded-xl border border-zinc-800 bg-[#18181c] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <div>
+                <h3 className="text-base font-bold uppercase tracking-wider text-white">
+                  Treinamento Especial — Recrutamento na Ordem
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400">
+                  Escolha a classe de Agente para seu Sobrevivente Estágio 5.
+                  As habilidades exclusivas de Sobrevivente serão removidas, seus
+                  PV/PE/SAN/PD e proficiências serão recalculados e os bônus da
+                  sua trilha ({localSheet.trailName || 'sem trilha'}) serão
+                  aplicados automaticamente.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSpecialTrainingModal(false)}
+                className="rounded p-1 text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {(
+                [
+                  {
+                    name: 'Combatente' as const,
+                    desc: 'Treinado para lutar com todo tipo de armas e encarar o perigo de frente. Especialista em combate direto, resistência física e linha de frente.',
+                    bonusNote:
+                      localSheet.trailName === 'Durão'
+                        ? 'Herança de Durão aplicada em Ataque Especial.'
+                        : '',
+                  },
+                  {
+                    name: 'Especialista' as const,
+                    desc: 'Agente versátil que resolve problemas com engenhosidade, perícias treinadas, investigação e tática em campo.',
+                    bonusNote:
+                      localSheet.trailName === 'Esperto'
+                        ? 'Herança de Esperto: +1 perícia treinada em Perito.'
+                        : '',
+                  },
+                  {
+                    name: 'Ocultista' as const,
+                    desc: 'Estudioso do Outro Lado capaz de conjurar rituais paranormais poderosos para enfrentar ameaças sobrenaturais.',
+                    bonusNote:
+                      localSheet.trailName === 'Esotérico'
+                        ? 'Herança de Esotérico: +1 ritual inicial em Escolhido pelo Outro Lado (4 rituais).'
+                        : '',
+                  },
+                ]
+              ).map((opt) => {
+                const cls = CLASSES.find((c) => c.name === opt.name)!;
+                const usePD = ruleFlags.useDetermination;
+                return (
+                  <div
+                    key={opt.name}
+                    className="flex flex-col justify-between rounded-lg border border-zinc-700 bg-zinc-900 p-4"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-sm font-extrabold uppercase text-white">
+                          {opt.name}
+                        </h4>
+                        <SourceBadge source={cls.source} />
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                        {opt.desc}
+                      </p>
+                      <div className="mt-3 space-y-1 border-t border-zinc-800 pt-2 text-[11px] text-zinc-400">
+                        <div>
+                          <strong className="text-rose-400">PV:</strong>{' '}
+                          {cls.pvInitial}+VIG (+{cls.pvPerLevel}+VIG/nív)
+                        </div>
+                        {usePD ? (
+                          <div>
+                            <strong className="text-teal-400">PD:</strong>{' '}
+                            {cls.pdInitial}+PRE (+{cls.pdPerLevel}+PRE/nív)
+                          </div>
+                        ) : (
+                          <>
+                            <div>
+                              <strong className="text-amber-400">PE:</strong>{' '}
+                              {cls.peInitial}+PRE (+{cls.pePerLevel}+PRE/nív)
+                            </div>
+                            <div>
+                              <strong className="text-sky-400">SAN:</strong>{' '}
+                              {cls.sanInitial} (+{cls.sanPerLevel}/nív)
+                            </div>
+                          </>
+                        )}
+                        <div>
+                          <strong>Proficiências:</strong> {cls.proficiencies}
+                        </div>
+                      </div>
+                      {opt.bonusNote && (
+                        <div className="mt-2 rounded border border-purple-500/40 bg-purple-600/10 p-2 text-[11px] font-semibold text-purple-300">
+                          {opt.bonusNote}
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        updateSheet((p) => applySpecialTraining(p, opt.name));
+                        setShowSpecialTrainingModal(false);
+                      }}
+                      className="mt-4 w-full rounded bg-purple-600 px-3 py-2 text-xs font-bold uppercase text-white hover:bg-purple-500"
+                    >
+                      Tornar-se {opt.name}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Modal Editar Habilidade */}
       {editingAbility && (
         <div
@@ -2477,10 +2718,12 @@ export function SheetPage({
                       localSheet.useDetermination ?? localSheet.useHorrorRules
                     )}
                     onChange={(e) =>
-                      updateSheet((p) => ({
-                        ...p,
-                        useDetermination: e.target.checked,
-                      }))
+                      updateSheet((p) =>
+                        applyAutomaticProgression({
+                          ...p,
+                          useDetermination: e.target.checked,
+                        })
+                      )
                     }
                     className="h-4 w-4 shrink-0 accent-purple-500"
                   />
@@ -2501,10 +2744,12 @@ export function SheetPage({
                       localSheet.separateLevelAndNex ?? localSheet.useHorrorRules
                     )}
                     onChange={(e) =>
-                      updateSheet((p) => ({
-                        ...p,
-                        separateLevelAndNex: e.target.checked,
-                      }))
+                      updateSheet((p) =>
+                        applyAutomaticProgression({
+                          ...p,
+                          separateLevelAndNex: e.target.checked,
+                        })
+                      )
                     }
                     className="h-4 w-4 shrink-0 accent-purple-500"
                   />

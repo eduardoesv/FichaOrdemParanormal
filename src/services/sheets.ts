@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore';
 import { CLASSES, createDefaultSkills, ORIGENS } from '../data/catalog';
 import type { AgentSheet, UserProfile } from '../types';
+import { applyAutomaticProgression } from '../utils/progression';
 import { db, isFirebaseConfigured } from './firebase';
 
 const AGENTS_COLLECTION = 'agents';
@@ -176,7 +177,7 @@ export async function createAgentSheet(
   const orig = ORIGENS.find((o) => o.name === params.origin);
   const attrs = params.attributes ?? { agi: 1, for: 1, int: 1, pre: 1, vig: 1 };
   const isSurvivor = params.className === 'Sobrevivente';
-  const stage = isSurvivor ? Math.max(1, Math.min(4, params.stage ?? 1)) : 1;
+  const stage = isSurvivor ? Math.max(1, Math.min(5, params.stage ?? 1)) : 1;
 
   const steps = isSurvivor
     ? Math.max(0, stage - 1)
@@ -204,6 +205,7 @@ export async function createAgentSheet(
       cost: '',
       description: orig.powerDescription,
       source: orig.source,
+      active: true,
     });
   }
 
@@ -275,8 +277,9 @@ export async function createAgentSheet(
     updatedAt: now,
   };
 
-  await saveAgentSheet(sheet);
-  return sheet;
+  const finalSheet = applyAutomaticProgression(sheet);
+  await saveAgentSheet(finalSheet);
+  return finalSheet;
 }
 
 export async function getSheetOnce(sheetId: string): Promise<AgentSheet | null> {
